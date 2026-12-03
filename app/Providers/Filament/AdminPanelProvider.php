@@ -29,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(\App\Filament\Pages\Auth\Login::class)
             ->brandName('بامبو وب')
             // Passed as a view (an Htmlable) rather than set through ->homeUrl(),
             // because the sidebar renders the home link without the new-tab

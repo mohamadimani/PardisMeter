@@ -135,14 +135,13 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        // A wrong password on the panel's login form. The typed email is kept
-        // as the label (never the password), so guessing shows up even for
-        // addresses that are not accounts.
+        // A wrong password on the panel's login form. Keep the attempted
+        // mobile number as the label (never the password).
         \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Failed::class, function ($event): void {
-            $email = (string) ($event->credentials['email'] ?? '');
+            $identifier = (string) ($event->credentials['phone'] ?? $event->credentials['email'] ?? '');
             \App\Support\ActivityLogger::log(
                 'login_failed',
-                label: \Illuminate\Support\Str::limit($email, 120) ?: null,
+                label: \Illuminate\Support\Str::limit($identifier, 120) ?: null,
                 user: $event->user instanceof \App\Models\User ? $event->user : null,
             );
         });

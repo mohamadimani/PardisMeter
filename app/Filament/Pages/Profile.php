@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Filament\Support\ImagePreview;
 use App\Filament\Support\Upload;
+use App\Support\IranianMobile;
 use Filament\Forms\Components\Component;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
@@ -12,6 +13,7 @@ use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Filament\Pages\Auth\EditProfile;
 
 /**
@@ -63,13 +65,24 @@ class Profile extends EditProfile
                                             ->label('نام و نام خانوادگی'),
 
                                         TextInput::make('phone')
-                                            ->label('شماره تماس')
+                                            ->label('شماره موبایل (نام کاربری ورود)')
                                             ->tel()
-                                            ->maxLength(20),
+                                            ->required()
+                                            ->unique(ignoreRecord: true)
+                                            ->rules(['regex:/^09\d{9}$/'])
+                                            ->live(onBlur: true)
+                                            ->afterStateUpdated(function (?string $state, Set $set): void {
+                                                $normalized = IranianMobile::normalize($state);
+                                                if ($normalized !== $state) {
+                                                    $set('phone', $normalized);
+                                                }
+                                            })
+                                            ->dehydrateStateUsing(fn (?string $state): string => IranianMobile::normalize($state))
+                                            ->helperText('برای ورود به پنل از این شماره استفاده می‌کنید.'),
 
                                         $this->getEmailFormComponent()
                                             ->label('ایمیل')
-                                            ->helperText('برای ورود به پنل از همین استفاده می‌کنید.'),
+                                            ->helperText('ایمیل برای مکاتبات است و برای ورود به پنل استفاده نمی‌شود.'),
                                     ]),
 
                                 Section::make('تغییر رمز عبور')

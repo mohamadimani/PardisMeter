@@ -2,8 +2,9 @@ name: 🚀Sync Changes using FTP
 
 on:
   push:
+    # Development pushes to master must not deploy until the demo host is ready.
     branches:
-      - master # Adjust the branch name as needed
+      - deploy
 
 jobs:
   web-deploy:

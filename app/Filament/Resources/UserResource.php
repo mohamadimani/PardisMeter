@@ -6,6 +6,7 @@ use App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
 use App\Support\AdminPermissions;
 use App\Support\Impersonation;
+use App\Support\IranianMobile;
 use Filament\Facades\Filament;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -56,12 +57,24 @@ class UserResource extends Resource
                             ->email()
                             ->required()
                             ->unique(ignoreRecord: true)
+                            ->helperText('ایمیل برای مکاتبات است؛ ورود به پنل با شماره موبایل انجام می‌شود.')
                             ->maxLength(255),
 
                         Forms\Components\TextInput::make('phone')
-                            ->label('تلفن')
+                            ->label('شماره موبایل (نام کاربری ورود)')
                             ->tel()
-                            ->maxLength(255),
+                            ->required()
+                            ->unique(ignoreRecord: true)
+                            ->rules(['regex:/^09\d{9}$/'])
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(function (?string $state, Set $set): void {
+                                $normalized = IranianMobile::normalize($state);
+                                if ($normalized !== $state) {
+                                    $set('phone', $normalized);
+                                }
+                            })
+                            ->dehydrateStateUsing(fn (?string $state): string => IranianMobile::normalize($state))
+                            ->helperText('شماره را به صورت 09123456789 وارد کنید. ورود به پنل با این شماره انجام می‌شود.'),
 
                         Forms\Components\TextInput::make('password')
                             ->label('رمز عبور')
@@ -168,6 +181,7 @@ class UserResource extends Resource
 
                 Tables\Columns\TextColumn::make('name')->label('نام')->searchable()->weight('bold'),
 
+                Tables\Columns\TextColumn::make('phone')->label('شماره موبایل')->searchable()->copyable(),
                 Tables\Columns\TextColumn::make('email')->label('ایمیل')->searchable()->copyable(),
 
                 Tables\Columns\TextColumn::make('access')
