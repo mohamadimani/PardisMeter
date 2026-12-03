@@ -1,0 +1,45 @@
+name: 🚀Sync Changes using FTP
+
+on:
+  push:
+    branches:
+      - master # Adjust the branch name as needed
+
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: 🚚 Get latest code
+      uses: actions/checkout@v4
+
+    - name: ⬢ Setup Node 20
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+
+    - name: 🎨 Build front-end assets
+      run: |
+        npm ci
+        npm run build
+
+    - name: 🔖 Stamp deploy id
+      run: echo "${{ github.sha }}" > bootstrap/deploy-id.txt
+
+    - name: 📂 Sync files
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: ''
+        username: ''
+        password: ''
+
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/.github/**
+          **/node_modules/**
+          **/vendor/**
+          **/storage/**
+          .env
+          .env.*

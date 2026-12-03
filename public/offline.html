@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!--
+    Offline page with the "Panda Runner" game.
+
+    public/sw.js caches this file on install and serves it whenever a page
+    navigation fails for lack of a network. Because it is shown exactly when
+    nothing else can be downloaded, it must stay completely self-contained: no
+    stylesheet, script, font or image from anywhere else. When this file
+    changes, bump CACHE in public/sw.js so browsers pick the new copy up.
+
+    The language is read off the URL the visitor was trying to open
+    (/fa/..., /en/...), since that is the address bar this page appears under.
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d9488">
+<title>🐼</title>
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 1.5rem 1rem; background: #f8fafc; color: #334155; text-align: center;
+        font-family: Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+    }
+    h1 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 900; color: #0f172a; }
+    p  { margin: .5rem 0 0; line-height: 1.9; }
+    .game {
+        position: relative; margin-top: 1.5rem; width: 100%; max-width: 760px;
+        border: 1px solid #e2e8f0; background: #fff; touch-action: manipulation; cursor: pointer;
+    }
+    canvas { display: block; width: 100%; height: auto; }
+    .hint { margin-top: .75rem; font-size: .8rem; color: #94a3b8; }
+    .btn {
+        display: inline-block; margin-top: 1.25rem; padding: .65rem 1.4rem; border: 0;
+        background: #0d9488; color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { background: #0f766e; }
+    .online {
+        position: fixed; inset: 0 0 auto; display: none; align-items: center; justify-content: center;
+        gap: 1rem; padding: .75rem 1rem; background: #16a34a; color: #fff; font-weight: 700;
+    }
+    .online.show { display: flex; }
+    .online .btn { margin: 0; background: #fff; color: #166534; }
+</style>
+</head>
+<body>
+    <div class="online" id="online">
+        <span id="t-online"></span>
+        <button class="btn" type="button" onclick="location.reload()" id="t-online-btn"></button>
+    </div>
+
+    <h1 id="t-title"></h1>
+    <p id="t-sub"></p>
+
+    <div class="game" id="game">
+        <canvas id="canvas" width="760" height="240"></canvas>
+    </div>
+    <p class="hint" id="t-hint"></p>
+
+    <button class="btn" type="button" onclick="location.reload()" id="t-retry"></button>
+
+<script>
+(function () {
+    /* ---------------------------------------------------------------- texts */
+
+    var T = {
+        fa: { title: 'اینترنتت قطع شد! 📡', sub: 'تا وصل بشه، با پاندا بازی کن 🐼', hint: 'پریدن: Space یا ↑ یا ضربه روی بازی', retry: 'دوباره امتحان کن', online: 'اینترنت وصل شد! 🎉', onlineBtn: 'برگرد به سایت', start: 'برای شروع ضربه بزن', over: 'باگ خوردی! 🐛', again: 'برای بازی دوباره ضربه بزن', score: 'امتیاز', best: 'رکورد', record: 'رکورد جدید! 🏆', digits: 'fa' },
+        en: { title: 'You’re offline! 📡', sub: 'Play with the panda until you’re back 🐼', hint: 'Jump: Space, ↑ or tap the game', retry: 'Try again', online: 'You’re back online! 🎉', onlineBtn: 'Back to the site', start: 'Tap to start', over: 'A bug got you! 🐛', again: 'Tap to play again', score: 'Score', best: 'Best', record: 'New record! 🏆', digits: 'en' },
+        ar: { title: 'انقطع الإنترنت! 📡', sub: 'العب مع الباندا حتى يعود الاتصال 🐼', hint: 'القفز: Space أو ↑ أو المس اللعبة', retry: 'حاول مجدداً', online: 'عاد الاتصال! 🎉', onlineBtn: 'العودة إلى الموقع', start: 'المس للبدء', over: 'أمسكتك حشرة! 🐛', again: 'المس للعب مجدداً', score: 'النقاط', best: 'الأفضل', record: 'رقم قياسي جديد! 🏆', digits: 'ar' },
+        ps: { title: 'انټرنېټ دې پرې شو! 📡', sub: 'تر هغې چې وصل شي، له پانډا سره لوبه وکړه 🐼', hint: 'ټوپ: Space یا ↑ یا په لوبه ټک', retry: 'بیا هڅه وکړه', online: 'انټرنېټ وصل شو! 🎉', onlineBtn: 'ویب‌پاڼې ته بېرته', start: 'د پیل لپاره ټک کړه', over: 'حشره دې ونیوله! 🐛', again: 'د بیا لوبې لپاره ټک کړه', score: 'نمرې', best: 'ریکارډ', record: 'نوی ریکارډ! 🏆', digits: 'fa' },
+        ur: { title: 'انٹرنیٹ بند ہو گیا! 📡', sub: 'جب تک کنکشن واپس آئے، پانڈا کے ساتھ کھیلیں 🐼', hint: 'چھلانگ: Space یا ↑ یا گیم پر ٹیپ کریں', retry: 'دوبارہ کوشش کریں', online: 'انٹرنیٹ واپس آ گیا! 🎉', onlineBtn: 'سائٹ پر واپس', start: 'شروع کرنے کے لیے ٹیپ کریں', over: 'کیڑے نے پکڑ لیا! 🐛', again: 'دوبارہ کھیلنے کے لیے ٹیپ کریں', score: 'اسکور', best: 'ریکارڈ', record: 'نیا ریکارڈ! 🏆', digits: 'fa' }
+    };
+    var RTL = { fa: 1, ar: 1, ps: 1, ur: 1 };
+
+    var seg = location.pathname.split('/')[1];
+    var nav = (navigator.language || '').slice(0, 2);
+    var lang = T[seg] ? seg : (T[nav] ? nav : 'fa');
+    var t = T[lang];
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
+    document.title = t.title;
+    ['title', 'sub', 'hint', 'retry', 'online'].forEach(function (k) {
+        document.getElementById('t-' + k).textContent = t[k];
+    });
+    document.getElementById('t-online-btn').textContent = t.onlineBtn;
+
+    var numerals = new Intl.NumberFormat(t.digits === 'ar' ? 'ar-EG' : t.digits === 'fa' ? 'fa-IR' : 'en-US');
+    function num(n) { return numerals.format(n); }
+
+    window.addEventListener('online', function () {
+        document.getElementById('online').classList.add('show');
+    });
+
+    /* ----------------------------------------------------------------- game */
+
+    var canvas = document.getElementById('canvas');
+    var ctx = canvas.getContext('2d');
+    var W = 760, H = 240, GROUND = H - 34;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.scale(dpr, dpr);
+
+    var BEST_KEY = 'panda-runner-best';
+    var best = +(localStorage.getItem(BEST_KEY) || 0);
+
+    var state, panda, things, speed, distance, bamboo, spawnIn, frame, newRecord, stalks;
+
+    function reset() {
+        state = 'ready';
+        panda = { x: 70, y: GROUND, vy: 0, w: 40, h: 46 };
+        things = [];
+        speed = 5.2;
+        distance = 0;
+        bamboo = 0;
+        spawnIn = 60;
+        frame = 0;
+        newRecord = false;
+        stalks = [];
+        for (var i = 0; i < 9; i++) stalks.push({ x: i * 95 + Math.random() * 40, h: 60 + Math.random() * 70 });
+    }
+
+    function score() { return Math.floor(distance / 12) + bamboo * 10; }
+
+    function jump() {
+        if (state === 'ready') { state = 'run'; }
+        else if (state === 'over') { reset(); state = 'run'; return; }
+        if (panda.y >= GROUND) panda.vy = -11.8;
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); jump(); }
+    });
+    document.getElementById('game').addEventListener('pointerdown', function (e) { e.preventDefault(); jump(); });
+
+    function spawn() {
+        // Mostly bugs on the ground; bamboo floats at jump height and is worth 10.
+        if (Math.random() < 0.3) {
+            things.push({ kind: 'bamboo', x: W + 20, y: GROUND - 70 - Math.random() * 30, w: 26, h: 30 });
+        } else {
+            var double = speed > 7.5 && Math.random() < 0.3;
+            things.push({ kind: 'bug', x: W + 20, y: GROUND, w: double ? 50 : 26, h: 22, double: double });
+        }
+        spawnIn = Math.max(38, 95 - speed * 6) + Math.random() * 55;
+    }
+
+    function hit(a, b) {
+        // Forgiving boxes: the panda is round and the emoji have padding.
+        return a.x + 8 < b.x + b.w - 4 && a.x + a.w - 8 > b.x + 4 &&
+               a.y - a.h + 8 < b.y - 2 && a.y - 4 > b.y - b.h + 4;
+    }
+
+    function update() {
+        frame++;
+        if (state !== 'run') return;
+
+        speed += 0.0018;
+        distance += speed;
+
+        panda.vy += 0.62;
+        panda.y = Math.min(GROUND, panda.y + panda.vy);
+        if (panda.y === GROUND) panda.vy = 0;
+
+        if (--spawnIn <= 0) spawn();
+
+        for (var i = things.length - 1; i >= 0; i--) {
+            var o = things[i];
+            o.x -= speed;
+            if (o.x < -60) { things.splice(i, 1); continue; }
+            if (hit(panda, o)) {
+                if (o.kind === 'bamboo') { bamboo++; things.splice(i, 1); }
+                else { gameOver(); return; }
+            }
+        }
+
+        stalks.forEach(function (s) {
+            s.x -= speed * 0.25;
+            if (s.x < -20) { s.x += 9 * 95; s.h = 60 + Math.random() * 70; }
+        });
+    }
+
+    function gameOver() {
+        state = 'over';
+        if (score() > best) {
+            best = score();
+            newRecord = true;
+            try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+        }
+    }
+
+    /* -------------------------------------------------------------- drawing */
+
+    function drawPanda(x, y) {
+        var running = state === 'run' && panda.y >= GROUND;
+        var step = running ? Math.sin(frame * 0.5) * 4 : 0;
+        var cx = x + 20, top = y - 46;
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#1e293b';
+
+        // legs
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.ellipse(cx - 8, y - 4 + Math.min(step, 0), 7, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + 8, y - 4 - Math.max(step, 0), 7, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+        // body
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.ellipse(cx, y - 16, 15, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // arm, swinging
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.ellipse(cx + 10, y - 17 + step / 2, 6, 4.5, 0.5, 0, Math.PI * 2); ctx.fill();
+
+        // ears
+        ctx.beginPath(); ctx.arc(cx - 11, top + 6, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 11, top + 6, 6, 0, Math.PI * 2); ctx.fill();
+
+        // head
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(cx, top + 16, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // eye patches + eyes
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.ellipse(cx - 5, top + 15, 4, 5.5, 0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + 6, top + 15, 4, 5.5, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff';
+        if (state === 'over') {
+            ctx.font = 'bold 7px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('x', cx - 5, top + 17); ctx.fillText('x', cx + 6, top + 17);
+        } else {
+            ctx.beginPath(); ctx.arc(cx - 4, top + 14, 1.8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(cx + 7, top + 14, 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // nose
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.ellipse(cx + 1, top + 21, 2.6, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        // background bamboo
+        stalks.forEach(function (s) {
+            ctx.fillStyle = '#ecfccb';
+            ctx.fillRect(s.x, GROUND - s.h, 9, s.h);
+            ctx.fillStyle = '#d9f99d';
+            for (var y = GROUND - 22; y > GROUND - s.h; y -= 22) ctx.fillRect(s.x - 1, y, 11, 2);
+        });
+
+        // ground
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(0, GROUND, W, 2);
+        ctx.fillStyle = '#e2e8f0';
+        for (var gx = -(distance % 40); gx < W; gx += 40) ctx.fillRect(gx, GROUND + 9, 14, 2);
+
+        // bugs and bamboo
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        things.forEach(function (o) {
+            if (o.kind === 'bamboo') {
+                ctx.font = '26px sans-serif';
+                ctx.fillText('🎋', o.x + o.w / 2, o.y + Math.sin((frame + o.x) * 0.08) * 3);
+            } else {
+                ctx.font = '24px sans-serif';
+                ctx.fillText('🐛', o.x + 13, o.y);
+                if (o.double) ctx.fillText('🐛', o.x + 37, o.y);
+            }
+        });
+
+        drawPanda(panda.x, panda.y);
+
+        // score
+        ctx.font = 'bold 15px Vazirmatn, Tahoma, sans-serif';
+        ctx.fillStyle = '#475569';
+        ctx.textAlign = 'left';
+        ctx.direction = 'ltr';
+        ctx.fillText('🎋 ' + num(bamboo) + '    ' + t.score + ': ' + num(score()), 14, 26);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(t.best + ': ' + num(best), W - 14, 26);
+
+        // messages
+        ctx.textAlign = 'center';
+        if (state === 'ready') {
+            ctx.fillStyle = '#0d9488';
+            ctx.font = 'bold 18px Vazirmatn, Tahoma, sans-serif';
+            ctx.fillText(t.start, W / 2, 95);
+        } else if (state === 'over') {
+            ctx.fillStyle = 'rgba(255,255,255,.75)';
+            ctx.fillRect(0, 50, W, 100);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 22px Vazirmatn, Tahoma, sans-serif';
+            ctx.fillText(newRecord ? t.record : t.over, W / 2, 92);
+            ctx.fillStyle = '#0d9488';
+            ctx.font = 'bold 15px Vazirmatn, Tahoma, sans-serif';
+            ctx.fillText(t.again, W / 2, 125);
+        }
+    }
+
+    // Fixed 60 updates a second, whatever the screen's refresh rate.
+    var last = 0, acc = 0, STEP = 1000 / 60;
+    function loop(now) {
+        acc += Math.min(now - (last || now), 100);
+        last = now;
+        while (acc >= STEP) { update(); acc -= STEP; }
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    reset();
+    requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

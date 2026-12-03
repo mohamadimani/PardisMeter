@@ -1,0 +1,20 @@
+/*
+ * شبنم — طراحی صابر راستی‌کردار.
+ * لوکال سرو می‌شود، نه از CDN، تا در ایران بدون واسطه بارگذاری شود.
+ * لایسنس: SIL Open Font License — فایل OFL.txt کنار فونت.
+ */
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

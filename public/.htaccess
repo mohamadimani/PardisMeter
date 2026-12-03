@@ -1,0 +1,118 @@
+# ---------------------------------------------------------------------------
+# The two cPanel blocks below are copied verbatim from the host's generated
+# public_html/.htaccess. They MUST live here, because public_html is a symlink
+# to this folder — Apache reads the .htaccess at the resolved path, and every
+# deploy overwrites this file. Without them the domain silently falls back to
+# the default PHP version.
+#
+# Keep the BEGIN/END markers intact: cPanel rewrites what is between them when
+# the PHP version changes. To change the ini values use cPanel's
+# MultiPHP INI Editor, not this file.
+# ---------------------------------------------------------------------------
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php83” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php8_module>
+   php_flag display_errors On
+   php_value error_log "error_log"
+   php_flag log_errors On
+   php_value max_execution_time 600
+   php_value max_input_time 600
+   php_value max_input_vars 10000
+   php_value memory_limit 2800M
+   php_value post_max_size 1000M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/ea-php83"
+   php_value upload_max_filesize 1000M
+   php_flag zlib.output_compression Off
+</IfModule>
+<IfModule lsapi_module>
+   php_flag display_errors On
+   php_value error_log "error_log"
+   php_flag log_errors On
+   php_value max_execution_time 600
+   php_value max_input_time 600
+   php_value max_input_vars 10000
+   php_value memory_limit 2800M
+   php_value post_max_size 1000M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/ea-php83"
+   php_value upload_max_filesize 1000M
+   php_flag zlib.output_compression Off
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
+
+# ---------------------------------------------------------------------------
+# Laravel's stock front-controller rules.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # ---- Canonical scheme and host ----------------------------------------
+    # The application already declares https://bamboweb.ir (no www) as canonical
+    # in <link rel="canonical">, og:url and the sitemap, but the server was
+    # happily serving all four combinations. A visitor who never typed "https"
+    # stayed on plain HTTP for the whole session — including the admin login,
+    # whose session cookie then travelled unencrypted.
+    #
+    # www is handled first and goes straight to https, so http://www... costs
+    # one redirect instead of two.
+    #
+    # .well-known is exempt from both rules: cPanel's AutoSSL validates the
+    # certificate over plain HTTP, and on the www host too. Redirecting those
+    # requests can break the renewal, which fails silently months later.
+
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+    # X-Forwarded-Proto is checked as well, so the rule still behaves if a proxy
+    # or CDN is ever put in front, where %{HTTPS} stays off on the origin.
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # HSTS: after the first visit the browser goes straight to https and the
+    # http→https hop disappears. That hop is measurable here — the analyser
+    # reported 1.1s of redirect time before any content was requested.
+    #
+    # Only sent over https, never on the plain-http response, per the spec.
+    # max-age is one year; preload is deliberately NOT set, because getting off
+    # the preload list takes months if the certificate ever lapses.
+    <IfModule mod_headers.c>
+        Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+    </IfModule>
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

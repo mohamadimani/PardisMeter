@@ -1,0 +1,13 @@
+/*
+ * استعداد — پروژه‌ی Estedad.
+ * فونت متغیر است؛ یک فایل تمام وزن‌های ۱۰۰ تا ۹۰۰ را پوشش می‌دهد.
+ * لایسنس: SIL Open Font License — فایل OFL.txt کنار فونت.
+ */
+@font-face {
+  font-family: 'Estedad';
+  src: url('/fonts/estedad/Estedad-Variable.woff2') format('woff2 supports variations'),
+       url('/fonts/estedad/Estedad-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

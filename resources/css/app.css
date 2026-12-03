@@ -1,0 +1,773 @@
+/*
+ * Fonts are NOT imported here any more.
+ *
+ * They used to come from @fontsource and be bundled by Vite, which meant the
+ * font was fixed at build time. They are now plain stylesheets under public/css,
+ * linked from the layout according to the admin's choice (config/fonts.php +
+ * App\Support\Fonts) — so the site can be re-typed from the panel with no
+ * rebuild, the same way colours already worked.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white font-sans text-slate-700 antialiased;
+    }
+
+    /*
+     * Headings carry the display face, and the size/weight gap between them and
+     * body copy is deliberately wide. Persian text at default line-height reads
+     * loose at display sizes, so headings are tightened while body copy is left
+     * generous.
+     */
+    /*
+     * Colour is deliberately NOT set here. A base rule on the heading itself
+     * beats a `text-white` utility sitting on its parent, so setting it turned
+     * every heading inside the coloured CTA blocks dark. Templates already
+     * carry their own text-* class (or use .section-title), so headings inherit
+     * correctly instead.
+     */
+    h1, h2, h3, h4 {
+        @apply font-display leading-tight tracking-tight;
+    }
+
+    /* Latin text inside an RTL page should read left-to-right */
+    :lang(en) {
+        direction: ltr;
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply container mx-auto max-w-7xl;
+    }
+
+    /*
+     * Square corners and hairline borders instead of rounded corners and soft
+     * shadows. The blur-and-radius look is what every Tailwind starter ships
+     * with; flat surfaces separated by 1px rules read as deliberate and read as
+     * a tool, which is what a web shop's own site should look like.
+     *
+     * Circles are the one exception and stay circular — avatars and icon
+     * buttons are round because of what they are, not because of styling.
+     */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+    }
+
+    .btn-primary {
+        @apply btn bg-brand-600 text-white hover:bg-brand-700;
+    }
+
+    .btn-outline {
+        @apply btn border border-slate-300 bg-white text-slate-700 hover:border-brand-600 hover:text-brand-700;
+    }
+
+    .card {
+        @apply border border-slate-200 bg-white transition hover:border-brand-400;
+    }
+
+    .section-title {
+        @apply font-display text-2xl font-extrabold text-slate-900 sm:text-3xl;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Attention animations for the two things we want clicked: the quote button
+ * and the floating phone.
+ *
+ * Both run in BURSTS, not continuously — a pulse that never stops stops being
+ * noticed after about ten seconds and starts reading as a broken page. Each
+ * cycle is one short burst followed by a long rest, which keeps catching the
+ * eye on every pass down the page.
+ *
+ * The whole block is switched off under prefers-reduced-motion. Repeated
+ * pulsing and shaking is exactly the kind of movement that setting exists for.
+ * ------------------------------------------------------------------------ */
+
+@keyframes cta-ring {
+    0%        { box-shadow: 0 0 0 0 var(--pulse); }
+    12%       { box-shadow: 0 0 0 12px transparent; }
+    18%       { box-shadow: 0 0 0 0 var(--pulse); }
+    32%, 100% { box-shadow: 0 0 0 16px transparent; }
+}
+
+/* A double beat, like a heartbeat, then rest. */
+@keyframes cta-beat {
+    0%, 30%, 100% { transform: scale(1); }
+    6%            { transform: scale(1.05); }
+    12%           { transform: scale(1); }
+    18%           { transform: scale(1.05); }
+    24%           { transform: scale(1); }
+}
+
+/* Handset rocking in its cradle: a burst of shaking, then a long pause. */
+@keyframes phone-ring {
+    0%, 58%, 100% { transform: rotate(0); }
+    60%           { transform: rotate(-15deg); }
+    62%           { transform: rotate(15deg); }
+    64%           { transform: rotate(-13deg); }
+    66%           { transform: rotate(13deg); }
+    68%           { transform: rotate(-9deg); }
+    70%           { transform: rotate(9deg); }
+    72%           { transform: rotate(-5deg); }
+    74%           { transform: rotate(5deg); }
+    76%           { transform: rotate(0); }
+}
+
+@layer components {
+    .btn-pulse {
+        --pulse: rgb(var(--brand-600) / 0.55);
+        position: relative;
+        animation: cta-beat 4s ease-in-out infinite;
+    }
+
+    /*
+     * The ring is drawn by a pseudo-element rather than on the button itself,
+     * so the expanding shadow cannot fight the button's own hover styles.
+     */
+    .btn-pulse::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        animation: cta-ring 4s ease-out infinite;
+        pointer-events: none;
+    }
+
+    /* For the white button sitting on the brand-coloured CTA block. */
+    .btn-pulse-light {
+        --pulse: rgb(255 255 255 / 0.6);
+    }
+
+    .ring-phone {
+        --pulse: rgb(var(--brand-600) / 0.55);
+        position: relative;
+    }
+
+    .ring-phone::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: 9999px;
+        animation: cta-ring 4s ease-out infinite;
+        pointer-events: none;
+    }
+
+    /* Only the handset rocks; the button stays put so it is still easy to hit. */
+    .ring-phone svg {
+        animation: phone-ring 4s ease-in-out infinite;
+        transform-origin: 50% 55%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-pulse,
+    .btn-pulse::after,
+    .ring-phone::after,
+    .ring-phone svg {
+        animation: none;
+    }
+}
+
+/*
+ * Alpine removes x-cloak once it has started; until then the element stays
+ * hidden, so nothing meant to be toggled flashes on the first paint.
+ */
+[x-cloak] {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * The 404 panda (resources/views/errors/404.blade.php).
+ *
+ * It floats, blinks, wiggles its ears on hover and chews while fed. As with
+ * the attention animations above, all of it stops under reduced motion — the
+ * eyes still follow the pointer, since that only moves when the visitor does.
+ * ------------------------------------------------------------------------ */
+
+@keyframes panda-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+@keyframes panda-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%           { transform: scaleY(0.1); }
+}
+
+@keyframes panda-ears {
+    0%, 100% { transform: rotate(0); }
+    25%      { transform: rotate(-4deg); }
+    75%      { transform: rotate(4deg); }
+}
+
+@keyframes panda-chew {
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(0.35); }
+}
+
+/* The stalk is pulled into the mouth, which sits at its left end. */
+@keyframes panda-bamboo {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0.08); }
+}
+
+/* A little hop of joy on the last stalk. */
+@keyframes panda-hop {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    30%      { transform: translateY(-18px) rotate(-6deg); }
+    60%      { transform: translateY(0) rotate(5deg); }
+}
+
+.panda-face {
+    animation: panda-float 4s ease-in-out infinite;
+}
+
+.panda-face.is-happy {
+    animation: panda-hop 0.7s ease-in-out 2, panda-float 4s ease-in-out 1.4s infinite;
+}
+
+/*
+ * Only the animated parts pivot on their own box. Applied to every shape it
+ * would also move the centre of the eye patches' rotate() attributes.
+ */
+.panda-eyes,
+.panda-ears,
+.panda-mouth,
+.panda-bamboo {
+    transform-box: fill-box;
+}
+
+.panda-eyes {
+    transform-origin: center;
+    animation: panda-blink 4.5s infinite;
+}
+
+.panda-ears {
+    transform-origin: center bottom;
+}
+
+.panda-face:hover .panda-ears {
+    animation: panda-ears 0.5s ease-in-out 2;
+}
+
+.panda-mouth {
+    transform-origin: center;
+    animation: panda-chew 0.25s ease-in-out infinite;
+}
+
+.panda-bamboo {
+    transform-origin: left center;
+    animation: panda-bamboo 1.1s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panda-face,
+    .panda-face.is-happy,
+    .panda-eyes,
+    .panda-face:hover .panda-ears,
+    .panda-mouth,
+    .panda-bamboo {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Small surprises (resources/js/panda-fun.js): the panda peeking over the
+ * footer and the sleepy panda in the header. Movement is dropped under
+ * reduced motion; the pandas themselves still appear.
+ * ------------------------------------------------------------------------ */
+
+.footer-panda-body {
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-panda-bubble {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.footer-panda.is-peeking .footer-panda-body {
+    transform: translateY(0);
+}
+
+.footer-panda.is-peeking .footer-panda-bubble {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.45s;
+}
+
+@keyframes panda-wave {
+    0%, 100% { transform: rotate(0); }
+    25%      { transform: rotate(-25deg); }
+    75%      { transform: rotate(20deg); }
+}
+
+.footer-panda-paw {
+    transform-box: fill-box;
+    transform-origin: left bottom;
+}
+
+.footer-panda.is-peeking .footer-panda-paw {
+    animation: panda-wave 0.6s ease-in-out 0.5s 3;
+}
+
+/* Three z's rising one after another. */
+@keyframes sleepy-z {
+    0%   { transform: translate(0, 0) scale(0.5); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(18px, -40px) scale(1.1); opacity: 0; }
+}
+
+.sleepy-z text {
+    transform-box: fill-box;
+    animation: sleepy-z 3s ease-out infinite;
+    opacity: 0;
+}
+
+.sleepy-z text:nth-child(2) { animation-delay: 1s; }
+.sleepy-z text:nth-child(3) { animation-delay: 2s; }
+
+@keyframes sleepy-breathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+}
+
+.sleepy-panda svg {
+    animation: sleepy-breathe 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-panda-body,
+    .footer-panda-bubble {
+        transition: none;
+    }
+
+    .footer-panda.is-peeking .footer-panda-paw,
+    .sleepy-panda svg {
+        animation: none;
+    }
+
+    .sleepy-z text {
+        animation: none;
+        opacity: 1;
+    }
+
+    .sleepy-z text:nth-child(2),
+    .sleepy-z text:nth-child(3) {
+        opacity: 0;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Toasts for the little surprises (resources/js/toast.js).
+ * `translate` is used rather than `transform`, which the Tailwind
+ * -translate-x-1/2 centring already owns.
+ * ------------------------------------------------------------------------ */
+
+@keyframes fun-toast-in {
+    from { opacity: 0; translate: 0 12px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+.fun-toast {
+    animation: fun-toast-in 0.35s ease-out;
+    transition: opacity 0.4s, translate 0.4s;
+}
+
+.fun-toast.is-leaving {
+    opacity: 0;
+    translate: 0 12px;
+}
+
+/* The Nowruz goldfish swims back and forth inside its greeting. */
+@keyframes fun-fish {
+    0%, 100% { transform: translateX(0) scaleX(1); }
+    45%      { transform: translateX(10px) scaleX(1); }
+    50%      { transform: translateX(10px) scaleX(-1); }
+    95%      { transform: translateX(0) scaleX(-1); }
+}
+
+.fun-fish {
+    display: inline-block;
+    animation: fun-fish 2.4s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+ * Seasonal outfits (resources/js/occasions.js puts .occasion-* on <html>).
+ * ------------------------------------------------------------------------ */
+
+.occ-yalda,
+.occ-nowruz {
+    display: none;
+}
+
+.occasion-yalda .occ-yalda,
+.occasion-nowruz .occ-nowruz {
+    display: inline;
+}
+
+/* ---------------------------------------------------------------------------
+ * Panda mode (resources/js/panda-mode.js). A filter on the root element does
+ * not become the containing block for fixed elements, so the sticky header
+ * and the floating buttons keep their places.
+ * ------------------------------------------------------------------------ */
+
+html.panda-mode {
+    filter: grayscale(1);
+}
+
+/* ---------------------------------------------------------------------------
+ * Reading progress on articles: a bamboo stalk, segmented by its nodes, that
+ * sprouts a leaf when the article is finished (resources/js/reading-bamboo.js).
+ * ------------------------------------------------------------------------ */
+
+.reading-bamboo-stalk {
+    width: 0;
+    background:
+        repeating-linear-gradient(to right, transparent 0 46px, #3f6212 46px 49px),
+        linear-gradient(to bottom, #a3e635, #65a30d);
+    transition: width 0.15s linear;
+}
+
+.reading-bamboo-leaf {
+    opacity: 0;
+    transform: scale(0) rotate(-30deg);
+    /* Centre, so the RTL mirror below flips it in place instead of off-screen. */
+    transform-origin: center;
+    transition: opacity 0.3s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[dir="rtl"] .reading-bamboo-leaf {
+    scale: -1 1;
+}
+
+.reading-bamboo.is-done .reading-bamboo-leaf {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+}
+
+/* ---------------------------------------------------------------------------
+ * The pricing panda gives a little hop whenever its mood changes.
+ * ------------------------------------------------------------------------ */
+
+@keyframes pricing-panda-bump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    40%      { transform: translateY(-5px) scale(1.08); }
+}
+
+.pricing-panda.is-bump {
+    animation: pricing-panda-bump 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fun-toast,
+    .fun-fish,
+    .pricing-panda.is-bump {
+        animation: none;
+    }
+
+    .reading-bamboo-stalk,
+    .reading-bamboo-leaf {
+        transition: none;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Back-to-top panda on its bamboo stalk (partials/panda-climber).
+ * --p (0–1) is the scroll position, set by resources/js/panda-climber.js.
+ * ------------------------------------------------------------------------ */
+
+.panda-climber {
+    --p: 0;
+    opacity: 0;
+    pointer-events: none;
+    translate: 0 12px;
+    transition: opacity 0.3s, translate 0.3s;
+}
+
+.panda-climber.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    translate: 0 0;
+}
+
+/* Phones: only while scrolling up (panda-climber.js), never parked over the text. */
+@media (max-width: 639px) {
+    .panda-climber.is-visible:not(.is-heading-up) {
+        opacity: 0;
+        pointer-events: none;
+        translate: 0 12px;
+    }
+}
+
+.panda-climber-stalk {
+    background:
+        repeating-linear-gradient(to bottom, transparent 0 30px, #3f6212 30px 33px),
+        linear-gradient(to right, #65a30d, #a3e635 45%, #65a30d);
+    border-radius: 2px;
+}
+
+.panda-climber-panda {
+    top: calc(var(--p) * (100% - 2.75rem));
+    transition: top 0.12s linear;
+}
+
+.panda-climber:hover .panda-climber-panda,
+.panda-climber:focus-visible .panda-climber-panda {
+    scale: 1.12;
+}
+
+@keyframes climber-grab {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-9px); }
+}
+
+.climber-paw-a, .climber-paw-b, .climber-foot-a, .climber-foot-b {
+    transform-box: fill-box;
+}
+
+.panda-climber.is-climbing .climber-paw-a,
+.panda-climber.is-climbing .climber-foot-b {
+    animation: climber-grab 0.3s ease-in-out infinite;
+}
+
+.panda-climber.is-climbing .climber-paw-b,
+.panda-climber.is-climbing .climber-foot-a {
+    animation: climber-grab 0.3s ease-in-out 0.15s infinite;
+}
+
+/* ---------------------------------------------------------------------------
+ * The courier panda running across after a form is sent
+ * (resources/js/panda-courier.js).
+ * ------------------------------------------------------------------------ */
+
+@keyframes courier-bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+@keyframes courier-step {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-7px); }
+}
+
+.panda-courier .courier-body {
+    animation: courier-bob 0.25s ease-in-out infinite;
+}
+
+.panda-courier .courier-leg-a,
+.panda-courier .courier-leg-b {
+    transform-box: fill-box;
+    animation: courier-step 0.25s ease-in-out infinite;
+}
+
+.panda-courier .courier-leg-b {
+    animation-delay: 0.125s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panda-climber,
+    .panda-climber-panda {
+        transition: none;
+    }
+
+    .panda-climber.is-climbing .climber-paw-a,
+    .panda-climber.is-climbing .climber-paw-b,
+    .panda-climber.is-climbing .climber-foot-a,
+    .panda-climber.is-climbing .climber-foot-b {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Hacker terminal (resources/js/hacker.js, typed "hack").
+ * ------------------------------------------------------------------------ */
+
+.hacker-terminal {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: flex;
+    flex-direction: column;
+    width: min(46rem, 92vw);
+    height: min(30rem, 70vh);
+    translate: -50% -50%;
+    border: 1px solid rgb(34 197 94 / 0.5);
+    background: rgb(0 0 0 / 0.85);
+    box-shadow: 0 0 40px rgb(34 197 94 / 0.25);
+    color: #4ade80;
+    /* No Courier New: it has Arabic-script glyphs, but only the isolated
+       forms, so Persian came out as a row of unjoined letters. Without it
+       Persian falls through to the site's own body font. */
+    font: 14px/1.8 ui-monospace, Consolas, Menlo, var(--font-body), Tahoma, monospace;
+    scrollbar-color: #16a34a transparent;
+}
+
+.hacker-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.9rem;
+    border-bottom: 1px solid rgb(34 197 94 / 0.3);
+    color: #86efac;
+    font-size: 12px;
+    direction: ltr;
+}
+
+.hacker-close {
+    color: #86efac;
+}
+
+.hacker-close:hover {
+    color: #fff;
+}
+
+.hacker-out {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.75rem 0.9rem 0;
+    white-space: pre-wrap;
+}
+
+.hacker-out a {
+    color: #a7f3d0;
+    text-decoration: underline;
+}
+
+.hacker-dim  { color: #16a34a; }
+.hacker-hi   { color: #bbf7d0; font-weight: 700; }
+.hacker-warn { color: #facc15; }
+.hacker-cmd  { color: #bbf7d0; white-space: pre; }
+.hacker-pre  { line-height: 1.15; white-space: pre; }
+
+.hacker-line {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem 0.75rem;
+}
+
+.hacker-line label {
+    flex-shrink: 0;
+    color: #86efac;
+}
+
+.hacker-line input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    caret-color: #4ade80;
+    outline: none;
+}
+
+/* The footer's site name takes a long press on phones (shake-gravity.js);
+   without this iOS would open its text callout instead. */
+[data-panda-mode] {
+    -webkit-touch-callout: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Desktop phone card beside the floating call button
+ * (partials/floating-contact, resources/js/phone-card.js).
+ * ------------------------------------------------------------------------ */
+
+@keyframes phone-card-in {
+    from { opacity: 0; translate: 0 8px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+.phone-card:not([hidden]) {
+    animation: phone-card-in 0.2s ease-out;
+}
+
+.phone-card-qr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phone-card:not([hidden]) {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Sideways rail for card rows on a phone (home page testimonials and
+ * articles). Stacked, three of each made the page ten thousand pixels long;
+ * in a rail they take one card's height, and the next card peeking in at the
+ * edge says there is more. From sm up the element's own grid classes apply.
+ * Doubled class: it has to beat the `grid` and `gap-*` utilities.
+ * ------------------------------------------------------------------------ */
+
+@media (max-width: 639px) {
+    .snap-rail.snap-rail {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: -1rem;
+        padding-inline: 1rem;
+        padding-bottom: 0.75rem;
+        scrollbar-width: none;
+    }
+
+    .snap-rail::-webkit-scrollbar {
+        display: none;
+    }
+
+    .snap-rail.snap-rail > * {
+        flex: 0 0 85%;
+        scroll-snap-align: center;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Installed app (PWA). html.is-app is set in the layout head when the site is
+ * opened from the home screen. Only then does the bottom tab bar
+ * (partials/app-tabbar) show; --app-tabbar lets other bottom-fixed things
+ * (floating contact, the pricing bar) sit above it.
+ * ------------------------------------------------------------------------ */
+
+.app-tabbar {
+    display: none;
+}
+
+.is-app {
+    --app-tabbar: calc(4rem + env(safe-area-inset-bottom));
+}
+
+.is-app .app-tabbar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    height: var(--app-tabbar);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid theme('colors.slate.200');
+    background: rgb(255 255 255 / 0.97);
+    backdrop-filter: blur(8px);
+}
+
+.is-app body {
+    padding-bottom: var(--app-tabbar);
+}
+
+.is-app .site-floating-contact {
+    /* --pricing-bar: the calculator bar on /pricing (phones only). */
+    bottom: calc(var(--app-tabbar) + var(--pricing-bar, 0px) + 0.75rem);
+}

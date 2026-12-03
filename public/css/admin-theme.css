@@ -1,0 +1,1195 @@
+/*
+ * Admin panel theme.
+ *
+ * The sidebar and topbar stay dark navy in BOTH light and dark mode, with a
+ * lighter body behind them. Colour runs in three steps:
+ *
+ *     sidebar + topbar  →  body  →  cards
+ *
+ * Neutrals are a slightly cold grey. Dark mode uses the Dracula palette. The
+ * accent is the panel's own primary colour, so it follows whatever
+ * AdminPanelProvider sets rather than being hard-coded here.
+ *
+ * IMPORTANT — these class names are Filament v3. v4 renamed several of them
+ * (`fi-sidebar-item-button` → `-btn`, `fi-fo-tabs` → `fi-sc-tabs`), so rules
+ * cannot be copied between a v3 and a v4 panel without checking each selector.
+ *
+ * Injected through a render hook in AdminPanelProvider instead of a compiled
+ * Filament theme, so deploying to the shared host needs no Node build step.
+ */
+
+:root {
+  --admin-chrome-bg: #182535;        /* sidebar + topbar, in both modes */
+  --admin-chrome-border: #22344A;
+  --admin-chrome-hover: #21354B;
+  --admin-chrome-text: #C6D2E0;
+  --admin-chrome-muted: #93A6BC;
+  --admin-chrome-strong: #FFFFFF;
+  --admin-chrome-group-bg: rgba(255, 255, 255, .05);
+
+  /* Falls back to indigo-600 if the panel's palette is ever unavailable. */
+  --admin-chrome-active: rgb(var(--primary-600, 79 70 229));
+}
+
+/* ---------- light mode ---------- */
+
+html:not(.dark) {
+  --admin-body-bg: #F3F4F4;
+  --admin-topbar-bg: #FFFFFF;
+  --admin-panel-bg: #FFFFFF;
+  --admin-panel-border: #E4E7EC;
+  --admin-input-bg: #FFFFFF;
+  --admin-strong: #111827;
+}
+
+/* ---------- dark mode: Dracula ---------- */
+
+html.dark {
+  --admin-body-bg: #282A36;          /* Dracula: background */
+  --admin-topbar-bg: #343746;        /* white would be blinding here */
+  --admin-panel-bg: #343746;
+  --admin-panel-border: #44475A;     /* Dracula: current line */
+  --admin-input-bg: #282A36;
+  --admin-foreground: #F8F8F2;       /* Dracula: foreground */
+  --admin-strong: #F8F8F2;
+}
+
+/* ---------- sidebar and topbar ---------- */
+
+/*
+ * The dark-mode selectors are NOT redundant. Tailwind compiles `dark:bg-*`
+ * to `:is(.dark .dark\:bg-gray-900)`, specificity (0,2,0) — higher than a bare
+ * `.fi-sidebar-header`, so a single-class rule wins in light mode and silently
+ * loses in dark. Prefixing with `html.dark` gets to (0,2,1) and wins in both.
+ */
+.fi-sidebar,
+.fi-sidebar-nav,
+.fi-sidebar-header,
+html.dark .fi-sidebar,
+html.dark .fi-sidebar-nav,
+html.dark .fi-sidebar-header {
+  background-color: var(--admin-chrome-bg);
+}
+
+/*
+ * The topbar is NOT part of the dark chrome: it stays white beside the navy
+ * sidebar. Filament already ships `bg-white` on it, so light mode needs no
+ * rule at all — only dark mode is redirected, from Filament's gray-900 to the
+ * Dracula surface, so it reads as a panel above the body rather than a
+ * second, slightly different black.
+ */
+html.dark .fi-topbar > nav {
+  background-color: var(--admin-topbar-bg);
+}
+
+.fi-sidebar {
+  border-inline-end: 1px solid var(--admin-chrome-border);
+}
+
+/*
+ * The header carries `ring-1` plus `lg:shadow-sm`, both of which are drawn as
+ * box-shadows and would outline the white band that is no longer there.
+ */
+.fi-sidebar-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--admin-chrome-border);
+}
+
+/* Collapse / expand chevron, which sits on the navy header */
+.fi-sidebar-header .fi-icon-btn {
+  color: var(--admin-chrome-text);
+}
+
+.fi-sidebar-header .fi-icon-btn:hover {
+  color: var(--admin-chrome-strong);
+}
+
+/* Text and icons sitting on the navy */
+.fi-sidebar-item-label,
+.fi-sidebar-item-icon,
+.fi-sidebar-group-icon,
+.fi-sidebar-group-collapse-button {
+  color: var(--admin-chrome-text);
+}
+
+.fi-sidebar-group-label,
+.fi-sidebar-group-button {
+  color: var(--admin-chrome-muted);
+}
+
+/* Only the sidebar logo sits on navy; the topbar one is on white. */
+.fi-sidebar-header .fi-logo {
+  color: var(--admin-chrome-strong);
+}
+
+/*
+ * The brand is a custom Htmlable, so Filament's own logo typography classes
+ * (which it applies only to the plain-text fallback) never reach it.
+ */
+.fi-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+
+.fi-brand-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+/* The arrow appears on hover, so it hints at the new tab without shouting. */
+.fi-brand-link:hover .fi-brand-icon {
+  opacity: .7;
+}
+
+/* In the sidebar it sits on navy; in the topbar (mobile only) it is on white. */
+.fi-sidebar-header .fi-brand-link {
+  color: var(--admin-chrome-strong);
+}
+
+.fi-topbar .fi-brand-link {
+  color: var(--admin-strong);
+}
+
+.fi-sidebar-item-button:hover,
+.fi-sidebar-group-button:hover {
+  background-color: var(--admin-chrome-hover);
+}
+
+.fi-sidebar-item-button:hover .fi-sidebar-item-label,
+.fi-sidebar-item-button:hover .fi-sidebar-item-icon {
+  color: var(--admin-chrome-strong);
+}
+
+/*
+ * The active item would otherwise keep Filament's light-mode background,
+ * which reads as a white bar across the navy. The accent colour replaces it.
+ */
+.fi-sidebar-item.fi-active > .fi-sidebar-item-button,
+.fi-sidebar-item.fi-active .fi-sidebar-item-button,
+.fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button {
+  background-color: var(--admin-chrome-active);
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon,
+.fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-label,
+.fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-icon {
+  color: var(--admin-chrome-strong);
+}
+
+/* ---------- body and cards ---------- */
+
+.fi-main-ctn,
+.fi-body {
+  background-color: var(--admin-body-bg);
+}
+
+/*
+ * The settings page is built from tabs (`fi-fo-tabs`), not a section, and
+ * without it listed here its background would not match the cards on every
+ * other page.
+ */
+.fi-section,
+.fi-fo-tabs,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+  background-color: var(--admin-panel-bg);
+}
+
+.fi-section,
+.fi-fo-tabs,
+.fi-ta-ctn {
+  border-color: var(--admin-panel-border);
+}
+
+html.dark .fi-dropdown-panel,
+html.dark .fi-modal-window {
+  background-color: var(--admin-panel-bg);
+  border-color: var(--admin-panel-border);
+}
+
+/* Inputs must not melt into the card they sit on */
+html.dark .fi-main .fi-input-wrp {
+  background-color: var(--admin-input-bg);
+  border-color: var(--admin-panel-border);
+}
+
+html.dark .fi-body {
+  color: var(--admin-foreground);
+}
+
+html.dark .fi-ta-row:hover {
+  background-color: #3B3E52;
+}
+
+/* ---------- sidebar detail ---------- */
+
+/*
+ * Group headers are not larger than the items under them, but a very faint
+ * background separates them so the menu hierarchy is readable at a glance.
+ */
+.fi-sidebar-group-button {
+  background-color: var(--admin-chrome-group-bg);
+  border-radius: 6px;
+  padding-block: 0.4rem;
+  padding-inline: 0.6rem;
+}
+
+.fi-sidebar-group-button:hover {
+  background-color: var(--admin-chrome-hover);
+}
+
+.fi-sidebar-group-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--admin-chrome-muted);
+}
+
+.fi-sidebar-item-label {
+  font-size: 0.875rem;
+}
+
+.fi-sidebar-group + .fi-sidebar-group {
+  margin-top: 0.5rem;
+}
+
+/* Compact navigation groups into a two-column grid, like a small table. */
+.fi-sidebar-group-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-inline-start: 0.5rem;
+  overflow: hidden;
+  border: 1px solid rgb(148 163 184 / 0.2);
+  border-radius: 0.7rem;
+}
+
+.fi-sidebar-group-items > .fi-sidebar-item {
+  min-width: 0;
+}
+
+.fi-sidebar-group-items > .fi-sidebar-item:nth-child(odd) {
+  border-inline-end: 1px solid rgb(148 163 184 / 0.2);
+}
+
+.fi-sidebar-group-items > .fi-sidebar-item:nth-child(n + 3) {
+  border-top: 1px solid rgb(148 163 184 / 0.2);
+}
+
+.fi-sidebar-group-items .fi-sidebar-item-button {
+  min-height: 2.65rem;
+  height: 100%;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 0;
+  text-align: center;
+}
+
+.fi-sidebar-group-items .fi-sidebar-item-icon,
+.fi-sidebar-group-items .fi-sidebar-item-grouped-border {
+  display: none;
+}
+
+.fi-sidebar-group-items .fi-sidebar-item-label {
+  font-size: 0.8rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: visible;
+  text-align: center;
+  text-overflow: clip;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.fi-sidebar-group-items .fi-sidebar-item-button > span:not(.fi-sidebar-item-label) {
+  flex: none;
+}
+
+/* ---------- forms: tighter ---------- */
+
+.fi-fo-field-wrp {
+  --fi-fo-field-gap: 0.35rem;
+}
+
+.fi-section-content {
+  gap: 0.9rem;
+}
+
+/* ---------- dashboard: polished overview, keeping Bamboo's navy + indigo ---------- */
+.fi-page:has(.wm-quick) .fi-page-header {
+  margin-bottom: 1.25rem;
+}
+
+.bw-dashboard-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgb(var(--primary-500, 99 102 241) / .18);
+  border-radius: 1rem;
+  background: linear-gradient(110deg, rgb(var(--primary-500, 99 102 241) / .08), var(--admin-panel-bg, #fff) 65%);
+}
+.bw-dashboard-eyebrow { color: rgb(var(--primary-700, 67 56 202)); font-size: .7rem; font-weight: 800; letter-spacing: .08em; }
+.bw-dashboard-welcome h2 { margin-top: .3rem; color: var(--admin-strong); font-size: 1.25rem; font-weight: 800; }
+.bw-dashboard-welcome p { margin-top: .2rem; color: var(--admin-muted, #64748b); font-size: .8125rem; }
+.bw-dashboard-welcome time { flex: none; color: var(--admin-muted, #64748b); font-size: .8125rem; }
+html.dark .bw-dashboard-welcome { background: linear-gradient(110deg, rgb(var(--primary-500, 99 102 241) / .12), var(--admin-panel-bg, #343746) 70%); }
+
+.fi-page:has(.wm-quick) .fi-page-header-heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.fi-page:has(.wm-quick) .fi-wi-stats-overview-stat,
+.fi-page:has(.wm-quick) .fi-ta-ctn {
+  border: 1px solid var(--admin-panel-border);
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgb(15 23 42 / .035);
+}
+
+.fi-page:has(.wm-quick) .fi-wi-stats-overview-stat {
+  min-height: 7rem;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.fi-page:has(.wm-quick) .fi-wi-stats-overview-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(15 23 42 / .07);
+}
+
+.fi-page:has(.wm-quick) .fi-ta-header {
+  padding: 1rem 1.125rem;
+}
+
+.fi-page:has(.wm-quick) .fi-ta-header-heading {
+  font-weight: 750;
+}
+
+html.dark .fi-page:has(.wm-quick) .fi-wi-stats-overview-stat,
+html.dark .fi-page:has(.wm-quick) .fi-ta-ctn {
+  box-shadow: 0 2px 8px rgb(0 0 0 / .12);
+}
+
+@media (max-width: 639px) {
+  .fi-page:has(.wm-quick) .fi-page-header-heading { font-size: 1.25rem; }
+  .fi-page:has(.wm-quick) .fi-wi-stats-overview-stat { min-height: 6rem; }
+  .bw-dashboard-welcome { align-items: flex-start; flex-direction: column; padding: 1rem; }
+}
+
+.fi-fo-field-wrp-hint,
+.fi-fo-field-wrp-helper-text {
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.fi-fo-field-wrp-label {
+  font-size: 0.8125rem;
+}
+
+.fi-fo-rich-editor .fi-fo-rich-editor-content {
+  min-height: 14rem;
+}
+
+/* Logos and transparent PNGs need a light backing to be visible at all */
+.fi-fo-file-upload .fi-fo-file-upload-preview img {
+  object-fit: contain;
+  background: #FFFFFF;
+}
+
+/* ---------- avatar card on the profile page ---------- */
+
+/*
+ * The shared ImagePreview helper writes `max-height: 11rem` as an INLINE style,
+ * which no ordinary selector can override — hence !important. On this card the
+ * picture only has to be recognisable, and a shorter one lets the file picker
+ * sit beside it instead of below, which is what keeps the card compact.
+ */
+.avatar-section img {
+  max-height: 6rem !important;
+}
+
+/* Both halves centred on their own baseline, so the card reads as one row. */
+.avatar-section .fi-fo-file-upload {
+  display: flex;
+  align-items: center;
+  min-height: 6rem;
+}
+
+/* ---------- theme picker + live preview (settings → رنگ‌بندی) ---------- */
+
+/*
+ * The --brand-* variables are bound to .theme-preview itself, never to :root,
+ * so these rules only ever paint inside that box and the panel's own colours
+ * are left alone.
+ */
+
+.tp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.tp-option {
+  overflow: hidden;
+  border: 2px solid var(--admin-panel-border);
+  border-radius: 12px;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.tp-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+}
+
+.tp-option-swatch {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 3.5rem;
+  padding: 6px;
+}
+
+.tp-option-aa {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .9);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.tp-option-check {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}
+
+.tp-option-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tp-option-name {
+  display: block;
+  padding: 6px 8px;
+  background: var(--admin-panel-bg);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--admin-strong);
+}
+
+/* ---------- the preview itself ---------- */
+
+.theme-preview {
+  position: relative;
+  margin-top: 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--admin-panel-border);
+  border-radius: 10px;
+  background: var(--admin-body-bg);
+}
+
+.tp-label {
+  position: absolute;
+  top: -9px;
+  inset-inline-start: 18px;
+  padding: 0 8px;
+  background: var(--admin-body-bg);
+  font-size: 11px;
+  color: var(--admin-strong);
+}
+
+.tp-frame {
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+}
+
+.tp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgb(var(--brand-600));
+  color: #FFFFFF;
+}
+
+.tp-logo {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tp-nav {
+  font-size: 11px;
+  color: rgb(var(--brand-100));
+}
+
+/* The hero is the one place the site uses a gradient, 600 → 400. */
+.tp-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 14px;
+  background-image: linear-gradient(135deg, rgb(var(--brand-600)), rgb(var(--brand-400)));
+  color: #FFFFFF;
+}
+
+.tp-hero-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.tp-hero-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: rgb(var(--brand-700));
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tp-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px;
+  gap: 12px;
+  padding: 14px;
+  background: #FFFFFF;
+}
+
+.tp-card {
+  padding: 12px;
+  border: 1px solid rgb(var(--brand-400));
+  border-radius: 9px;
+  background: rgb(var(--brand-50));
+}
+
+.tp-card-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgb(var(--brand-700));
+}
+
+.tp-card p {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  line-height: 1.9;
+  color: #4B5563;
+}
+
+.tp-btn {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgb(var(--brand-600));
+  color: #FFFFFF;
+  font-size: 11px;
+}
+
+.tp-aside {
+  border: 1px solid rgb(var(--brand-100));
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.tp-row {
+  display: block;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgb(var(--brand-100));
+  font-size: 11.5px;
+  color: #4B5563;
+}
+
+.tp-row:last-child {
+  border-bottom: 0;
+}
+
+.tp-row.is-active {
+  background: rgb(var(--brand-50));
+  box-shadow: inset 3px 0 0 rgb(var(--brand-600));
+  color: rgb(var(--brand-700));
+  font-weight: 700;
+}
+
+.tp-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tp-swatches span {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, .08);
+}
+
+/* ---------- font preview (settings → قلم) ---------- */
+
+/*
+ * --fp-body / --fp-display are bound to this block by Alpine, so the sample
+ * re-types instantly and the panel's own font is never touched.
+ */
+
+.fp-preview {
+  position: relative;
+  margin-top: 22px;
+  padding: 22px 24px;
+  border: 1px solid var(--admin-panel-border);
+  background: var(--admin-panel-bg);
+}
+
+.fp-label {
+  position: absolute;
+  top: -9px;
+  inset-inline-start: 18px;
+  padding: 0 8px;
+  background: var(--admin-panel-bg);
+  font-size: 11px;
+  color: var(--admin-strong);
+}
+
+.fp-eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--fp-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: rgb(var(--primary-600, 79 70 229));
+}
+
+.fp-title {
+  margin: 0 0 12px;
+  font-family: var(--fp-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--admin-strong);
+}
+
+.fp-text {
+  margin: 0 0 12px;
+  font-family: var(--fp-body);
+  font-size: 14px;
+  line-height: 2;
+  color: var(--admin-strong);
+  opacity: .85;
+}
+
+/* Persian and Latin digits side by side: faces differ most in their numerals. */
+.fp-digits {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--admin-panel-border);
+  font-family: var(--fp-body);
+  font-size: 15px;
+  letter-spacing: .04em;
+  color: var(--admin-strong);
+  opacity: .7;
+}
+
+.fp-names {
+  display: flex;
+  gap: 18px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--admin-strong);
+  opacity: .6;
+}
+
+/* ---------- Jalali date field (settings / project form) ---------- */
+
+.jd-field { position: relative; }
+
+.jd-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--admin-panel-border);
+  background: var(--admin-input-bg);
+}
+
+.jd-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--admin-strong);
+  outline: none;
+}
+
+.jd-time {
+  flex: 0 0 auto;
+  width: 7rem;
+  border-inline-start: 1px solid var(--admin-panel-border);
+}
+
+.jd-toggle {
+  display: flex;
+  padding: 0.5rem 0.6rem;
+  color: var(--admin-strong);
+  opacity: .55;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.jd-toggle:hover { opacity: 1; }
+.jd-toggle svg { width: 1.15rem; height: 1.15rem; }
+
+.jd-panel {
+  position: absolute;
+  z-index: 30;
+  margin-top: 4px;
+  width: 17rem;
+  padding: 0.75rem;
+  border: 1px solid var(--admin-panel-border);
+  background: var(--admin-panel-bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.jd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--admin-strong);
+}
+
+.jd-head button {
+  display: flex;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: .6;
+}
+
+.jd-head button:hover { opacity: 1; }
+.jd-head svg { width: 1rem; height: 1rem; }
+
+.jd-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.jd-weekdays span {
+  padding: 0.25rem 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--admin-strong);
+  opacity: .45;
+}
+
+.jd-grid button {
+  padding: 0.4rem 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.8rem;
+  color: var(--admin-strong);
+  cursor: pointer;
+}
+
+.jd-grid button:hover { background: rgba(var(--primary-600, 79 70 229), .12); }
+
+/* Today is outlined, the chosen day is filled — so they never look the same. */
+.jd-grid button.is-today { box-shadow: inset 0 0 0 1px rgb(var(--primary-600, 79 70 229)); }
+
+.jd-grid button.is-selected {
+  background: rgb(var(--primary-600, 79 70 229));
+  color: #fff;
+  font-weight: 700;
+}
+
+.jd-foot {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--admin-panel-border);
+}
+
+.jd-foot button {
+  flex: 1;
+  padding: 0.35rem;
+  border: 1px solid var(--admin-panel-border);
+  background: transparent;
+  font-size: 0.75rem;
+  color: var(--admin-strong);
+  cursor: pointer;
+}
+
+.jd-foot button:hover { border-color: rgb(var(--primary-600, 79 70 229)); }
+
+/* ---------------------------------------------------------------------------
+ * Pricing request basket — a Repeater flattened into table rows.
+ *
+ * Filament v3 draws every repeater item as its own rounded, ringed, shadowed
+ * card. For a ten-module request that is a screen and a half of boxes with no
+ * column of figures to scan, which is exactly the layout this replaced.
+ *
+ * Nothing is overridden globally: every rule is scoped to .basket-table, so
+ * repeaters everywhere else in the panel keep the stock card look.
+ * ------------------------------------------------------------------------ */
+
+.basket-table {
+  border: 1px solid var(--admin-panel-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* The three children (base price, repeater, total) become table rows. */
+.basket-table > div > div {
+  padding: 0;
+}
+
+.basket-table .fi-fo-repeater {
+  gap: 0;
+}
+
+/* box-shadow carries BOTH shadow-sm and the ring-1 hairline, so one
+   declaration removes the card outline entirely. */
+.basket-table .fi-fo-repeater-item {
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  border-top: 1px solid var(--admin-panel-border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+}
+
+/* The header holds the delete action; sending it to the end of the flex row
+   puts the button at the far edge of the row instead of above the fields. */
+.basket-table .fi-fo-repeater-item-content {
+  flex: 1;
+  order: -1;
+  padding: 0.5rem 0;
+}
+
+.basket-table .fi-fo-repeater-item-header {
+  padding: 0;
+  border: 0;
+}
+
+/* divide-y between header and content is meaningless once they sit side by side. */
+.basket-table .fi-fo-repeater-item > * + * {
+  border-top: 0;
+}
+
+/* Compact the inputs so a row is a row, not a form field. */
+.basket-table .fi-fo-repeater-item .fi-input-wrp {
+  box-shadow: none;
+  background: transparent;
+}
+
+.basket-table .fi-fo-repeater-item .fi-input-wrp:focus-within {
+  box-shadow: 0 0 0 2px rgb(var(--primary-500, 99 102 241));
+  border-radius: 0.375rem;
+}
+
+.basket-table .fi-fo-repeater-item input {
+  text-align: start;
+  padding-block: 0.3rem;
+}
+
+/* The price column reads as a column only if it is right-aligned. */
+.basket-table .fi-fo-repeater-item .fi-fo-field-wrp:last-of-type input {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Base price and total are ordinary fields; give them the same row rhythm. */
+.basket-table > div > div:first-child,
+.basket-table > div > div:last-child {
+  padding: 0.5rem 0.75rem;
+}
+
+.basket-table > div > div:last-child {
+  border-top: 2px solid var(--admin-panel-border);
+  background: rgb(0 0 0 / 0.02);
+}
+
+html.dark .basket-table > div > div:last-child {
+  background: rgb(255 255 255 / 0.03);
+}
+
+/* ---------------------------------------------------------------------------
+ * Pricing request — requester header.
+ *
+ * Written here rather than as Tailwind utilities in the Blade view: the panel
+ * serves Filament's own compiled stylesheet, which does not contain this
+ * project's app.css classes. `sm:grid-cols-2` in that view resolved to nothing,
+ * so every label/value pair dropped onto its own row.
+ * ------------------------------------------------------------------------ */
+
+.pr-card {
+  border: 1px solid var(--admin-panel-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.pr-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.pr-grid > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--admin-panel-border);
+}
+
+.pr-grid dt {
+  flex: none;
+  color: var(--admin-muted, #9ca3af);
+}
+
+.pr-grid dd {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--admin-strong);
+}
+
+.pr-grid dd a {
+  color: rgb(var(--primary-600, 79 70 229));
+  text-decoration: none;
+}
+
+.pr-grid dd a:hover { text-decoration: underline; }
+
+/* Two per row once there is width for it. In RTL the first column is the right
+   one, so the divider between the pair is the inline-end edge of odd cells. */
+@media (min-width: 640px) {
+  .pr-grid { grid-template-columns: 1fr 1fr; }
+  .pr-grid > div:nth-child(odd) { border-inline-end: 1px solid var(--admin-panel-border); }
+}
+
+/* The last row sits against the card border; a second line there reads double. */
+.pr-grid > div:last-child,
+.pr-grid > div:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+
+.pr-note {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  border-top: 1px solid var(--admin-panel-border);
+  background: rgb(0 0 0 / 0.02);
+  color: var(--admin-strong);
+}
+
+html.dark .pr-note { background: rgb(255 255 255 / 0.03); }
+
+.pr-note-label { color: var(--admin-muted, #9ca3af); }
+
+.pr-note-warn {
+  background: rgb(245 158 11 / 0.08);
+  border-top-color: rgb(245 158 11 / 0.25);
+}
+
+.pr-note-warn .pr-note-label {
+  color: rgb(180 83 9);
+  font-weight: 600;
+}
+
+html.dark .pr-note-warn { background: rgb(245 158 11 / 0.1); }
+html.dark .pr-note-warn .pr-note-label { color: rgb(252 211 77); }
+
+.pr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  color: var(--admin-muted, #9ca3af);
+}
+
+/* ---------------------------------------------------------------------------
+ * Analytics dashboard.
+ *
+ * Plain CSS, not Tailwind utilities: the panel serves Filament's own compiled
+ * stylesheet, which does not contain this project's app.css classes. A utility
+ * written in that Blade view would resolve to nothing — the same trap that made
+ * the pricing request header collapse into one column per row.
+ * ------------------------------------------------------------------------ */
+
+.an-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1.25rem;
+}
+
+.an-ranges { display: flex; flex-wrap: wrap; gap: .375rem; }
+
+.an-range {
+  padding: .45rem .9rem; font-size: .8125rem; font-weight: 600;
+  border: 1px solid var(--admin-panel-border); border-radius: .5rem;
+  background: var(--admin-panel-bg, #fff); color: var(--admin-muted, #6b7280);
+  cursor: pointer; transition: all .15s;
+}
+.an-range:hover { color: var(--admin-strong); border-color: rgb(var(--primary-400, 129 140 248)); }
+.an-range.is-active {
+  background: rgb(var(--primary-600, 79 70 229)); border-color: rgb(var(--primary-600, 79 70 229)); color: #fff;
+}
+
+.an-live {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .45rem .9rem; font-size: .8125rem;
+  border: 1px solid var(--admin-panel-border); border-radius: .5rem;
+  color: var(--admin-strong);
+}
+.an-live-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #cbd5e1; flex: none; }
+.an-live-dot.is-on { background: #10b981; box-shadow: 0 0 0 3px rgb(16 185 129 / .2); animation: an-pulse 2s infinite; }
+@keyframes an-pulse { 50% { box-shadow: 0 0 0 6px rgb(16 185 129 / 0); } }
+
+.an-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .875rem; margin-bottom: 1.25rem; }
+.an-cards-sm { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+
+.an-card {
+  padding: 1rem 1.125rem; border: 1px solid var(--admin-panel-border);
+  border-radius: .75rem; background: var(--admin-panel-bg, #fff);
+}
+.an-card-label { display: block; font-size: .75rem; color: var(--admin-muted, #9ca3af); }
+.an-card-value { display: block; margin-top: .25rem; font-size: 1.6rem; font-weight: 800; color: var(--admin-strong); line-height: 1.2; }
+.an-card-value small { font-size: .8rem; font-weight: 500; color: var(--admin-muted, #9ca3af); }
+
+.an-delta { display: block; margin-top: .375rem; font-size: .6875rem; color: var(--admin-muted, #9ca3af); }
+.an-delta.is-up { color: #059669; }
+.an-delta.is-down { color: #dc2626; }
+.an-delta-note { color: var(--admin-muted, #9ca3af); font-weight: 400; }
+
+.an-panel {
+  padding: 1.125rem; margin-bottom: 1.25rem;
+  border: 1px solid var(--admin-panel-border); border-radius: .75rem;
+  background: var(--admin-panel-bg, #fff);
+}
+.an-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .875rem; }
+.an-panel-head h3 { font-size: .9375rem; font-weight: 700; color: var(--admin-strong); margin: 0; }
+.an-more { font-size: .75rem; color: rgb(var(--primary-600, 79 70 229)); text-decoration: none; }
+.an-more:hover { text-decoration: underline; }
+
+.an-legend { display: flex; gap: .875rem; font-size: .6875rem; color: var(--admin-muted, #9ca3af); }
+.an-dot { display: inline-block; width: .5rem; height: .5rem; border-radius: 2px; margin-inline-end: .25rem; }
+.an-dot-views { background: rgb(var(--primary-500, 99 102 241)); }
+.an-dot-people { background: #10b981; }
+.an-dot-bots { background: #f59e0b; }
+
+/* Bars are drawn with plain divs rather than a chart library: one more JS
+   dependency for a column chart is not worth the payload on a panel page. */
+.an-chart { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: .25rem; align-items: end; min-height: 170px; }
+.an-col { display: flex; flex-direction: column; align-items: center; gap: .375rem; min-width: 0; }
+.an-stack { position: relative; width: 100%; height: 140px; display: flex; align-items: flex-end; justify-content: center; }
+.an-stack > div { position: absolute; bottom: 0; border-radius: 3px 3px 0 0; transition: height .3s; }
+.an-bar-views  { width: 70%; background: rgb(var(--primary-500, 99 102 241) / .25); }
+.an-bar-people { width: 40%; background: #10b981; z-index: 2; }
+.an-bar-bots   { width: 70%; background: rgb(245 158 11 / .35); z-index: 1; }
+.an-col-label { font-size: .625rem; color: var(--admin-muted, #9ca3af); white-space: nowrap; }
+
+.an-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.an-grid .an-panel { margin-bottom: 0; }
+
+.an-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; }
+.an-list li {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem; padding: .45rem .6rem; border-radius: .375rem;
+  font-size: .8125rem; overflow: hidden;
+}
+.an-list-fill {
+  position: absolute; inset-block: 0; inset-inline-start: 0;
+  background: rgb(var(--primary-500, 99 102 241) / .12); border-radius: .375rem; z-index: 0;
+}
+.an-list-name { position: relative; z-index: 1; color: var(--admin-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-list-value { position: relative; z-index: 1; flex: none; font-weight: 700; color: var(--admin-strong); }
+.an-list-value small { font-weight: 400; color: var(--admin-muted, #9ca3af); }
+
+.an-empty { font-size: .8125rem; color: var(--admin-muted, #9ca3af); padding: .75rem 0; margin: 0; }
+
+.an-table-wrap { overflow-x: auto; }
+.an-table { width: 100%; border-collapse: collapse; font-size: .75rem; }
+.an-table th {
+  text-align: start; padding: .5rem .6rem; font-weight: 600;
+  color: var(--admin-muted, #9ca3af); border-bottom: 1px solid var(--admin-panel-border); white-space: nowrap;
+}
+.an-table td { padding: .5rem .6rem; border-bottom: 1px solid var(--admin-panel-border); color: var(--admin-strong); white-space: nowrap; }
+.an-table tr.is-bot td { opacity: .55; }
+.an-td-path { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+
+.an-tag { display: inline-block; padding: .1rem .4rem; border-radius: .25rem; font-size: .625rem; background: rgb(0 0 0 / .05); color: var(--admin-muted, #6b7280); }
+.an-tag-human { background: rgb(16 185 129 / .12); color: #059669; }
+.an-tag-bot { background: rgb(245 158 11 / .15); color: #b45309; }
+
+.an-note {
+  padding: .875rem 1rem; border-radius: .5rem; font-size: .8125rem; line-height: 1.9;
+  background: rgb(var(--primary-500, 99 102 241) / .07);
+  border: 1px solid rgb(var(--primary-500, 99 102 241) / .2);
+  color: var(--admin-strong); margin-bottom: 1.25rem;
+}
+.an-note-warn { background: rgb(245 158 11 / .08); border-color: rgb(245 158 11 / .25); }
+.an-note code {
+  display: inline-block; padding: .1rem .35rem; margin: 0 .15rem;
+  background: rgb(0 0 0 / .06); border-radius: .25rem; font-size: .75rem;
+}
+
+html.dark .an-list-fill { background: rgb(var(--primary-400, 129 140 248) / .18); }
+html.dark .an-tag { background: rgb(255 255 255 / .08); }
+html.dark .an-note code { background: rgb(255 255 255 / .1); }
+
+/* ---------- tables: faint vertical lines between columns ---------- */
+/* Fainter than the horizontal row lines: just enough to see the columns. */
+.fi-ta-table > thead > tr > th + th,
+.fi-ta-table > tbody > tr > td + td {
+  border-inline-start: 1px solid rgb(var(--gray-200) / .55);
+}
+html.dark .fi-ta-table > thead > tr > th + th,
+html.dark .fi-ta-table > tbody > tr > td + td {
+  border-inline-start-color: rgba(255, 255, 255, .05);
+}
+
+/* The labelled actions column («عملیات»): narrow, label and ⋮ at the far
+   (left, in RTL) edge instead of floating in the middle of the table. */
+.fi-ta-table:has(.fi-ta-actions) > thead > tr > th:last-child { width: 1%; white-space: nowrap; }
+.fi-ta-table:has(.fi-ta-actions) > thead > tr > th:last-child > * { justify-content: flex-end; text-align: end; }
+.fi-ta-table .fi-ta-actions { justify-content: flex-end; }

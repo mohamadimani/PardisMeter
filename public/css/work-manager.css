@@ -1,0 +1,279 @@
+/*
+ * Work manager + AI assistant pages (dashboard, reports, calendar, chat).
+ *
+ * Plain CSS on purpose. The panel uses Filament's prebuilt stylesheet (no
+ * compiled theme, because the host cannot run a Node build), so Tailwind
+ * classes that Filament itself never uses — p-5, rounded-2xl, bg-success-50,
+ * xl:grid-cols-4 … — simply do not exist there. Views written with them had
+ * no padding, no colours and no columns. Everything here is a `wm-` class.
+ *
+ * Colours come from Filament's palette variables (RGB triplets such as
+ * --primary-600) and the admin theme (--admin-panel-bg …), so the pages follow
+ * the panel colour and dark mode.
+ */
+
+.wm-page { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ---------- header ---------- */
+.wm-hero {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.25rem 1.5rem; border-radius: 1rem;
+  background: linear-gradient(135deg, rgb(var(--primary-600)), rgb(var(--primary-800)));
+  color: #fff;
+}
+.wm-hero h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.wm-hero p { margin: .35rem 0 0; font-size: .875rem; opacity: .85; }
+.wm-hero .wm-actions .wm-btn { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.25); }
+.wm-hero .wm-actions .wm-btn:hover { background: rgba(255,255,255,.24); }
+
+.wm-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wm-btn {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem;
+  border-radius: .65rem; border: 1px solid var(--admin-panel-border, #e4e7ec);
+  background: var(--admin-panel-bg, #fff); color: var(--admin-strong, #111827);
+  font-size: .8125rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: .15s;
+}
+.wm-btn:hover { border-color: rgb(var(--primary-400)); color: rgb(var(--primary-600)); }
+.wm-btn svg { width: 1rem; height: 1rem; }
+.wm-btn-primary { background: rgb(var(--primary-600)); border-color: rgb(var(--primary-600)); color: #fff; }
+.wm-btn-primary:hover { background: rgb(var(--primary-700)); color: #fff; }
+
+/* ---------- stat cards ---------- */
+.wm-stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.wm-stat {
+  --tone: var(--primary-600);
+  position: relative; display: flex; align-items: center; gap: 1rem;
+  padding: 1.15rem 1.25rem; border-radius: 1rem; text-decoration: none;
+  background: var(--admin-panel-bg, #fff); border: 1px solid var(--admin-panel-border, #e4e7ec);
+  box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: .15s;
+}
+a.wm-stat:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(16,24,40,.08); border-color: rgb(var(--tone) / .45); }
+.wm-stat-icon {
+  flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .85rem;
+  background: rgb(var(--tone) / .12); color: rgb(var(--tone));
+}
+.wm-stat-icon svg { width: 1.4rem; height: 1.4rem; }
+.wm-stat-label { font-size: .8125rem; color: rgb(var(--gray-500)); }
+.wm-stat-value { margin-top: .15rem; font-size: 1.5rem; font-weight: 800; line-height: 1.2; color: var(--admin-strong, #111827); }
+.wm-stat-value small { font-size: .75rem; font-weight: 500; color: rgb(var(--gray-500)); margin-inline-start: .25rem; }
+.wm-tone-danger { --tone: var(--danger-600); }
+.wm-tone-success { --tone: var(--success-600); }
+.wm-tone-warning { --tone: var(--warning-600); }
+.wm-tone-info { --tone: var(--info-600); }
+.wm-tone-gray { --tone: var(--gray-500); }
+
+/* ---------- cards ---------- */
+.wm-grid-2 { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 1100px) { .wm-grid-2 { grid-template-columns: 1fr 1fr; } }
+.wm-grid-3 { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 1100px) { .wm-grid-3 { grid-template-columns: 2fr 1fr; } }
+
+.wm-card {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--admin-panel-bg, #fff); border: 1px solid var(--admin-panel-border, #e4e7ec);
+  border-radius: 1rem; box-shadow: 0 1px 2px rgba(16,24,40,.04); overflow: hidden;
+}
+.wm-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--admin-panel-border, #e4e7ec);
+}
+.wm-card-title { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .95rem; font-weight: 700; color: var(--admin-strong, #111827); }
+.wm-card-title svg { width: 1.15rem; height: 1.15rem; color: rgb(var(--tone, var(--primary-600))); }
+.wm-card-title .wm-count { font-size: .75rem; font-weight: 700; padding: .05rem .5rem; border-radius: 999px; background: rgb(var(--gray-100)); color: rgb(var(--gray-600)); }
+.wm-link { font-size: .8125rem; font-weight: 600; color: rgb(var(--primary-600)); text-decoration: none; white-space: nowrap; }
+.wm-link:hover { text-decoration: underline; }
+.wm-card-body { padding: .25rem 1.25rem 1rem; }
+.wm-card-body.wm-pad { padding: 1.25rem; }
+
+.wm-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .8rem 0; border-top: 1px solid var(--admin-panel-border, #e4e7ec);
+  text-decoration: none; color: inherit;
+}
+.wm-row:first-child { border-top: 0; }
+a.wm-row:hover .wm-row-title { color: rgb(var(--primary-600)); }
+.wm-row-main { min-width: 0; flex: 1; }
+.wm-row-title { font-size: .875rem; font-weight: 600; color: var(--admin-strong, #111827); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wm-row-meta { margin-top: .2rem; font-size: .75rem; color: rgb(var(--gray-500)); display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.wm-row-meta span { display: inline-flex; align-items: center; gap: .25rem; }
+.wm-row-meta svg { width: .85rem; height: .85rem; }
+
+.wm-badge {
+  --tone: var(--gray-500);
+  flex: none; display: inline-flex; align-items: center; gap: .3rem;
+  padding: .2rem .6rem; border-radius: 999px; font-size: .72rem; font-weight: 700; white-space: nowrap;
+  background: rgb(var(--tone) / .12); color: rgb(var(--tone));
+}
+
+.wm-progress { height: .45rem; border-radius: 999px; background: rgb(var(--gray-200)); overflow: hidden; margin-top: .5rem; }
+.wm-progress > span { display: block; height: 100%; border-radius: inherit; background: rgb(var(--primary-500)); }
+
+.wm-empty { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 2rem 1rem; text-align: center; font-size: .8125rem; color: rgb(var(--gray-500)); }
+.wm-empty svg { width: 2rem; height: 2rem; color: rgb(var(--gray-300)); }
+
+/* ---------- money ---------- */
+.wm-money-pos { color: rgb(var(--success-600)); }
+.wm-money-neg { color: rgb(var(--danger-600)); }
+
+.wm-bars { display: flex; align-items: flex-end; gap: .75rem; height: 180px; padding-top: .5rem; }
+.wm-bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .4rem; height: 100%; min-width: 0; }
+.wm-bar-pair { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
+.wm-bar { width: 42%; max-width: 22px; border-radius: 6px 6px 2px 2px; min-height: 2px; }
+.wm-bar.in { background: rgb(var(--success-500)); }
+.wm-bar.out { background: rgb(var(--danger-400)); }
+.wm-bar-label { font-size: .7rem; color: rgb(var(--gray-500)); white-space: nowrap; }
+.wm-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .75rem; color: rgb(var(--gray-500)); }
+.wm-legend i { display: inline-block; width: .65rem; height: .65rem; border-radius: 3px; margin-inline-end: .35rem; vertical-align: middle; }
+
+.wm-table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+.wm-table th { text-align: start; padding: .7rem 1rem; font-size: .75rem; font-weight: 700; color: rgb(var(--gray-500)); background: rgb(var(--gray-50)); border-bottom: 1px solid var(--admin-panel-border, #e4e7ec); white-space: nowrap; }
+.wm-table td { padding: .75rem 1rem; border-bottom: 1px solid var(--admin-panel-border, #e4e7ec); color: var(--admin-strong, #111827); }
+.wm-table tr:last-child td { border-bottom: 0; }
+.wm-table tr:hover td { background: rgb(var(--gray-50)); }
+.wm-table-wrap { overflow-x: auto; }
+
+.wm-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; }
+.wm-filter label { display: flex; flex-direction: column; gap: .35rem; font-size: .75rem; font-weight: 600; color: rgb(var(--gray-500)); min-width: 11rem; }
+.wm-chip { padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--admin-panel-border, #e4e7ec); background: transparent; font-size: .75rem; font-weight: 600; color: rgb(var(--gray-600)); cursor: pointer; }
+.wm-chip:hover, .wm-chip.is-on { border-color: rgb(var(--primary-500)); color: rgb(var(--primary-600)); background: rgb(var(--primary-500) / .08); }
+
+/* ---------- calendar ---------- */
+.wm-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.25rem; }
+.wm-cal-title { font-size: 1.15rem; font-weight: 800; color: var(--admin-strong, #111827); }
+.wm-cal-wrap { overflow-x: auto; }
+.wm-cal { display: grid; grid-template-columns: repeat(7, minmax(110px, 1fr)); min-width: 780px; }
+.wm-cal-dow { padding: .6rem; text-align: center; font-size: .75rem; font-weight: 700; color: rgb(var(--gray-500)); background: rgb(var(--gray-50)); border-bottom: 1px solid var(--admin-panel-border, #e4e7ec); }
+.wm-cal-day {
+  min-height: 118px; padding: .45rem; display: flex; flex-direction: column; gap: .3rem;
+  border-bottom: 1px solid var(--admin-panel-border, #e4e7ec); border-inline-start: 1px solid var(--admin-panel-border, #e4e7ec);
+  min-width: 0;
+}
+.wm-cal-day:nth-child(7n + 1) { border-inline-start: 0; }
+.wm-cal-day.is-out { background: rgb(var(--gray-50)); }
+.wm-cal-day.is-out .wm-cal-num { opacity: .45; }
+.wm-cal-day.is-friday .wm-cal-num { color: rgb(var(--danger-500)); }
+.wm-cal-num { align-self: flex-start; display: grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 .3rem; border-radius: 999px; font-size: .8125rem; font-weight: 700; color: rgb(var(--gray-600)); }
+.wm-cal-day.is-today { background: rgb(var(--primary-500) / .06); }
+.wm-cal-day.is-today .wm-cal-num { background: rgb(var(--primary-600)); color: #fff; }
+
+.wm-ev {
+  --tone: var(--primary-600);
+  display: flex; align-items: center; gap: .3rem; min-width: 0;
+  padding: .2rem .4rem; border-radius: .4rem; border-inline-start: 3px solid rgb(var(--tone));
+  background: rgb(var(--tone) / .10); color: var(--admin-strong, #111827);
+  font-size: .72rem; line-height: 1.5; text-decoration: none;
+}
+.wm-ev:hover { background: rgb(var(--tone) / .2); }
+.wm-ev-time { flex: none; font-weight: 700; color: rgb(var(--tone)); }
+.wm-ev-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wm-ev.is-done .wm-ev-text { text-decoration: line-through; opacity: .6; }
+.wm-ev-task { --tone: var(--info-600); }
+.wm-ev-reminder { --tone: var(--warning-600); }
+.wm-ev-project { --tone: var(--success-600); }
+.wm-more { align-self: flex-start; padding: .1rem .4rem; border: 0; border-radius: .4rem; background: transparent; font-size: .72rem; font-weight: 700; color: rgb(var(--primary-600)); cursor: pointer; }
+.wm-more:hover { background: rgb(var(--primary-500) / .1); }
+
+.wm-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 3px; margin-inline-end: .35rem; vertical-align: middle; background: rgb(var(--tone)); }
+
+/* Day details pop-up when a day has more than fits */
+.wm-modal-bg { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: rgba(15,23,42,.45); }
+.wm-modal { width: 100%; max-width: 28rem; max-height: 80vh; overflow: auto; border-radius: 1rem; background: var(--admin-panel-bg, #fff); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.wm-modal .wm-ev { font-size: .8125rem; padding: .45rem .6rem; }
+.wm-modal-list { display: flex; flex-direction: column; gap: .4rem; padding: 1rem 1.25rem 1.25rem; }
+
+/* ---------- assistant chat ---------- */
+.wm-chat { display: flex; flex-direction: column; height: calc(100vh - 13rem); min-height: 520px; }
+.wm-chat-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.25rem; border-bottom: 1px solid var(--admin-panel-border, #e4e7ec); }
+.wm-chat-who { display: flex; align-items: center; gap: .75rem; }
+.wm-avatar { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; background: rgb(var(--primary-600)); color: #fff; }
+.wm-avatar svg { width: 1.15rem; height: 1.15rem; }
+.wm-avatar.is-user { background: rgb(var(--gray-200)); color: rgb(var(--gray-700)); }
+.wm-chat-who b { display: block; font-size: .9rem; color: var(--admin-strong, #111827); }
+.wm-chat-who small { font-size: .72rem; color: rgb(var(--success-600)); }
+.wm-chat-who small.is-off { color: rgb(var(--warning-600)); }
+
+.wm-chat-body { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; scroll-behavior: smooth; }
+/* Never shrink a message to fit: the list scrolls instead. The action cards
+   have overflow:hidden, which lets flexbox squeeze them to zero height once
+   the list is longer than the box — they turned into thin lines. */
+.wm-chat-body > * { flex-shrink: 0; }
+.wm-msg { display: flex; align-items: flex-end; gap: .6rem; max-width: 85%; }
+.wm-msg.is-user { align-self: flex-start; flex-direction: row; }
+.wm-msg.is-bot { align-self: flex-end; flex-direction: row-reverse; }
+.wm-bubble { padding: .7rem 1rem; border-radius: 1rem; font-size: .875rem; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
+.wm-msg.is-user .wm-bubble { background: rgb(var(--primary-600)); color: #fff; border-start-start-radius: .3rem; }
+.wm-msg.is-bot .wm-bubble { background: rgb(var(--gray-100)); color: var(--admin-strong, #111827); border-start-end-radius: .3rem; }
+.wm-msg-time { margin-top: .25rem; font-size: .68rem; color: rgb(var(--gray-400)); }
+.wm-msg.is-user .wm-msg-time { text-align: start; }
+.wm-msg.is-bot .wm-msg-time { text-align: end; }
+
+.wm-action { align-self: flex-end; width: min(100%, 34rem); border-radius: 1rem; border: 1px solid var(--admin-panel-border, #e4e7ec); background: var(--admin-panel-bg, #fff); overflow: hidden; }
+.wm-action-head { display: flex; align-items: center; gap: .5rem; padding: .65rem 1rem; font-size: .8125rem; font-weight: 700; background: rgb(var(--tone, var(--primary-600)) / .08); color: rgb(var(--tone, var(--primary-600))); }
+.wm-action-head svg { width: 1rem; height: 1rem; }
+.wm-action-body { padding: .75rem 1rem; font-size: .8125rem; line-height: 2; white-space: pre-wrap; color: var(--admin-strong, #111827); }
+.wm-action-foot { display: flex; flex-wrap: wrap; gap: .5rem; padding: .65rem 1rem; border-top: 1px solid var(--admin-panel-border, #e4e7ec); }
+
+.wm-typing { display: inline-flex; gap: .3rem; padding: .9rem 1rem; }
+.wm-typing i { width: .45rem; height: .45rem; border-radius: 999px; background: rgb(var(--gray-400)); animation: wm-blink 1.2s infinite both; }
+.wm-typing i:nth-child(2) { animation-delay: .2s; }
+.wm-typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes wm-blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.wm-welcome { margin: auto; max-width: 30rem; text-align: center; padding: 1rem; }
+.wm-welcome .wm-avatar { width: 3.5rem; height: 3.5rem; margin: 0 auto 1rem; }
+.wm-welcome .wm-avatar svg { width: 1.75rem; height: 1.75rem; }
+.wm-welcome h3 { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--admin-strong, #111827); }
+.wm-welcome p { margin: .5rem 0 1rem; font-size: .8125rem; color: rgb(var(--gray-500)); line-height: 1.9; }
+.wm-suggest { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+
+.wm-composer { padding: .9rem 1.25rem 1rem; border-top: 1px solid var(--admin-panel-border, #e4e7ec); }
+.wm-composer-box { display: flex; align-items: flex-end; gap: .5rem; padding: .4rem .4rem .4rem .75rem; border-radius: 1rem; border: 1px solid var(--admin-panel-border, #e4e7ec); background: var(--admin-input-bg, #fff); }
+.wm-composer-box:focus-within { border-color: rgb(var(--primary-500)); box-shadow: 0 0 0 3px rgb(var(--primary-500) / .15); }
+.wm-composer textarea { flex: 1; min-height: 2.5rem; max-height: 10rem; resize: none; border: 0 !important; box-shadow: none !important; background: transparent !important; padding: .5rem .25rem; font-size: .875rem; line-height: 1.8; color: var(--admin-strong, #111827); outline: none; }
+.wm-icon-btn { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .75rem; border: 0; cursor: pointer; transition: .15s; background: rgb(var(--gray-100)); color: rgb(var(--gray-700)); }
+.wm-icon-btn:hover { background: rgb(var(--gray-200)); }
+.wm-icon-btn svg { width: 1.2rem; height: 1.2rem; }
+.wm-icon-btn.is-send { background: rgb(var(--primary-600)); color: #fff; }
+.wm-icon-btn.is-send:hover { background: rgb(var(--primary-700)); }
+.wm-icon-btn.is-rec { background: rgb(var(--danger-600)); color: #fff; animation: wm-pulse 1.2s infinite; }
+.wm-icon-btn[disabled] { opacity: .55; cursor: default; }
+@keyframes wm-pulse { 50% { box-shadow: 0 0 0 6px rgb(var(--danger-500) / .2); } }
+.wm-spin { animation: wm-rot 1s linear infinite; }
+@keyframes wm-rot { to { transform: rotate(360deg); } }
+.wm-hint { margin-top: .45rem; font-size: .7rem; color: rgb(var(--gray-400)); }
+
+.wm-pending-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 1.25rem; padding: .6rem .9rem; border-radius: .75rem; background: rgb(var(--success-500) / .1); color: rgb(var(--success-700)); font-size: .8125rem; font-weight: 600; }
+
+/* ---------- dark mode ---------- */
+.dark .wm-stat-label, .dark .wm-row-meta { color: rgb(var(--gray-400)); }
+.dark .wm-msg.is-bot .wm-bubble { background: #44475A; }
+.dark .wm-cal-dow, .dark .wm-cal-day.is-out, .dark .wm-table th, .dark .wm-table tr:hover td { background: rgba(255,255,255,.03); }
+.dark .wm-progress { background: rgba(255,255,255,.1); }
+.dark .wm-card-title .wm-count, .dark .wm-icon-btn { background: rgba(255,255,255,.08); color: #F8F8F2; }
+.dark .wm-avatar.is-user { background: rgba(255,255,255,.12); color: #F8F8F2; }
+
+[x-cloak] { display: none !important; }
+
+/* ---------- amount fields (App\Support\Money, public/js/toman-words.js) ---------- */
+.toman-words { margin-top: .35rem; font-size: .75rem; line-height: 1.7; color: rgb(var(--primary-600)); font-weight: 600; }
+.toman-words:empty { display: none; }
+input[data-toman] { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+/* ---------- morning report: the AI manager's note ---------- */
+.wm-ai-note { white-space: pre-wrap; line-height: 2.1; font-size: .9rem; color: var(--admin-strong, #111827); padding: .25rem .9rem; border-inline-start: 3px solid rgb(var(--primary-500)); background: rgb(var(--primary-500) / .05); border-radius: .5rem; }
+
+/* ---------- dashboard quick links (App\Filament\Widgets\QuickLinks) ---------- */
+.wm-quick { display: grid; gap: .875rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.wm-quick-item {
+  --tone: var(--primary-600);
+  position: relative; display: flex; align-items: center; gap: .8rem; min-height: 4.25rem;
+  padding: .8rem 1rem; border-radius: 1rem; text-decoration: none; overflow: hidden;
+  background: var(--admin-panel-bg, #fff); border: 1px solid var(--admin-panel-border, #e4e7ec);
+  box-shadow: 0 2px 8px rgba(16,24,40,.035); transition: transform .16s, border-color .16s, box-shadow .16s;
+}
+.wm-quick-item::before { content: ''; position: absolute; inset-block: .7rem; inset-inline-start: 0; width: 3px; border-radius: 0 3px 3px 0; background: rgb(var(--tone)); opacity: .75; }
+.wm-quick-item:hover { transform: translateY(-2px); border-color: rgb(var(--tone) / .38); box-shadow: 0 9px 22px rgba(16,24,40,.09); }
+.wm-quick-item:focus-visible { outline: 3px solid rgb(var(--tone) / .28); outline-offset: 2px; }
+.wm-quick-item .wm-stat-icon { width: 2.55rem; height: 2.55rem; border-radius: .85rem; background: rgb(var(--tone) / .1); color: rgb(var(--tone)); }
+.wm-quick-label { font-size: .875rem; font-weight: 700; color: var(--admin-strong, #111827); }
+.wm-tone-primary { --tone: var(--primary-600); }

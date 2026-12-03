@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="lh-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.55" stop-color="#3730a3"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <radialGradient id="lh-glow" cx="0.72" cy="0.28" r="0.6">
+      <stop offset="0" stop-color="#a5b4fc" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a5b4fc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lh-drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0e7ff"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#lh-bg)"/>
+  <rect width="1200" height="900" fill="url(#lh-glow)"/>
+
+  <!-- subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="2">
+    <path d="M0 225 H1200 M0 450 H1200 M0 675 H1200 M300 0 V900 M600 0 V900 M900 0 V900"/>
+  </g>
+
+  <!-- molecular chain (hydrocarbon) -->
+  <g stroke="#c7d2fe" stroke-opacity="0.8" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M170 560 L320 470 L470 560 L620 470 L770 560 L920 470"/>
+    <path d="M320 470 L320 330"/>
+    <path d="M620 470 L620 330"/>
+    <path d="M920 470 L920 330"/>
+  </g>
+  <g fill="#eef2ff">
+    <circle cx="170" cy="560" r="26"/>
+    <circle cx="320" cy="470" r="34"/>
+    <circle cx="470" cy="560" r="26"/>
+    <circle cx="620" cy="470" r="34"/>
+    <circle cx="770" cy="560" r="26"/>
+    <circle cx="920" cy="470" r="34"/>
+  </g>
+  <g fill="#a5b4fc">
+    <circle cx="320" cy="330" r="20"/>
+    <circle cx="620" cy="330" r="20"/>
+    <circle cx="920" cy="330" r="20"/>
+  </g>
+
+  <!-- droplet -->
+  <path d="M600 610 C 690 700 740 760 740 815 a 140 140 0 0 1 -280 0 C 460 760 510 700 600 610 Z"
+        fill="url(#lh-drop)" fill-opacity="0.92"/>
+  <path d="M566 770 a 40 40 0 0 0 26 40" stroke="#ffffff" stroke-opacity="0.7" stroke-width="9" fill="none" stroke-linecap="round"/>
+
+  <text x="600" y="150" fill="#e0e7ff" fill-opacity="0.9" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" letter-spacing="6">LIGHT HYDROCARBON</text>
+  <text x="600" y="200" fill="#c7d2fe" fill-opacity="0.7" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" letter-spacing="10">CASPIAN FERDOWS IRANIAN</text>
+</svg>

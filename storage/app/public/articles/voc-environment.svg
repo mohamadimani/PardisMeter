@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="voc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#064e3b"/>
+      <stop offset="0.6" stop-color="#115e59"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#voc-bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="2">
+    <path d="M0 168 H1200 M0 336 H1200 M0 504 H1200 M400 0 V675 M800 0 V675"/>
+  </g>
+  <!-- leaf -->
+  <g transform="translate(880,338)">
+    <path d="M0 150 C -120 60 -120 -80 0 -160 C 120 -80 120 60 0 150 Z" fill="#34d399" fill-opacity="0.85"/>
+    <path d="M0 150 L0 -150" stroke="#ecfdf5" stroke-width="7" stroke-opacity="0.85"/>
+    <path d="M0 20 L70 -40 M0 60 L80 10 M0 -30 L60 -90" stroke="#ecfdf5" stroke-width="5" stroke-opacity="0.7" fill="none"/>
+  </g>
+  <!-- molecular accent + rising vapor dots -->
+  <g stroke="#a7f3d0" stroke-opacity="0.75" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M150 480 L270 410 L390 480 L510 410"/>
+  </g>
+  <g fill="#ecfdf5"><circle cx="150" cy="480" r="18"/><circle cx="270" cy="410" r="24"/><circle cx="390" cy="480" r="18"/><circle cx="510" cy="410" r="24"/></g>
+  <g fill="#ecfdf5" fill-opacity="0.55"><circle cx="300" cy="300" r="10"/><circle cx="350" cy="240" r="8"/><circle cx="410" cy="290" r="7"/></g>
+  <text x="90" y="150" fill="#ecfdf5" font-family="Arial, sans-serif" font-size="46" font-weight="bold" letter-spacing="2">ENVIRONMENT &amp; VOC</text>
+  <text x="90" y="205" fill="#a7f3d0" fill-opacity="0.85" font-family="Arial, sans-serif" font-size="26" letter-spacing="3">HYDROCARBON SOLVENTS</text>
+</svg>

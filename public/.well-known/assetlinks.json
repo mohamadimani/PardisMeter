@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "ir.bamboweb.app",
+        "sha256_cert_fingerprints": ["A4:7E:43:48:58:99:29:8D:77:EB:54:F2:2F:9B:3B:00:3D:1F:71:79:E8:3C:86:6C:CE:36:B1:43:7D:7C:A3:0B"]
+      }
+    }]

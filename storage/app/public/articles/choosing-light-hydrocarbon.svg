@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="ch-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#ch-bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="2">
+    <path d="M0 168 H1200 M0 336 H1200 M0 504 H1200 M400 0 V675 M800 0 V675"/>
+  </g>
+  <!-- quality badge -->
+  <g transform="translate(880,338)">
+    <circle r="150" fill="#4f46e5" fill-opacity="0.25"/>
+    <circle r="110" fill="none" stroke="#a5b4fc" stroke-width="8" stroke-opacity="0.8"/>
+    <path d="M-52 6 L-16 46 L60 -40" fill="none" stroke="#eef2ff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- molecular accent -->
+  <g stroke="#c7d2fe" stroke-opacity="0.75" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M150 470 L270 400 L390 470 L510 400"/>
+    <path d="M270 400 L270 300 M510 400 L510 300"/>
+  </g>
+  <g fill="#eef2ff"><circle cx="150" cy="470" r="18"/><circle cx="270" cy="400" r="24"/><circle cx="390" cy="470" r="18"/><circle cx="510" cy="400" r="24"/></g>
+  <text x="90" y="150" fill="#e0e7ff" font-family="Arial, sans-serif" font-size="46" font-weight="bold" letter-spacing="2">QUALITY &amp; SOURCING</text>
+  <text x="90" y="205" fill="#c7d2fe" fill-opacity="0.8" font-family="Arial, sans-serif" font-size="26" letter-spacing="3">LIGHT HYDROCARBON</text>
+</svg>
