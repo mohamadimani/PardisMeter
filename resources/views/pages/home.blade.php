@@ -70,6 +70,41 @@
                                     @endforeach
                                 </div>
                             @endif
+                        @elseif ($featuredProjects->isNotEmpty())
+                            @foreach ($featuredProjects as $index => $project)
+                                <figure class="absolute inset-0 overflow-hidden transition-opacity duration-700 {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}" data-home-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                                    @if ($project->cover_image)
+                                        <img src="{{ \\Illuminate\\Support\\Facades\\Storage::disk('public')->url($project->cover_image) }}" alt="{{ $project->getTranslation('title', $locale) }}" class="absolute inset-0 h-full w-full object-cover" @if ($index !== 0) loading="lazy" @endif>
+                                    @else
+                                        <div class="absolute inset-0 bg-gradient-to-br from-[#dbeafe] via-[#93c5fd] to-[#1e3a8a]">
+                                            <svg viewBox="0 0 620 540" class="absolute inset-0 h-full w-full opacity-90" fill="none" aria-hidden="true">
+                                                <circle cx="470" cy="105" r="58" fill="#fff" fill-opacity=".35"/>
+                                                <path d="M0 430L620 370V540H0V430Z" fill="#dbeafe"/>
+                                                <path d="M95 440V188L252 134V440H95Z" fill="#fff" stroke="#bfdbfe" stroke-width="5"/>
+                                                <path d="M252 440V88L435 34V440H252Z" fill="#eff6ff" stroke="#bfdbfe" stroke-width="5"/>
+                                                <path d="M435 440V220L545 181V440H435Z" fill="#fff" stroke="#bfdbfe" stroke-width="5"/>
+                                                <path d="M124 221L224 187M124 268L224 234M124 315L224 281M124 362L224 328M124 409L224 375M286 124L401 90M286 171L401 137M286 218L401 184M286 265L401 231M286 312L401 278M286 359L401 325M286 406L401 372M458 255L520 233M458 302L520 280M458 349L520 327M458 396L520 374" stroke="#60a5fa" stroke-width="8" stroke-linecap="round"/>
+                                            </svg>
+                                        </div>
+                                    @endif
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent"></div>
+                                    <figcaption class="absolute inset-x-0 bottom-0 z-10 p-6 text-white sm:p-7">
+                                        <span class="inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[11px] font-extrabold text-white backdrop-blur">{{ $label('پروژه نمایشی', 'SHOWCASE PROJECT', 'مشروع تجريبي') }}</span>
+                                        <h2 class="mt-3 text-2xl font-black sm:text-3xl">{{ $project->getTranslation('title', $locale) }}</h2>
+                                        <p class="mt-2 text-sm leading-7 text-white/85">{{ $project->getTranslation('short_description', $locale, false) }}</p>
+                                        <a href="{{ $project->getUrl($locale) }}" class="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-white underline decoration-white/60 underline-offset-4">{{ $label('مشاهده جزئیات پروژه', 'View project details', 'عرض تفاصيل المشروع') }}</a>
+                                    </figcaption>
+                                </figure>
+                            @endforeach
+                            @if ($featuredProjects->count() > 1)
+                                <button type="button" data-home-slider-prev aria-label="{{ $label('اسلاید قبلی', 'Previous slide', 'الشريحة السابقة') }}" class="absolute start-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-lg transition hover:bg-white">‹</button>
+                                <button type="button" data-home-slider-next aria-label="{{ $label('اسلاید بعدی', 'Next slide', 'الشريحة التالية') }}" class="absolute end-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-lg transition hover:bg-white">›</button>
+                                <div class="absolute inset-x-0 bottom-4 z-20 flex justify-center gap-2">
+                                    @foreach ($featuredProjects as $index => $project)
+                                        <button type="button" data-home-slider-dot="{{ $index }}" aria-label="{{ $label('نمایش اسلاید', 'Show slide', 'عرض الشريحة') }} {{ $index + 1 }}" class="h-2.5 rounded-full transition-all {{ $index === 0 ? 'w-7 bg-white' : 'w-2.5 bg-white/55' }}"></button>
+                                    @endforeach
+                                </div>
+                            @endif
                         @elseif ($heroCover)
                             <img src="{{ $heroCover }}" alt="{{ $heroProject->getTranslation('title', $locale) }}" class="absolute inset-0 h-full w-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/5 to-transparent"></div>
