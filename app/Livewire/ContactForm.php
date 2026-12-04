@@ -101,8 +101,6 @@ class ContactForm extends Component
         $this->reset(['name', 'email', 'phone', 'subject', 'message']);
         $this->sent = true;
 
-        // The courier panda runs off with the envelope (resources/js/panda-courier.js).
-        $this->js('window.pandaCourier?.()');
     }
 
     public function render()

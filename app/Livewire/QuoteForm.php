@@ -111,8 +111,6 @@ class QuoteForm extends Component
         $this->reset(['name', 'company', 'phone', 'email', 'product', 'quantity', 'unit', 'packaging', 'message']);
         $this->sent = true;
 
-        // The courier panda runs off with the envelope (resources/js/panda-courier.js).
-        $this->js('window.pandaCourier?.()');
     }
 
     /** Active service titles, offered as the product options. */

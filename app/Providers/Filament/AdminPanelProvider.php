@@ -106,7 +106,6 @@ class AdminPanelProvider extends PanelProvider
                 fn (): \Illuminate\Support\HtmlString => new \Illuminate\Support\HtmlString(
                     '<script src="' . self::versioned('js/admin-sidebar.js') . '"></script>'
                     . '<script src="' . self::versioned('js/jalali-picker.js') . '"></script>'
-                    . '<script src="' . self::versioned('js/admin-confetti.js') . '"></script>'
                     . '<script src="' . self::versioned('js/toman-words.js') . '"></script>'
                 ),
             )
