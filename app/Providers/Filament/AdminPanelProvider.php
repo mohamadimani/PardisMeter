@@ -63,6 +63,7 @@ class AdminPanelProvider extends PanelProvider
              */
             ->navigationGroups([
                 NavigationGroup::make('پروژه‌ها و پیگیری')->icon('heroicon-o-briefcase')->collapsed(),
+                NavigationGroup::make('املاک')->icon('heroicon-o-building-office-2')->collapsed(),
                 NavigationGroup::make('سرمایه‌گذاران')->icon('heroicon-o-users')->collapsed(),
                 NavigationGroup::make('ثبت‌های مالی داخلی')->icon('heroicon-o-banknotes')->collapsed(),
                 NavigationGroup::make('ارتباط با مخاطبان')->icon('heroicon-o-inbox')->collapsed(),
@@ -106,7 +107,6 @@ class AdminPanelProvider extends PanelProvider
                     '<script src="' . self::versioned('js/admin-sidebar.js') . '"></script>'
                     . '<script src="' . self::versioned('js/jalali-picker.js') . '"></script>'
                     . '<script src="' . self::versioned('js/admin-confetti.js') . '"></script>'
-                    . '<script src="' . self::versioned('js/assistant-chat.js') . '"></script>'
                     . '<script src="' . self::versioned('js/toman-words.js') . '"></script>'
                 ),
             )
