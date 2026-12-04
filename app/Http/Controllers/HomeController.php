@@ -1,9 +1,9 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Support\\Seo;
-use App\\Support\\SiteSettings;
+use App\Support\Seo;
+use App\Support\SiteSettings;
 
 class HomeController extends Controller
 {
