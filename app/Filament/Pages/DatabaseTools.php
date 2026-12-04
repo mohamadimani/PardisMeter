@@ -14,13 +14,12 @@ use Illuminate\Support\Str;
 use Throwable;
 
 /**
- * Runs pending migrations and one-off content seeders from the panel, so a
- * new article or project can be imported on shared hosting without opening a
- * terminal.
+ * Runs pending migrations and approved Pardis Meter real-estate seeders.
  *
- * Only seeders named Add…Seeder are offered. Those are written to be safe to
- * re-run (updateOrCreate / lookup-or-create). The base seeders — DatabaseSeeder,
- * SiteSeeder and friends — are never listed: they reset settings and content.
+ * Legacy Add…Seeder classes contain the previous agency's articles, portfolio,
+ * services and Mashhad content. They are intentionally excluded: only new
+ * PardisProperty…Seeder and PardisInvestment…Seeder classes are discoverable.
+ * DatabaseSeeder and SiteSeeder are separate from this one-off seed list.
  */
 class DatabaseTools extends Page
 {
@@ -45,8 +44,11 @@ class DatabaseTools extends Page
 
     public bool $lastOutputFailed = false;
 
-    /** Seeder short names: the AddUiUxArticleSeeder in database/seeders/AddUiUxArticleSeeder.php. */
-    protected const SEEDER_PATTERN = '/^Add[A-Za-z0-9]+Seeder$/';
+    /**
+     * Only purpose-built real-estate seeders may be launched from this page.
+     * Legacy Add… seeders must never import the old agency content again.
+     */
+    protected const SEEDER_PATTERN = '/^Pardis(?:Property|Investment)[A-Za-z0-9]*Seeder$/';
 
     public static function getNavigationLabel(): string
     {
@@ -155,7 +157,7 @@ class DatabaseTools extends Page
     }
 
     /**
-     * Every Add…Seeder in database/seeders with its last recorded run.
+     * Approved PardisProperty… / PardisInvestment… seeders with their last recorded run.
      *
      * The ones still waiting come first — never run, or whose last run failed —
      * then the rest; newest file first within each group. Static so the
@@ -169,7 +171,12 @@ class DatabaseTools extends Page
             ? SeederRun::query()->with('user')->latest('id')->get()->groupBy('seeder')
             : collect();
 
-        return collect(glob(database_path('seeders/Add*Seeder.php')) ?: [])
+        $files = array_merge(
+            glob(database_path('seeders/PardisProperty*Seeder.php')) ?: [],
+            glob(database_path('seeders/PardisInvestment*Seeder.php')) ?: [],
+        );
+
+        return collect($files)
             ->sortByDesc(fn (string $file) => filemtime($file))
             ->map(fn (string $file) => pathinfo($file, PATHINFO_FILENAME))
             ->filter(fn (string $name) => preg_match(self::SEEDER_PATTERN, $name) && class_exists(static::seederClass($name)))
@@ -179,7 +186,9 @@ class DatabaseTools extends Page
 
                 return [
                     'name' => $name,
-                    'label' => defined("{$class}::LABEL") ? constant("{$class}::LABEL") : Str::headline(Str::between($name, 'Add', 'Seeder')),
+                    'label' => defined("{$class}::LABEL")
+                        ? constant("{$class}::LABEL")
+                        : Str::headline(preg_replace('/^Pardis/', '', Str::beforeLast($name, 'Seeder')) ?? $name),
                     'ran_at' => $last ? LocalizedDate::toJalaliDateTime($last->created_at) : null,
                     'ran_by' => $last?->user?->name,
                     'succeeded' => $last?->succeeded,
