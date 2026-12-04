@@ -137,7 +137,7 @@ return [
         'head_office' => 'Head office',
         'branch_default' => 'Branch',
         'title' => 'Contact Us',
-        'subtitle' => 'Questions about Pardis Meter? Send us a message using this form.'
+        'subtitle' => 'Questions about Pardis Meter? Send us a message using this form.',
         'phone' => 'Phone',
         'email' => 'Email',
         'whatsapp' => 'WhatsApp',
