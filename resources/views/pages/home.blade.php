@@ -12,47 +12,7 @@
 @endphp
 
 
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-home-slider]').forEach((slider) => {
-        const slides = Array.from(slider.querySelectorAll('[data-home-slide]'));
-        if (slides.length < 2) return;
-        const dots = Array.from(slider.querySelectorAll('[data-home-slider-dot]'));
-        let active = 0;
-        let timer;
-        const show = (next) => {
-            active = (next + slides.length) % slides.length;
-            slides.forEach((slide, index) => {
-                const visible = index === active;
-                slide.classList.toggle('opacity-100', visible);
-                slide.classList.toggle('opacity-0', !visible);
-                slide.classList.toggle('pointer-events-none', !visible);
-                slide.setAttribute('aria-hidden', visible ? 'false' : 'true');
-            });
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('w-7', index === active);
-                dot.classList.toggle('w-2.5', index !== active);
-                dot.classList.toggle('bg-white', index === active);
-                dot.classList.toggle('bg-white/55', index !== active);
-                dot.setAttribute('aria-current', index === active ? 'true' : 'false');
-            });
-        };
-        const restart = () => {
-            window.clearInterval(timer);
-            timer = window.setInterval(() => show(active + 1), 5000);
-        };
-        slider.querySelector('[data-home-slider-prev]')?.addEventListener('click', () => { show(active - 1); restart(); });
-        slider.querySelector('[data-home-slider-next]')?.addEventListener('click', () => { show(active + 1); restart(); });
-        dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.homeSliderDot)); restart(); }));
-        slider.addEventListener('mouseenter', () => window.clearInterval(timer));
-        slider.addEventListener('mouseleave', restart);
-        show(0);
-        restart();
-    });
-});
-</script>
-@endpush
+
 
 @section('content')
     <section class="pardis-home-hero relative isolate overflow-hidden">
@@ -269,4 +229,44 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="bg-white py-4">
         <div class="container-site text-center text-[11px] leading-6 text-slate-400">{{ $label('این وب‌سایت در حال حاضر برای معرفی و بررسی اطلاعات پروژه‌هاست و به‌تنهایی پیشنهاد سرمایه‌گذاری یا عرضه سهم محسوب نمی‌شود.', 'This website currently presents project information and does not constitute an investment or share offering.', 'يعرض هذا الموقع حالياً معلومات المشاريع فقط ولا يشكل عرضاً استثمارياً أو طرحاً للحصص.') }}</div>
     </div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-home-slider]').forEach((slider) => {
+        const slides = Array.from(slider.querySelectorAll('[data-home-slide]'));
+        if (slides.length < 2) return;
+        const dots = Array.from(slider.querySelectorAll('[data-home-slider-dot]'));
+        let active = 0;
+        let timer;
+        const show = (next) => {
+            active = (next + slides.length) % slides.length;
+            slides.forEach((slide, index) => {
+                const visible = index === active;
+                slide.classList.toggle('opacity-100', visible);
+                slide.classList.toggle('opacity-0', !visible);
+                slide.classList.toggle('pointer-events-none', !visible);
+                slide.setAttribute('aria-hidden', visible ? 'false' : 'true');
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('w-7', index === active);
+                dot.classList.toggle('w-2.5', index !== active);
+                dot.classList.toggle('bg-white', index === active);
+                dot.classList.toggle('bg-white/55', index !== active);
+                dot.setAttribute('aria-current', index === active ? 'true' : 'false');
+            });
+        };
+        const restart = () => {
+            window.clearInterval(timer);
+            timer = window.setInterval(() => show(active + 1), 5000);
+        };
+        slider.querySelector('[data-home-slider-prev]')?.addEventListener('click', () => { show(active - 1); restart(); });
+        slider.querySelector('[data-home-slider-next]')?.addEventListener('click', () => { show(active + 1); restart(); });
+        dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.homeSliderDot)); restart(); }));
+        slider.addEventListener('mouseenter', () => window.clearInterval(timer));
+        slider.addEventListener('mouseleave', restart);
+        show(0);
+        restart();
+    });
+});
+</script>
+
 @endsection
