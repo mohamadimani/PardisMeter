@@ -31,7 +31,7 @@ class AdminPermissions
         'menus' => ['منوها', 'محتوا', [Resources\MenuResource::class]],
 
 
-        'analytics' => ['گزارش بازدید', 'گزارش‌ها', [Pages\Analytics::class, Resources\VisitResource::class, Resources\CampaignLinkResource::class]],
+        'analytics' => ['گزارش بازدید', 'گزارش‌ها', [Pages\Analytics::class, Resources\VisitResource::class]],
 
         'settings' => ['تنظیمات سایت', 'تنظیمات', [Pages\ManageSettings::class]],
         'social_links' => ['شبکه‌های اجتماعی', 'تنظیمات', [Resources\SocialLinkResource::class]],
@@ -39,8 +39,6 @@ class AdminPermissions
 
     /** Only a super admin, never grantable. */
     public const SUPER_ADMIN_ONLY = [
-        Pages\AssistantChat::class,
-        Pages\MorningReport::class,
         Pages\WorkManagerDashboard::class,
         Pages\WorkCalendar::class,
         Pages\WorkReports::class,
@@ -49,6 +47,8 @@ class AdminPermissions
         Resources\WorkTaskResource::class,
         Resources\WorkReminderResource::class,
         Resources\WorkTransactionResource::class,
+        Resources\RealEstateProjectResource::class,
+        Resources\PropertyUnitResource::class,
         Resources\UserResource::class,
         Resources\ActivityLogResource::class,
         Resources\FestivalResource::class,

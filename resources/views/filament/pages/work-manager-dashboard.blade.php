@@ -19,11 +19,9 @@
                 <p>امروز {{ $todayLabel }} · {{ $todayTasks->count() }} کار برای امروز، {{ $upcomingReminders->count() }} یادآوری در هفته‌ی پیش رو</p>
             </div>
             <div class="wm-actions">
-                <a href="{{ \App\Filament\Pages\MorningReport::getUrl() }}" class="wm-btn"><x-heroicon-o-sun /> گزارش صبحگاهی</a>
                 <a href="{{ $urls['newTask'] }}" class="wm-btn"><x-heroicon-o-plus /> وظیفه</a>
                 <a href="{{ $urls['newReminder'] }}" class="wm-btn"><x-heroicon-o-bell /> یادآوری</a>
                 <a href="{{ $urls['newClient'] }}" class="wm-btn"><x-heroicon-o-user-plus /> مشتری</a>
-                <a href="{{ $urls['chat'] }}" class="wm-btn"><x-heroicon-o-sparkles /> دستیار</a>
             </div>
         </div>
 

@@ -103,8 +103,6 @@ class Analytics extends Page
             'countries' => $stats->breakdown('country'),
             'sources' => $stats->breakdown('referer_type', 10, entriesOnly: true),
             'refererHosts' => $stats->breakdown('referer_host', 8),
-            'sourceNames' => $stats->sourceNames(),
-            'leadSources' => $stats->leadSources(),
             'devices' => $stats->breakdown('device_type'),
             'browsers' => $stats->breakdown('browser', 8),
             'platforms' => $stats->breakdown('platform', 8),

@@ -1,7 +1,6 @@
 @php
     use App\Support\Analytics\GeoIp;
     use App\Models\Visit;
-    use App\Support\Analytics\Sources;
 
     /** Bar width as a share of the largest row, so each list reads as a chart. */
     $share = fn ($value, $max) => $max > 0 ? max(2, round($value / $max * 100)) : 0;
@@ -142,8 +141,6 @@
     @php
         $lists = [
             ['از کجا آمدند', $sources, fn ($v) => Visit::SOURCE_LABELS[$v] ?? $v, null],
-            ['منبع ورود (سایت‌ها و لینک‌های تبلیغ)', $sourceNames, fn ($v) => Sources::label($v), null],
-            ['پیام و سفارش به تفکیک منبع', $leadSources, fn ($v) => $v === 'unknown' ? 'نامشخص (پیش از ثبت منبع)' : Sources::label($v), null],
             ['کشور', $countries, fn ($v) => GeoIp::flag($v) . ' ' . GeoIp::name($v), $hasGeo ? null : 'فایل تشخیص کشور نصب نشده است'],
             ['دستگاه', $devices, fn ($v) => Visit::DEVICE_LABELS[$v] ?? $v, null],
             ['مرورگر', $browsers, fn ($v) => $v, null],

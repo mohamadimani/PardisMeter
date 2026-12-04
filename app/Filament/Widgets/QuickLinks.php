@@ -2,8 +2,6 @@
 
 namespace App\Filament\Widgets;
 
-use App\Filament\Pages\AssistantChat;
-use App\Filament\Pages\MorningReport;
 use App\Filament\Resources\ClientResource;
 use App\Filament\Resources\WorkProjectResource;
 use App\Filament\Resources\WorkTaskResource;
@@ -34,8 +32,6 @@ class QuickLinks extends Widget
     public static function links(): array
     {
         $items = [
-            [MorningReport::class, 'گزارش صبحگاهی', 'heroicon-o-sun', 'warning', fn () => MorningReport::getUrl()],
-            [AssistantChat::class, 'گفتگو با دستیار', 'heroicon-o-sparkles', 'primary', fn () => AssistantChat::getUrl()],
             [WorkTaskResource::class, 'وظایف', 'heroicon-o-clipboard-document-check', 'info', fn () => WorkTaskResource::getUrl()],
             [WorkProjectResource::class, 'پروژه‌ها', 'heroicon-o-briefcase', 'success', fn () => WorkProjectResource::getUrl()],
             [ClientResource::class, 'مشتریان', 'heroicon-o-user-group', 'danger', fn () => ClientResource::getUrl()],

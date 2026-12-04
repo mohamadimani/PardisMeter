@@ -4,10 +4,10 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\RealEstateController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocale;
 use App\Support\Locales;
-use App\Support\Seo;
 use Illuminate\Support\Facades\Route;
 
 Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
@@ -32,10 +32,6 @@ Route::get('admin/impersonate/leave', function () {
 })
     ->middleware(['web', \Filament\Http\Middleware\Authenticate::class])
     ->name('admin.impersonate.leave');
-
-Route::get('go/{slug}', App\Http\Controllers\CampaignLinkController::class)
-    ->where('slug', '[A-Za-z0-9_-]+')
-    ->name('campaign.go');
 
 Route::get('/', function () {
     $request = request();
@@ -68,19 +64,8 @@ Route::prefix('{locale}')
         Route::post('offer/{slug}', fn () => abort(410))->name('festival.order');
         Route::get('offer/{slug}', fn (string $locale, string $slug) => redirect()->route('contact', ['locale' => $locale], 301))->name('festival.show');
 
-        // The old agency portfolio is not an investment offer list. Keep the URL,
-        // but show an honest preparation state until the real-estate module is ready.
-        Route::get('projects', function (string $locale) {
-            $seo = Seo::make()
-                ->title($locale === 'fa' ? 'فرصت‌های سرمایه‌گذاری | پردیس متر' : 'Investment Opportunities | Pardis Meter')
-                ->description($locale === 'fa'
-                    ? 'فرصت‌های سرمایه‌گذاری ملکی پردیس متر پس از تکمیل اطلاعات و بررسی‌ها در این بخش معرفی می‌شوند.'
-                    : 'Real estate opportunities will be published here once their information and review are complete.')
-                ->alternatesForRoute('projects.index');
-
-            return view('pages.projects.index', compact('seo'));
-        })->name('projects.index');
-        Route::get('projects/{slug}', fn (string $locale, string $slug) => redirect()->route('projects.index', ['locale' => $locale], 301))->name('projects.show');
+        Route::get('projects', [RealEstateController::class, 'index'])->name('projects.index');
+        Route::get('projects/{slug}', [RealEstateController::class, 'show'])->name('projects.show');
 
         // Keep old article URLs resolvable, but don't publish inherited agency content yet.
         Route::get('articles', fn (string $locale) => redirect()->route('home', ['locale' => $locale], 301))->name('articles.index');

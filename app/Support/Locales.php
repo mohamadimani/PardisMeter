@@ -16,7 +16,7 @@ class Locales
         return config('locales.supported', []);
     }
 
-    /** @return array<int, string> e.g. ['fa','en','ur','ps'] */
+    /** @return array<int, string> e.g. ['fa','en','ar'] */
     public static function codes(): array
     {
         return array_keys(static::all());
@@ -43,16 +43,29 @@ class Locales
         $active = static::activeSetting(); // array of codes, or null when unset
 
         return array_filter(
-            static::all(),
+            static::available(),
             function ($info, $code) use ($configDefault, $active) {
                 if ($code === $configDefault) {
                     return true;
                 }
 
-                return $active !== null
-                    ? in_array($code, $active, true)
-                    : ($info['enabled'] ?? true);
+                return $active === null || in_array($code, $active, true);
             },
+            ARRAY_FILTER_USE_BOTH
+        );
+    }
+
+    /**
+     * Locales enabled in source configuration. Removed languages are no longer
+     * accepted in routes or shown in the public and admin language selectors.
+     */
+    public static function available(): array
+    {
+        $default = config('locales.default', 'fa');
+
+        return array_filter(
+            static::all(),
+            fn ($info, $code) => $code === $default || ($info['enabled'] ?? true),
             ARRAY_FILTER_USE_BOTH
         );
     }

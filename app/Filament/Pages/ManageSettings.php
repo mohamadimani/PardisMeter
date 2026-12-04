@@ -120,10 +120,16 @@ class ManageSettings extends Page implements HasForms
             $data['branches'] = \App\Support\Offices::legacy();
         }
 
-        // Active languages (default: all supported). Stored as a plain array.
-        $data['active_locales'] = (is_array($raw['active_locales'] ?? null) && $raw['active_locales'] !== [])
-            ? array_values($raw['active_locales'])
-            : Locales::codes();
+        // Only source-enabled languages can be selected. Old disabled values
+        // are filtered out, while their translations remain stored in the DB.
+        $availableLocales = array_keys(Locales::available());
+        $activeLocales = (is_array($raw['active_locales'] ?? null) && $raw['active_locales'] !== [])
+            ? array_values(array_intersect($raw['active_locales'], $availableLocales))
+            : $availableLocales;
+        if (! in_array(Locales::default(), $activeLocales, true)) {
+            $activeLocales[] = Locales::default();
+        }
+        $data['active_locales'] = $activeLocales;
 
         $data['site_theme'] = $raw['site_theme'] ?? \App\Support\Themes::default();
 
@@ -167,10 +173,10 @@ class ManageSettings extends Page implements HasForms
                             ->schema([
                                 Forms\Components\CheckboxList::make('active_locales')
                                     ->label('زبان‌های فعال سایت')
-                                    ->options(collect(Locales::all())->mapWithKeys(
+                                    ->options(collect(Locales::available())->mapWithKeys(
                                         fn ($info, $code) => [$code => trim(($info['flag'] ?? '') . '  ' . ($info['name'] ?? $code))]
                                     )->all())
-                                    ->descriptions(collect(Locales::all())->mapWithKeys(
+                                    ->descriptions(collect(Locales::available())->mapWithKeys(
                                         fn ($info, $code) => [$code => $info['english'] ?? '']
                                     )->all())
                                     ->disableOptionWhen(fn (string $value): bool => $value === Locales::default())

@@ -2,11 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Article;
-use App\Models\Category;
 use App\Models\Page;
-use App\Models\Project;
-use App\Models\Service;
+use App\Models\RealEstateProject;
 use App\Support\Locales;
 use App\Support\SiteSettings;
 
@@ -16,38 +13,43 @@ class SitemapController extends Controller
     {
         $entries = [];
 
-        // Static, always-present routes
-        foreach (['home', 'services.index', 'projects.index', 'articles.index', 'contact'] as $routeName) {
-            $entries[] = $this->entry(fn ($l) => route($routeName, ['locale' => $l]), null, $routeName === 'home' ? '1.0' : '0.8');
+        foreach (['home', 'projects.index', 'contact'] as $routeName) {
+            $entries[] = $this->entry(
+                fn ($locale) => route($routeName, ['locale' => $locale]),
+                null,
+                $routeName === 'home' ? '1.0' : '0.8',
+            );
         }
 
-        // Persian-only product page: one URL, no language alternates.
-        $entries[] = [
-            'loc' => route('matabyar', ['locale' => 'fa']),
-            'lastmod' => null,
-            'priority' => '0.9',
-            'alternates' => [],
-        ];
-
-        Service::query()->active()->translatedIn()->get()->each(function (Service $s) use (&$entries) {
-            $entries[] = $this->entry(fn ($l) => $s->getUrl($l), $s->updated_at, '0.7');
+        Page::query()->published()->translatedIn()->get()->each(function (Page $page) use (&$entries) {
+            $entries[] = $this->entry(fn ($locale) => $page->getUrl($locale), $page->updated_at, '0.6');
         });
 
-        Project::query()->active()->translatedIn()->get()->each(function (Project $p) use (&$entries) {
-            $entries[] = $this->entry(fn ($l) => $p->getUrl($l), $p->updated_at, '0.7');
-        });
+        RealEstateProject::query()
+            ->published()
+            ->where('is_indexable', true)
+            ->translatedIn(Locales::default())
+            ->get()
+            ->each(function (RealEstateProject $project) use (&$entries) {
+                $alternates = collect(Locales::enabledCodes())
+                    ->filter(fn (string $locale) => $project->hasSlugIn($locale))
+                    ->mapWithKeys(fn (string $locale) => [
+                        Locales::hreflang($locale) => $project->getUrl($locale),
+                    ])
+                    ->all();
 
-        Page::query()->published()->translatedIn()->get()->each(function (Page $p) use (&$entries) {
-            $entries[] = $this->entry(fn ($l) => $p->getUrl($l), $p->updated_at, '0.6');
-        });
+                $xDefaultKey = Locales::hreflang(Locales::xDefault());
+                if (isset($alternates[$xDefaultKey])) {
+                    $alternates['x-default'] = $alternates[$xDefaultKey];
+                }
 
-        Category::query()->type('article')->active()->translatedIn()->get()->each(function (Category $c) use (&$entries) {
-            $entries[] = $this->entry(fn ($l) => $c->getUrl($l), $c->updated_at, '0.6');
-        });
-
-        Article::query()->published()->translatedIn()->latest('published_at')->get()->each(function (Article $a) use (&$entries) {
-            $entries[] = $this->entry(fn ($l) => $a->getUrl($l), $a->updated_at, '0.7');
-        });
+                $entries[] = [
+                    'loc' => $project->getUrl(Locales::default()),
+                    'lastmod' => $project->updated_at?->toAtomString(),
+                    'priority' => '0.7',
+                    'alternates' => $alternates,
+                ];
+            });
 
         return response()
             ->view('sitemap', ['entries' => $entries])
@@ -80,7 +82,7 @@ class SitemapController extends Controller
     protected function entry(callable $urlFor, $lastmod = null, string $priority = '0.5'): array
     {
         $alternates = collect(Locales::enabledCodes())
-            ->mapWithKeys(fn ($l) => [Locales::hreflang($l) => $urlFor($l)])
+            ->mapWithKeys(fn ($locale) => [Locales::hreflang($locale) => $urlFor($locale)])
             ->all();
 
         $alternates['x-default'] = $urlFor(Locales::xDefault());
