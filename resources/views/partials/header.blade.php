@@ -1,7 +1,7 @@
 @php
-    use App\\Models\\Menu;
-    use App\\Support\\Locales;
-    use App\\Support\\SiteSettings;
+    use App\Models\Menu;
+    use App\Support\Locales;
+    use App\Support\SiteSettings;
     use Illuminate\Support\Facades\Storage;
 
     $locale = app()->getLocale();
