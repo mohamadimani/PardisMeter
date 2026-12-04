@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GalleryImage;
 use App\Models\PropertyUnit;
 use App\Models\RealEstateProject;
 use App\Support\Seo;
@@ -11,6 +12,12 @@ class HomeController extends Controller
     public function index()
     {
         $locale = app()->getLocale();
+        $sliderImages = GalleryImage::query()
+            ->active()
+            ->collection('slider')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
         $publishedProjects = RealEstateProject::query()->published();
 
         $featuredProjects = (clone $publishedProjects)
@@ -47,6 +54,6 @@ class HomeController extends Controller
             ->type('website')
             ->alternatesForRoute('home');
 
-        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats'));
+        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'sliderImages'));
     }
 }
