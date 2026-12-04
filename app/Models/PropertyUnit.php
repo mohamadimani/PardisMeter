@@ -38,24 +38,32 @@ class PropertyUnit extends Model
         return $this->belongsTo(RealEstateProject::class);
     }
 
-    public function unitTypeLabel(): string
+    public function unitTypeLabel(?string $locale = null): string
     {
-        return [
-            'apartment' => 'آپارتمان',
-            'commercial' => 'واحد تجاری',
-            'office' => 'واحد اداری',
-            'parking' => 'پارکینگ',
-            'storage' => 'انباری',
-        ][$this->unit_type] ?? $this->unit_type;
+        $locale ??= app()->getLocale();
+
+        $labels = [
+            'apartment' => ['fa' => 'آپارتمان', 'en' => 'Apartment', 'ar' => 'شقة'],
+            'commercial' => ['fa' => 'واحد تجاری', 'en' => 'Commercial unit', 'ar' => 'وحدة تجارية'],
+            'office' => ['fa' => 'واحد اداری', 'en' => 'Office unit', 'ar' => 'وحدة مكتبية'],
+            'parking' => ['fa' => 'پارکینگ', 'en' => 'Parking', 'ar' => 'موقف سيارات'],
+            'storage' => ['fa' => 'انباری', 'en' => 'Storage', 'ar' => 'مخزن'],
+        ];
+
+        return $labels[$this->unit_type][$locale] ?? $labels[$this->unit_type]['fa'] ?? (string) $this->unit_type;
     }
 
-    public function statusLabel(): string
+    public function statusLabel(?string $locale = null): string
     {
-        return [
-            'available' => 'قابل ارائه',
-            'reserved' => 'رزروشده',
-            'sold' => 'واگذارشده',
-            'unavailable' => 'فعلاً غیرقابل ارائه',
-        ][$this->status] ?? $this->status;
+        $locale ??= app()->getLocale();
+
+        $labels = [
+            'available' => ['fa' => 'قابل ارائه', 'en' => 'Available', 'ar' => 'متاحة'],
+            'reserved' => ['fa' => 'رزروشده', 'en' => 'Reserved', 'ar' => 'محجوزة'],
+            'sold' => ['fa' => 'فروخته‌شده', 'en' => 'Sold', 'ar' => 'مباعة'],
+            'unavailable' => ['fa' => 'فعلاً غیرقابل ارائه', 'en' => 'Unavailable', 'ar' => 'غير متاحة حالياً'],
+        ];
+
+        return $labels[$this->status][$locale] ?? $labels[$this->status]['fa'] ?? (string) $this->status;
     }
 }

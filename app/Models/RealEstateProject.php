@@ -77,23 +77,31 @@ class RealEstateProject extends Model
         ]);
     }
 
-    public function propertyTypeLabel(): string
+    public function propertyTypeLabel(?string $locale = null): string
     {
-        return [
-            'residential' => 'مسکونی',
-            'commercial' => 'تجاری',
-            'office' => 'اداری',
-            'mixed' => 'مختلط',
-        ][$this->property_type] ?? $this->property_type;
+        $locale ??= app()->getLocale();
+
+        $labels = [
+            'residential' => ['fa' => 'مسکونی', 'en' => 'Residential', 'ar' => 'سكني'],
+            'commercial' => ['fa' => 'تجاری', 'en' => 'Commercial', 'ar' => 'تجاري'],
+            'office' => ['fa' => 'اداری', 'en' => 'Office', 'ar' => 'مكتبي'],
+            'mixed' => ['fa' => 'مختلط', 'en' => 'Mixed use', 'ar' => 'متعدد الاستخدامات'],
+        ];
+
+        return $labels[$this->property_type][$locale] ?? $labels[$this->property_type]['fa'] ?? (string) $this->property_type;
     }
 
-    public function statusLabel(): string
+    public function statusLabel(?string $locale = null): string
     {
-        return [
-            'planning' => 'در مرحله برنامه‌ریزی',
-            'under_construction' => 'در حال ساخت',
-            'completed' => 'تکمیل‌شده',
-            'paused' => 'متوقف‌شده',
-        ][$this->status] ?? $this->status;
+        $locale ??= app()->getLocale();
+
+        $labels = [
+            'planning' => ['fa' => 'در مرحله برنامه‌ریزی', 'en' => 'In planning', 'ar' => 'قيد التخطيط'],
+            'under_construction' => ['fa' => 'در حال ساخت', 'en' => 'Under construction', 'ar' => 'قيد الإنشاء'],
+            'completed' => ['fa' => 'تکمیل‌شده', 'en' => 'Completed', 'ar' => 'مكتمل'],
+            'paused' => ['fa' => 'متوقف‌شده', 'en' => 'On hold', 'ar' => 'متوقف'],
+        ];
+
+        return $labels[$this->status][$locale] ?? $labels[$this->status]['fa'] ?? (string) $this->status;
     }
 }
