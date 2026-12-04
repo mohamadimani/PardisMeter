@@ -5,7 +5,7 @@ namespace App\Support;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Page;
-use App\Models\Project;
+use App\Models\RealEstateProject;
 use App\Models\Service;
 use App\Models\Tag;
 use Illuminate\Database\Eloquent\Model;
@@ -17,7 +17,7 @@ use Throwable;
  *
  * Pages Google indexed in that language keep their ranking only if each one
  * 301s to its own counterpart. Sending them all to the home page reads as a
- * soft 404 and throws that away. So /ur/articles/<urdu-slug> goes to the same
+ * soft 404 and throws that away. So an old localized article URL goes to the matching
  * article in the replacement language, under that language's slug.
  */
 class DisabledLocaleRedirect
@@ -31,7 +31,7 @@ class DisabledLocaleRedirect
         'articles.category' => [Category::class, 'articles.index'],
         'articles.tag' => [Tag::class, 'articles.index'],
         'services.show' => [Service::class, 'services.index'],
-        'projects.show' => [Project::class, 'projects.index'],
+        'projects.show' => [RealEstateProject::class, 'projects.index'],
         'page.show' => [Page::class, 'home'],
     ];
 

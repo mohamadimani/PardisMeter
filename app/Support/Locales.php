@@ -16,7 +16,7 @@ class Locales
         return config('locales.supported', []);
     }
 
-    /** @return array<int, string> e.g. ['fa','en','ur','ps'] */
+    /** @return array<int, string> e.g. ['fa','en','ar'] */
     public static function codes(): array
     {
         return array_keys(static::all());
@@ -56,8 +56,8 @@ class Locales
     }
 
     /**
-     * Locales enabled in source configuration. Disabled languages remain known
-     * only to redirect their historical URLs; they do not appear in admin UI.
+     * Locales enabled in source configuration. Removed languages are no longer
+     * accepted in routes or shown in the public and admin language selectors.
      */
     public static function available(): array
     {

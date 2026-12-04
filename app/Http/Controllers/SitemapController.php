@@ -27,6 +27,7 @@ class SitemapController extends Controller
 
         RealEstateProject::query()
             ->published()
+            ->where('is_indexable', true)
             ->translatedIn(Locales::default())
             ->get()
             ->each(function (RealEstateProject $project) use (&$entries) {

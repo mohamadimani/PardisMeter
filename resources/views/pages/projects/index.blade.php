@@ -44,7 +44,7 @@
                         <article class="overflow-hidden border border-slate-200 bg-white shadow-sm">
                             <a href="{{ $project->getUrl($locale) }}" class="block">
                                 @if ($project->cover_image)
-                                    <img src="{{ \\Illuminate\\Support\\Facades\\Storage::disk('public')->url($project->cover_image) }}"
+                                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->cover_image) }}"
                                          alt="{{ $project->getTranslation('title', $locale) }}" class="h-56 w-full object-cover">
                                 @else
                                     <div class="flex h-56 items-center justify-center bg-slate-100 text-teal-700">
