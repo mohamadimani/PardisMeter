@@ -151,30 +151,38 @@ class PardisBrandCleanupSeeder extends Seeder
 
     private function ensureAboutPage(): Page
     {
-        $page = Page::query()->where('template', 'about')->first();
+        $page = Page::query()->where('slug->fa', 'about-pardis-meter')->first();
         $faBody = '<p>پردیس متر در حال آماده‌سازی بستری برای معرفی و پیگیری فرصت‌های سرمایه‌گذاری ملکی است.</p><p>اطلاعات هر پروژه، اسناد و مراحل اجرا پس از تکمیل بررسی‌ها و تأییدهای لازم منتشر خواهد شد.</p>';
         $enBody = '<p>Pardis Meter is preparing a platform to present and follow real estate investment opportunities.</p><p>Project information, documents, and progress details will be published after the relevant reviews are complete.</p>';
 
         if (! $page) {
-            return Page::create([
+            $page = Page::create([
                 'title' => $this->localeMap('درباره پردیس متر', 'About Pardis Meter'),
                 'slug' => $this->localeMap('about-pardis-meter', 'about-pardis-meter'),
                 'excerpt' => $this->localeMap('آشنایی با پردیس متر', 'About Pardis Meter'),
                 'body' => $this->localeMap($faBody, $enBody),
-                'template' => 'about',
+                'template' => 'default',
                 'is_published' => true,
                 'sort_order' => 1,
             ]);
-        }
-
-        $body = $page->getTranslations('body');
-        if ($this->isLegacyPlaceholder($body) || str_contains(mb_strtolower(json_encode($body, JSON_UNESCAPED_UNICODE) ?: ''), 'شرکت نمونه')) {
+        } elseif ($this->isLegacyPlaceholder($page->getTranslations('body'))) {
             $page->title = $this->localeMap('درباره پردیس متر', 'About Pardis Meter');
             $page->excerpt = $this->localeMap('آشنایی با پردیس متر', 'About Pardis Meter');
             $page->body = $this->localeMap($faBody, $enBody);
-            $page->is_published = true;
-            $page->save();
+            $page->featured_image = null;
+            $page->og_image = null;
         }
+
+        // Do not render inherited team cards until Pardis Meter has its own verified team content.
+        $page->template = 'default';
+        $page->is_published = true;
+        $page->save();
+
+        // Preserve old pages and their content, but keep them unpublished.
+        Page::query()
+            ->where('template', 'about')
+            ->where('id', '!=', $page->id)
+            ->update(['is_published' => false]);
 
         return $page;
     }
