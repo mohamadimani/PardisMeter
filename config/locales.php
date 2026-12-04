@@ -87,7 +87,7 @@ return [
             'region'   => 'PK',
             'hreflang' => 'ur-PK',
             'font'     => 'vazir',
-            'enabled'  => true,
+            'enabled'  => false,
             'replaced_by' => 'en',
         ],
 
@@ -99,7 +99,7 @@ return [
             'region'   => 'AF',
             'hreflang' => 'ps-AF',
             'font'     => 'vazir',
-            'enabled'  => true,
+            'enabled'  => false,
             'replaced_by' => 'fa',
         ],
 
