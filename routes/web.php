@@ -1,39 +1,39 @@
 <?php
 
-use App\\Http\\Controllers\\ArticleController;
-use App\\Http\\Controllers\\ContactController;
-use App\\Http\\Controllers\\HomeController;
-use App\\Http\\Controllers\\PageController;
-use App\\Http\\Controllers\\SitemapController;
-use App\\Http\\Middleware\\SetLocale;
-use App\\Support\\Locales;
-use App\\Support\\Seo;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Middleware\SetLocale;
+use App\Support\Locales;
+use App\Support\Seo;
+use Illuminate\Support\Facades\Route;
 
 Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
-Route::post('analytics/beacon', \\App\\Http\\Controllers\\AnalyticsBeaconController::class)
-    ->withoutMiddleware([\\Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken::class])
+Route::post('analytics/beacon', \App\Http\Controllers\AnalyticsBeaconController::class)
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])
     ->name('analytics.beacon');
 
-Route::get('admin/pricing-requests/{record}/print', function (App\\Models\\PricingRequest $record) {
+Route::get('admin/pricing-requests/{record}/print', function (App\Models\PricingRequest $record) {
     abort_unless(auth()->user()?->hasPermission('pricing_requests'), 403);
 
     return response()->view('filament.pricing-request-print', ['record' => $record]);
 })
-    ->middleware(['web', \\Filament\\Http\\Middleware\\Authenticate::class])
+    ->middleware(['web', \Filament\Http\Middleware\Authenticate::class])
     ->name('admin.pricing-requests.print');
 
 Route::get('admin/impersonate/leave', function () {
-    App\\Support\\Impersonation::stop();
+    App\Support\Impersonation::stop();
 
-    return redirect()->to(App\\Filament\\Resources\\UserResource::getUrl('index'));
+    return redirect()->to(App\Filament\Resources\UserResource::getUrl('index'));
 })
-    ->middleware(['web', \\Filament\\Http\\Middleware\\Authenticate::class])
+    ->middleware(['web', \Filament\Http\Middleware\Authenticate::class])
     ->name('admin.impersonate.leave');
 
-Route::get('go/{slug}', App\\Http\\Controllers\\CampaignLinkController::class)
+Route::get('go/{slug}', App\Http\Controllers\CampaignLinkController::class)
     ->where('slug', '[A-Za-z0-9_-]+')
     ->name('campaign.go');
 
@@ -46,7 +46,7 @@ Route::get('/', function () {
         return redirect('/' . $chosen . $query);
     }
 
-    return redirect('/' . App\\Support\\GeoLocale::forRequest($request) . $query);
+    return redirect('/' . App\Support\GeoLocale::forRequest($request) . $query);
 });
 
 Route::prefix('{locale}')
