@@ -20,6 +20,15 @@ class PropertyCatalogueTest extends TestCase
             ->assertDontSee('پروژه پیش‌نویس');
     }
 
+    public function test_homepage_shows_published_projects_even_when_none_is_marked_featured(): void
+    {
+        $this->makeProject('homepage-project', 'پروژه صفحه اصلی', true);
+
+        $this->get('/fa')
+            ->assertOk()
+            ->assertSee('پروژه صفحه اصلی');
+    }
+
     public function test_project_detail_only_shows_units_selected_for_public_display(): void
     {
         $project = $this->makeProject('published-property', 'ساختمان منتشرشده', true);
