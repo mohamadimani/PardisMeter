@@ -35,8 +35,3 @@ Schedule::command('work-reminders:notify')->everyMinute()->withoutOverlapping(5)
 // anything queued would wait forever. Drain the queue once a minute instead.
 Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')->everyMinute()->withoutOverlapping(5);
 
-// Morning report (App\Support\ExecutiveReport): built at 09:00 Tehran and
-// stored, so the page opens instantly. Opening the page also builds it if the
-// schedule has not run yet; the service's lock and the unique date stop
-// duplicates.
-Schedule::command('morning-report:generate')->dailyAt('09:00')->timezone('Asia/Tehran')->withoutOverlapping(10);
