@@ -71,4 +71,42 @@
             </div>
         </div>
     </section>
+
+    @if ($featuredProjects->isNotEmpty())
+        <section class="border-b border-slate-200 bg-white py-16">
+            <div class="container-site">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-bold text-teal-700">{{ $isFa ? 'کاتالوگ املاک' : ($locale === 'ar' ? 'دليل العقارات' : 'PROPERTY CATALOG') }}</p>
+                        <h2 class="mt-2 text-2xl font-black text-slate-950">{{ $isFa ? 'پروژه‌های معرفی‌شده' : ($locale === 'ar' ? 'المشاريع المعروضة' : 'Featured properties') }}</h2>
+                    </div>
+                    <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="text-sm font-bold text-teal-800 hover:underline">
+                        {{ $isFa ? 'مشاهده همه پروژه‌ها' : ($locale === 'ar' ? 'عرض جميع المشاريع' : 'View all projects') }}
+                    </a>
+                </div>
+
+                <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($featuredProjects as $project)
+                        <a href="{{ $project->getUrl($locale) }}" class="group overflow-hidden border border-slate-200 bg-white transition hover:border-teal-300">
+                            @if ($project->cover_image)
+                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->cover_image) }}"
+                                     alt="{{ $project->getTranslation('title', $locale) }}" class="h-52 w-full object-cover">
+                            @else
+                                <div class="flex h-52 items-center justify-center bg-slate-100 text-teal-700">
+                                    <x-heroicon-o-building-office-2 class="h-12 w-12" />
+                                </div>
+                            @endif
+                            <div class="p-6">
+                                <h3 class="font-black text-slate-900">{{ $project->getTranslation('title', $locale) }}</h3>
+                                <p class="mt-2 line-clamp-2 text-sm leading-7 text-slate-600">{{ $project->getTranslation('short_description', $locale, false) }}</p>
+                                <p class="mt-4 text-xs font-semibold text-teal-800">
+                                    {{ number_format($project->listed_units_count) }} {{ $isFa ? 'واحد قابل معرفی' : ($locale === 'ar' ? 'وحدة معروضة' : 'listed units') }}
+                                </p>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 @endsection
