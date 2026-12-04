@@ -80,8 +80,23 @@ class SiteSettings
             return false;
         }
 
-        foreach (array_keys($value) as $k) {
-            if (! Locales::isSupported((string) $k)) {
+        /*
+         * Settings may still contain translations for a language that has
+         * since been removed from config/locales.php (for example, old Urdu
+         * and Pashto entries). They are still part of the same locale map:
+         * rejecting the whole array would make get() return an array to Blade.
+         *
+         * Treat an associative array as a locale map when every key looks
+         * like a locale code and every value is scalar/null. Resolve it to the
+         * active locale or fallback below, regardless of whether that locale
+         * is currently enabled.
+         */
+        foreach ($value as $locale => $translation) {
+            if (
+                ! is_string($locale)
+                || ! preg_match('/^[a-z]{2,3}(?:[-_][a-z]{2})?$/i', $locale)
+                || (! is_scalar($translation) && $translation !== null)
+            ) {
                 return false;
             }
         }
