@@ -43,16 +43,29 @@ class Locales
         $active = static::activeSetting(); // array of codes, or null when unset
 
         return array_filter(
-            static::all(),
+            static::available(),
             function ($info, $code) use ($configDefault, $active) {
                 if ($code === $configDefault) {
                     return true;
                 }
 
-                return $active !== null
-                    ? in_array($code, $active, true)
-                    : ($info['enabled'] ?? true);
+                return $active === null || in_array($code, $active, true);
             },
+            ARRAY_FILTER_USE_BOTH
+        );
+    }
+
+    /**
+     * Locales enabled in source configuration. Disabled languages remain known
+     * only to redirect their historical URLs; they do not appear in admin UI.
+     */
+    public static function available(): array
+    {
+        $default = config('locales.default', 'fa');
+
+        return array_filter(
+            static::all(),
+            fn ($info, $code) => $code === $default || ($info['enabled'] ?? true),
             ARRAY_FILTER_USE_BOTH
         );
     }
