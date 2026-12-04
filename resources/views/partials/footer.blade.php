@@ -1,7 +1,7 @@
 @php
-    use App\\Models\\Menu;
-    use App\\Models\\SocialLink;
-    use App\\Support\\SiteSettings;
+    use App\Models\Menu;
+    use App\Models\SocialLink;
+    use App\Support\SiteSettings;
     use Illuminate\Support\Facades\Storage;
 
     $locale = app()->getLocale();
