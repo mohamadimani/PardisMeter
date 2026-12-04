@@ -16,19 +16,23 @@ class WorkTransactionResource extends Resource
 
     protected static ?string $model = WorkTransaction::class;
     protected static ?string $navigationIcon = 'heroicon-o-banknotes';
-    protected static ?string $navigationGroup = 'مدیریت کارها';
+    protected static ?string $navigationGroup = 'پیگیری و عملیات';
     protected static ?int $navigationSort = 5;
 
-    public static function getModelLabel(): string { return 'تراکنش'; }
-    public static function getPluralModelLabel(): string { return 'تراکنش‌ها'; }
+    public static function getModelLabel(): string { return 'ثبت مالی داخلی'; }
+    public static function getPluralModelLabel(): string { return 'ثبت‌های مالی داخلی'; }
 
     public static function form(Form $form): Form
     {
         return $form->schema([
+                Forms\Components\Placeholder::make('investment_ledger_notice')
+                    ->label('توجه')
+                    ->content('این بخش فقط برای ثبت داخلی دریافت و هزینه است و دفترکل سهم سرمایه‌گذاران، تخصیص مالکیت یا تسویه سرمایه‌گذاری محسوب نمی‌شود.')
+                    ->columnSpanFull(),
                 Forms\Components\Select::make('type')->label('نوع تراکنش')->options(['income'=>'دریافتی','expense'=>'هزینه'])->default('income')->required()->native(false),
                 Forms\Components\TextInput::make('title')->label('عنوان')->required()->maxLength(255),
                 \App\Support\Money::input(Forms\Components\TextInput::make('amount'))->label('مبلغ')->suffix('تومان')->required()->minValue(1),
-                Forms\Components\Select::make('client_id')->label('مشتری')->relationship('client', 'name')->searchable()->preload()->native(false),
+                Forms\Components\Select::make('client_id')->label('سرمایه‌گذار')->relationship('client', 'name')->searchable()->preload()->native(false),
                 // Picking a project fills in its client: a payment for a project
                 // without one was the easiest way to lose track of it.
                 Forms\Components\Select::make('work_project_id')->label('بابت پروژه')->relationship('project', 'title')->searchable()->preload()->native(false)
@@ -53,7 +57,7 @@ class WorkTransactionResource extends Resource
                 Tables\Columns\TextColumn::make('type')->label('نوع')->badge()->formatStateUsing(fn ($state) => $state === 'income' ? 'دریافتی' : 'هزینه')
                     ->color(fn ($state) => $state === 'income' ? 'success' : 'danger'),
                 Tables\Columns\TextColumn::make('amount')->label('مبلغ')->numeric()->suffix(' تومان')->sortable(),
-                Tables\Columns\TextColumn::make('client.name')->label('مشتری')->searchable()->placeholder('—'),
+                Tables\Columns\TextColumn::make('client.name')->label('سرمایه‌گذار')->searchable()->placeholder('—'),
                 Tables\Columns\TextColumn::make('project.title')->label('بابت پروژه')->searchable()->placeholder('بدون پروژه')
                     ->icon('heroicon-o-briefcase')->color('info'),
                 Tables\Columns\TextColumn::make('transaction_date')->label('تاریخ')->formatStateUsing(fn ($state) => \App\Support\LocalizedDate::toJalali($state))->sortable(),
@@ -67,7 +71,7 @@ class WorkTransactionResource extends Resource
                 ->label('وضعیت پرداخت')
                 ->options(['paid' => 'پرداخت‌شده', 'pending' => 'در انتظار']),
             Tables\Filters\SelectFilter::make('client')
-                ->label('مشتری')
+                ->label('سرمایه‌گذار')
                 ->relationship('client', 'name')
                 ->searchable(),
             Tables\Filters\SelectFilter::make('project')

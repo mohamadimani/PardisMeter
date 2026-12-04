@@ -1,6 +1,3 @@
 # AGENTS.md
 
-All project notes for AI assistants (owner preferences, deploy and seeder
-workflow, article recipe, feature map, local setup, open items) are in
-[CLAUDE.md](CLAUDE.md). Read it before doing anything. Reply to the owner in
-Persian.
+راهنمای اصلی توسعه و مرزبندی‌های پروژه در [CLAUDE.md](CLAUDE.md) قرار دارد. قبل از تغییر کد آن را بخوانید. نام محصول در سراسر مخزن «پردیس متر» است.

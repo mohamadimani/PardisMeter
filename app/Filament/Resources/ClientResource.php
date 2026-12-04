@@ -19,20 +19,20 @@ class ClientResource extends Resource
 
     protected static ?string $model = Client::class;
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
-    protected static ?string $navigationGroup = 'مدیریت کارها';
+    protected static ?string $navigationGroup = 'سرمایه‌گذاران';
     protected static ?int $navigationSort = 1;
 
-    public static function getModelLabel(): string { return 'مشتری'; }
-    public static function getPluralModelLabel(): string { return 'مشتریان'; }
+    public static function getModelLabel(): string { return 'سرمایه‌گذار'; }
+    public static function getPluralModelLabel(): string { return 'سرمایه‌گذاران'; }
 
     public static function form(Form $form): Form
     {
         return $form->schema([
-                Forms\Components\TextInput::make('name')->label('نام مشتری')->required()->maxLength(255),
+                Forms\Components\TextInput::make('name')->label('نام سرمایه‌گذار')->required()->maxLength(255),
                 Forms\Components\TextInput::make('company')->label('شرکت / برند')->maxLength(255),
                 Forms\Components\TextInput::make('phone')->label('شماره تماس')->tel()->maxLength(40),
                 Forms\Components\TextInput::make('source')->label('نحوه آشنایی')->maxLength(100),
-                Forms\Components\Select::make('status')->label('وضعیت مشتری')->options(['lead' => 'سرنخ', 'active' => 'مشتری فعال', 'inactive' => 'غیرفعال'])->default('lead')->native(false),
+                Forms\Components\Select::make('status')->label('وضعیت سرمایه‌گذار')->options(['lead' => 'سرنخ', 'active' => 'سرمایه‌گذار فعال', 'inactive' => 'غیرفعال'])->default('lead')->native(false),
                 Forms\Components\Textarea::make('notes')->label('یادداشت‌ها')->rows(4)->columnSpanFull(),
         ])->columns(2);
     }
@@ -73,24 +73,24 @@ class ClientResource extends Resource
             Tables\Actions\ActionGroup::make([
                 static::followupAction(),
                 static::newProjectAction(),
-                // A lead that signed: moves it to the «مشتریان» tab in one click.
+                // A lead that signed: moves it to the «سرمایه‌گذاران» tab in one click.
                 Tables\Actions\Action::make('convert')
-                    ->label('مشتری شد')->icon('heroicon-o-user-plus')->color('info')
+                    ->label('سرمایه‌گذار شد')->icon('heroicon-o-user-plus')->color('info')
                     ->visible(fn (Client $record) => $record->status === 'lead')
-                    ->requiresConfirmation()->modalHeading(fn (Client $record) => $record->name . ' مشتری شد؟')
+                    ->requiresConfirmation()->modalHeading(fn (Client $record) => $record->name . ' سرمایه‌گذار شد؟')
                     ->modalSubmitActionLabel('بله')
-                    ->action(fn (Client $record) => static::setStatus($record, 'active', 'به فهرست مشتریان منتقل شد.')),
+                    ->action(fn (Client $record) => static::setStatus($record, 'active', 'به فهرست سرمایه‌گذاران منتقل شد.')),
                 Tables\Actions\Action::make('deactivate')
                     ->label('غیرفعال کردن')->icon('heroicon-o-archive-box')->color('gray')
                     ->visible(fn (Client $record) => $record->status !== 'inactive')
                     ->requiresConfirmation()->modalHeading(fn (Client $record) => $record->name . ' غیرفعال شود؟')
                     ->modalDescription('به تب «غیرفعال» منتقل می‌شود و در گزارش صبحگاهی برای پیگیری پیشنهاد نمی‌شود. هر وقت خواستی دوباره فعالش کن.')
                     ->modalSubmitActionLabel('غیرفعال کن')
-                    ->action(fn (Client $record) => static::setStatus($record, 'inactive', 'مشتری غیرفعال شد.')),
+                    ->action(fn (Client $record) => static::setStatus($record, 'inactive', 'سرمایه‌گذار غیرفعال شد.')),
                 Tables\Actions\Action::make('activate')
                     ->label('فعال کردن دوباره')->icon('heroicon-o-arrow-uturn-left')->color('success')
                     ->visible(fn (Client $record) => $record->status === 'inactive')
-                    ->action(fn (Client $record) => static::setStatus($record, 'active', 'مشتری دوباره فعال شد.')),
+                    ->action(fn (Client $record) => static::setStatus($record, 'active', 'سرمایه‌گذار دوباره فعال شد.')),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])->icon('heroicon-m-ellipsis-vertical')->tooltip('عملیات'),
@@ -118,7 +118,7 @@ class ClientResource extends Resource
                 ->formatStateUsing(fn ($state) => \App\Support\LocalizedDate::toJalali($state))
                 ->badge()->color(fn (Client $record) => $record->next_followup_at && $record->next_followup_at->toDateString() <= $today() ? 'danger' : 'gray'),
             Tables\Columns\TextColumn::make('waiting_on')->label('منتظر')->placeholder('—')->badge()
-                ->formatStateUsing(fn ($state) => ['us' => 'اقدام ما', 'client' => 'پاسخ مشتری'][$state] ?? $state)
+                ->formatStateUsing(fn ($state) => ['us' => 'اقدام ما', 'client' => 'پاسخ سرمایه‌گذار'][$state] ?? $state)
                 ->color(fn ($state) => $state === 'us' ? 'warning' : 'gray'),
         ];
     }
@@ -133,7 +133,7 @@ class ClientResource extends Resource
             Forms\Components\ViewField::make('next_followup_at')->label('پیگیری بعدی (اختیاری)')->view('filament.forms.jalali-date')
                 ->formatStateUsing(fn ($state) => filled($state) && preg_match('/^\d{4}-\d{2}-\d{2}/', (string) $state) ? \App\Support\LocalizedDate::toJalali(\Illuminate\Support\Carbon::parse($state)) : $state)
                 ->dehydrateStateUsing(fn ($state) => filled($state) ? \App\Support\LocalizedDate::fromJalali($state) : null)
-                ->helperText('همان روز در گزارش صبحگاهی جزو «مشتریان نیازمند پیگیری» می‌آید.')
+                ->helperText('همان روز در گزارش صبحگاهی جزو «سرمایه‌گذاران نیازمند پیگیری» می‌آید.')
                 ->columnSpanFull(),
         ];
     }

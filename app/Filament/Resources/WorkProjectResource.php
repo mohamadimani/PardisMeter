@@ -16,17 +16,17 @@ class WorkProjectResource extends Resource
 
     protected static ?string $model = WorkProject::class;
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
-    protected static ?string $navigationGroup = 'مدیریت کارها';
+    protected static ?string $navigationGroup = 'مدیریت پروژه‌های ملکی';
     protected static ?int $navigationSort = 2;
 
-    public static function getModelLabel(): string { return 'پروژه'; }
-    public static function getPluralModelLabel(): string { return 'پروژه‌ها'; }
+    public static function getModelLabel(): string { return 'پروژه ملکی'; }
+    public static function getPluralModelLabel(): string { return 'پروژه‌های ملکی'; }
 
     public static function form(Form $form): Form
     {
         return $form->schema([
                 Forms\Components\TextInput::make('title')->label('عنوان پروژه')->required()->maxLength(255),
-                Forms\Components\Select::make('client_id')->label('مشتری')->relationship('client', 'name')->searchable()->preload()->native(false),
+                Forms\Components\Select::make('client_id')->label('سرمایه‌گذار')->relationship('client', 'name')->searchable()->preload()->native(false),
                 Forms\Components\Select::make('status')->label('وضعیت')->options(['planning'=>'در برنامه','active'=>'در حال انجام','on_hold'=>'متوقف','completed'=>'تکمیل‌شده','cancelled'=>'لغوشده'])->default('planning')->native(false),
                 Forms\Components\TextInput::make('progress')->label('درصد پیشرفت')->numeric()->minValue(0)->maxValue(100)->default(0),
                 \App\Support\Money::input(Forms\Components\TextInput::make('budget'))->label('مبلغ قرارداد')->suffix('تومان')->minValue(0),
@@ -45,7 +45,7 @@ class WorkProjectResource extends Resource
     {
         return $table->columns([
                 Tables\Columns\TextColumn::make('title')->label('پروژه')->searchable()->sortable()->weight('bold'),
-                Tables\Columns\TextColumn::make('client.name')->label('مشتری')->searchable(),
+                Tables\Columns\TextColumn::make('client.name')->label('سرمایه‌گذار')->searchable(),
                 Tables\Columns\TextColumn::make('status')->label('وضعیت')->badge()->formatStateUsing(fn ($state) => ['planning'=>'در برنامه','active'=>'در حال انجام','on_hold'=>'متوقف','completed'=>'تکمیل‌شده','cancelled'=>'لغوشده'][$state] ?? $state)
                     ->color(fn ($state) => ['planning' => 'gray', 'active' => 'info', 'on_hold' => 'warning', 'completed' => 'success', 'cancelled' => 'danger'][$state] ?? 'gray'),
                 Tables\Columns\TextColumn::make('progress')->label('پیشرفت')->suffix('٪')->badge()
@@ -71,7 +71,7 @@ class WorkProjectResource extends Resource
                 ->label('وضعیت پروژه')
                 ->options(['planning' => 'در برنامه', 'active' => 'در حال انجام', 'on_hold' => 'متوقف', 'completed' => 'تکمیل‌شده', 'cancelled' => 'لغوشده']),
             Tables\Filters\SelectFilter::make('client')
-                ->label('مشتری')
+                ->label('سرمایه‌گذار')
                 ->relationship('client', 'name')
                 ->searchable(),
         ])->defaultSort('created_at', 'desc')->actionsColumnLabel('عملیات')->actions([
@@ -117,7 +117,7 @@ class WorkProjectResource extends Resource
         return Tables\Actions\Action::make('payment')
             ->label('ثبت پرداخت')->icon('heroicon-o-banknotes')->color('success')
             ->modalHeading(fn (WorkProject $record) => 'ثبت پرداخت برای ' . $record->title)
-            ->modalDescription(fn (WorkProject $record) => ($record->client?->name ? 'مشتری: ' . $record->client->name . ' · ' : '')
+            ->modalDescription(fn (WorkProject $record) => ($record->client?->name ? 'سرمایه‌گذار: ' . $record->client->name . ' · ' : '')
                 . ($record->budget ? 'مانده: ' . number_format(max(0, (int) $record->budget - $record->receivedTotal())) . ' تومان' : 'مبلغ قرارداد ثبت نشده'))
             ->modalSubmitActionLabel('ثبت پرداخت')
             ->form([

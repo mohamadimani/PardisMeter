@@ -25,7 +25,7 @@ class MenuItem extends Model
 
     public const LINK_TYPES = [
         'home' => 'صفحه اصلی',
-        'projects' => 'نمونه‌کارها',
+        'projects' => 'فرصت‌های سرمایه‌گذاری',
         'articles' => 'فهرست مقالات',
         'pricing' => 'قیمت‌گذاری',
         'contact' => 'تماس با ما',

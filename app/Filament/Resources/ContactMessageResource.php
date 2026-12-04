@@ -18,7 +18,7 @@ class ContactMessageResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-envelope';
 
-    protected static ?string $navigationGroup = 'ارتباطات';
+    protected static ?string $navigationGroup = 'ارتباط با مخاطبان';
 
     protected static ?int $navigationSort = 1;
 

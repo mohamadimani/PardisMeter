@@ -21,7 +21,7 @@ use Filament\Pages\Page;
 class MorningReport extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-sun';
-    protected static ?string $navigationGroup = 'مدیریت کارها';
+    protected static ?string $navigationGroup = 'پیگیری و عملیات';
     protected static ?int $navigationSort = 8;
     protected static string $view = 'filament.pages.morning-report';
 

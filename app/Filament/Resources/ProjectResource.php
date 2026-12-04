@@ -15,6 +15,12 @@ use Illuminate\Support\Str;
 
 class ProjectResource extends Resource
 {
+    /** Legacy module retained for historical records; hidden until it is redesigned for Pardis Meter. */
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     use \App\Filament\Concerns\RequiresSectionPermission;
 
     use Translatable;

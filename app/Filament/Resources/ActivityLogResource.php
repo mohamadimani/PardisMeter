@@ -26,7 +26,7 @@ class ActivityLogResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
 
-    protected static ?string $navigationGroup = 'تنظیمات';
+    protected static ?string $navigationGroup = 'گزارش‌ها';
 
     protected static ?int $navigationSort = 4;
 

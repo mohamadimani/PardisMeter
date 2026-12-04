@@ -30,12 +30,12 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(\App\Filament\Pages\Auth\Login::class)
-            ->brandName('بامبو وب')
+            ->brandName('پردیس متر')
             // Passed as a view (an Htmlable) rather than set through ->homeUrl(),
             // because the sidebar renders the home link without the new-tab
             // argument — see resources/views/filament/brand.blade.php.
             ->brandLogo(fn (): \Illuminate\Contracts\Support\Htmlable => view('filament.brand'))
-            ->favicon(asset('favicon.ico'))
+            ->favicon(asset('images/pardis-meter-mark.svg'))
             ->colors([
                 'primary' => Color::Indigo,
                 'gray' => Color::Slate,
@@ -62,12 +62,12 @@ class AdminPanelProvider extends PanelProvider
              * places you go when you have decided to change something.
              */
             ->navigationGroups([
-                NavigationGroup::make('مدیریت کارها')->icon('heroicon-o-briefcase')->collapsed(),
-                NavigationGroup::make('جشنواره')->icon('heroicon-o-ticket')->collapsed(),
-                NavigationGroup::make('ارتباطات')->icon('heroicon-o-inbox')->collapsed(),
-                NavigationGroup::make('آمار و تحلیل')->icon('heroicon-o-chart-bar-square')->collapsed(),
+                NavigationGroup::make('مدیریت پروژه‌های ملکی')->icon('heroicon-o-building-office-2')->collapsed(),
+                NavigationGroup::make('سرمایه‌گذاران')->icon('heroicon-o-users')->collapsed(),
+                NavigationGroup::make('پیگیری و عملیات')->icon('heroicon-o-clipboard-document-check')->collapsed(),
+                NavigationGroup::make('ارتباط با مخاطبان')->icon('heroicon-o-inbox')->collapsed(),
                 NavigationGroup::make('محتوا')->icon('heroicon-o-document-text')->collapsed(),
-                NavigationGroup::make('قیمت‌گذاری')->icon('heroicon-o-banknotes')->collapsed(),
+                NavigationGroup::make('گزارش‌ها')->icon('heroicon-o-chart-bar-square')->collapsed(),
                 NavigationGroup::make('تنظیمات')->icon('heroicon-o-cog-6-tooth')->collapsed(),
             ])
             ->plugins([

@@ -13,7 +13,7 @@ use Illuminate\Support\Carbon;
 class WorkReports extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-chart-bar';
-    protected static ?string $navigationGroup = 'مدیریت کارها';
+    protected static ?string $navigationGroup = 'گزارش‌ها';
     protected static ?int $navigationSort = 7;
     protected static string $view = 'filament.pages.work-reports';
 
@@ -27,7 +27,7 @@ class WorkReports extends Page
     /** this_month | last_month | three_months | this_year | custom */
     public string $preset = 'this_month';
 
-    public static function getNavigationLabel(): string { return 'گزارش مالی'; }
+    public static function getNavigationLabel(): string { return 'گزارش عملیات داخلی'; }
     public function getTitle(): string { return 'گزارش مالی'; }
     public static function canAccess(): bool { return AdminPermissions::allows(static::class); }
 

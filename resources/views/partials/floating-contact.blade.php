@@ -6,16 +6,8 @@
     $fcPhone = SiteSettings::get('contact_phone');
 @endphp
 
-{{-- site-floating-contact is a hook, not a style: pages with their own
-     bottom-fixed bar (the pricing calculator) lift these buttons clear of
-     it. Nothing else targets it.
-
-     The column itself lets clicks through (pointer-events-none) so the empty
-     space above the buttons, where the back-to-top panda waits while hidden,
-     never blocks the page underneath. --}}
+{{-- Fixed contact shortcuts, shown only when real contact details are configured. --}}
 <div class="site-floating-contact pointer-events-none fixed bottom-5 z-40 flex flex-col items-center gap-3 {{ $fcDir === 'rtl' ? 'left-5' : 'right-5' }} print:hidden">
-    {{-- Back-to-top panda, on top of the contact buttons --}}
-    @include('partials.panda-climber')
 
     @if ($fcWhatsapp)
         <a href="https://wa.me/{{ $fcWhatsapp }}" target="_blank" rel="noopener"

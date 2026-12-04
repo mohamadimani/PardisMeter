@@ -18,7 +18,7 @@ class WorkReminderResource extends Resource
 
     protected static ?string $model = WorkReminder::class;
     protected static ?string $navigationIcon = 'heroicon-o-bell-alert';
-    protected static ?string $navigationGroup = 'مدیریت کارها';
+    protected static ?string $navigationGroup = 'پیگیری و عملیات';
     protected static ?int $navigationSort = 4;
 
     public static function getModelLabel(): string { return 'یادآوری'; }
@@ -28,7 +28,7 @@ class WorkReminderResource extends Resource
     {
         return $form->schema([
                 Forms\Components\TextInput::make('title')->label('عنوان یادآوری')->required()->maxLength(255),
-                Forms\Components\Select::make('client_id')->label('مشتری')->relationship('client', 'name')->searchable()->preload()->native(false),
+                Forms\Components\Select::make('client_id')->label('سرمایه‌گذار')->relationship('client', 'name')->searchable()->preload()->native(false),
                 Forms\Components\Select::make('work_project_id')->label('پروژه')->relationship('project', 'title')->searchable()->preload()->native(false),
                 Forms\Components\Select::make('work_task_id')->label('وظیفه مرتبط')->relationship('task', 'title')->searchable()->preload()->native(false),
                 Forms\Components\ViewField::make('remind_at')
@@ -75,7 +75,7 @@ class WorkReminderResource extends Resource
     {
         return $table->columns([
                 Tables\Columns\TextColumn::make('title')->label('یادآوری')->searchable()->sortable()->weight('bold'),
-                Tables\Columns\TextColumn::make('client.name')->label('مشتری')->searchable(),
+                Tables\Columns\TextColumn::make('client.name')->label('سرمایه‌گذار')->searchable(),
                 Tables\Columns\TextColumn::make('remind_at')->label('زمان')->formatStateUsing(fn ($state) => ($instant = static::storedReminderInstant($state)) ? LocalizedDate::toJalaliDateTime($instant) : null)->sortable(),
                 // getStateUsing, not formatStateUsing: Filament skips the formatter
                 // for a null state, so pending reminders showed an empty cell.
@@ -92,7 +92,7 @@ class WorkReminderResource extends Resource
                 ->trueLabel('انجام‌شده')
                 ->falseLabel('در انتظار'),
             Tables\Filters\SelectFilter::make('client')
-                ->label('مشتری')
+                ->label('سرمایه‌گذار')
                 ->relationship('client', 'name')
                 ->searchable(),
         ])->defaultSort('remind_at', 'desc')->actions([

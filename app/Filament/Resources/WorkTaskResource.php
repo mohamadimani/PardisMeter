@@ -18,7 +18,7 @@ class WorkTaskResource extends Resource
 
     protected static ?string $model = WorkTask::class;
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-check';
-    protected static ?string $navigationGroup = 'مدیریت کارها';
+    protected static ?string $navigationGroup = 'پیگیری و عملیات';
     protected static ?int $navigationSort = 3;
 
     public static function getModelLabel(): string { return 'وظیفه'; }
@@ -29,7 +29,7 @@ class WorkTaskResource extends Resource
         return $form->schema([
                 Forms\Components\TextInput::make('title')->label('عنوان وظیفه')->required()->maxLength(255),
                 Forms\Components\Select::make('work_project_id')->label('پروژه')->relationship('project', 'title')->searchable()->preload()->native(false),
-                Forms\Components\Select::make('client_id')->label('مشتری')->relationship('client', 'name')->searchable()->preload()->native(false),
+                Forms\Components\Select::make('client_id')->label('سرمایه‌گذار')->relationship('client', 'name')->searchable()->preload()->native(false),
                 Forms\Components\Select::make('status')->label('وضعیت')->options(['todo'=>'انجام‌نشده','doing'=>'در حال انجام','done'=>'انجام‌شده','cancelled'=>'لغوشده'])->default('todo')->native(false),
                 Forms\Components\Select::make('priority')->label('اولویت')->options(['low'=>'کم','normal'=>'معمولی','high'=>'زیاد','urgent'=>'فوری'])->default('normal')->native(false),
                 Forms\Components\Select::make('assigned_to')->label('مسئول انجام')->relationship('assignee', 'name')->searchable()->preload()->native(false)->default(fn () => auth()->id()),

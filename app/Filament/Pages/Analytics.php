@@ -20,7 +20,7 @@ class Analytics extends Page
 
     // Its own group rather than ارتباطات: that group is an inbox — things that
     // arrived and need answering. Traffic is something you go and look at.
-    protected static ?string $navigationGroup = 'آمار و تحلیل';
+    protected static ?string $navigationGroup = 'گزارش‌ها';
 
     protected static ?int $navigationSort = 0;
 

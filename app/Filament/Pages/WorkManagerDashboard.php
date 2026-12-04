@@ -19,12 +19,12 @@ use Filament\Pages\Page;
 class WorkManagerDashboard extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-squares-2x2';
-    protected static ?string $navigationGroup = 'مدیریت کارها';
+    protected static ?string $navigationGroup = 'پیگیری و عملیات';
     protected static ?int $navigationSort = 0;
     protected static string $view = 'filament.pages.work-manager-dashboard';
 
     public static function getNavigationLabel(): string { return 'نمای کلی کارها'; }
-    public function getTitle(): string { return 'مرکز مدیریت کارها'; }
+    public function getTitle(): string { return 'مرکز پیگیری و عملیات'; }
     public static function canAccess(): bool { return AdminPermissions::allows(static::class); }
 
     protected function getViewData(): array
