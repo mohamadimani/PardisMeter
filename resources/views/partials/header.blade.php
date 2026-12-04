@@ -24,12 +24,12 @@
                 <span class="mt-0.5 text-[10px] font-semibold tracking-wide text-slate-400">{{ $label('معرفی پروژه‌های ملکی', 'PROPERTY PROJECTS', 'المشاريع العقارية') }}</span>
             </span>
         </a>
-        <nav class="hidden items-center gap-1 xl:flex" aria-label="{{ $label('منوی اصلی', 'Main navigation', 'القائمة الرئيسية') }}">
+        <nav class="hidden items-center gap-0.5 lg:flex" aria-label="{{ $label('منوی اصلی', 'Main navigation', 'القائمة الرئيسية') }}">
             @foreach ($headerItems as $item)
-                <a href="{{ $item->resolveUrl($locale) }}" target="{{ $item->target }}" class="site-nav-link px-3 py-3 text-sm font-bold text-slate-600 transition hover:text-brand-700">{{ $item->displayLabel($locale) }}</a>
+                <a href="{{ $item->resolveUrl($locale) }}" target="{{ $item->target }}" class="site-nav-link px-2 py-3 text-sm font-bold text-slate-600 transition hover:text-brand-700">{{ $item->displayLabel($locale) }}</a>
             @endforeach
         </nav>
-        <div class="hidden items-center gap-2 lg:flex">
+        <div class="hidden items-center gap-2 xl:flex">
             <div class="flex items-center gap-1 border-e border-slate-200 pe-3">
                 @foreach (Locales::others($locale) as $code => $info)
                     <a href="{{ route('home', ['locale' => $code]) }}" class="px-2 py-2 text-[11px] font-extrabold tracking-wide text-slate-400 transition hover:text-brand-700" lang="{{ $code }}">{{ strtoupper($code) }}</a>
@@ -40,13 +40,13 @@
                 <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
             </a>
         </div>
-        <button type="button" class="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:border-brand-300 hover:text-brand-700 xl:hidden"
+        <button type="button" class="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:border-brand-300 hover:text-brand-700 lg:hidden"
                 @click="open = !open" :aria-expanded="open.toString()" aria-label="{{ $label('نمایش منو', 'Open menu', 'فتح القائمة') }}">
             <svg x-show="!open" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             <svg x-show="open" x-cloak viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
     </div>
-    <div x-show="open" x-cloak x-transition class="border-t border-slate-100 bg-white shadow-lg shadow-slate-900/5 xl:hidden">
+    <div x-show="open" x-cloak x-transition class="border-t border-slate-100 bg-white shadow-lg shadow-slate-900/5 lg:hidden">
         <nav class="container-site flex flex-col py-3" aria-label="{{ $label('منوی موبایل', 'Mobile navigation', 'قائمة الهاتف') }}">
             @foreach ($headerItems as $item)
                 <a href="{{ $item->resolveUrl($locale) }}" target="{{ $item->target }}" class="border-b border-slate-100 px-2 py-3.5 text-sm font-bold text-slate-700 transition hover:text-brand-700">{{ $item->displayLabel($locale) }}</a>
