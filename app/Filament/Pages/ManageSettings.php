@@ -40,19 +40,18 @@ class ManageSettings extends Page implements HasForms
         'site_name', 'site_tagline', 'site_intro', 'footer_about', 'copyright_text',
         'contact_address', 'working_hours',
         'default_meta_title', 'default_meta_description', 'site_keywords',
-        'cta_pricing_label',
+
     ];
 
     /** Keys shared across all locales. */
     protected const PLAIN = [
         'logo', 'favicon', 'contact_phone', 'contact_email', 'contact_whatsapp', 'branches',
         'contact_map_embed', 'default_og_image', 'google_site_verification', 'enamad_code',
-        'zarinpal_merchant_id', 'zarinpal_sandbox',
         'google_analytics_id', 'google_tag_manager_id', 'head_scripts', 'body_scripts',
         'bale_enabled', 'bale_bot_token', 'bale_chat_id',
-        'bale_notify_contact', 'bale_notify_quote', 'bale_notify_pricing', 'bale_notify_festival',
+        'bale_notify_contact',
         'rubika_enabled', 'rubika_bot_token', 'rubika_chat_id',
-        'rubika_notify_contact', 'rubika_notify_quote', 'rubika_notify_pricing',
+        'rubika_notify_contact',
     ];
 
     /**
@@ -60,9 +59,8 @@ class ManageSettings extends Page implements HasForms
      *
      * This form is a list of unrelated empty boxes, which is exactly what
      * autofill preys on: the owner's own email was found saved into the Google
-     * Tag Manager id and into the pricing button's label, and the site then
-     * rendered that email as the text of a public call-to-action button and
-     * injected it into a GTM iframe on every page.
+     * Tag Manager id and other text settings. The saved value could then appear
+     * publicly or be injected into a third-party tracking script.
      *
      * autocomplete="off" alone is ignored by Chrome for anything that looks like
      * an email or address field, hence the password-manager opt-outs as well.
@@ -162,11 +160,6 @@ class ManageSettings extends Page implements HasForms
                                 $this->localized('footer_about', 'درباره سایت (فوتر)', 'textarea'),
                                 $this->localized('copyright_text', 'متن کپی‌رایت'),
 
-                                Forms\Components\Placeholder::make('cta_hint')
-                                    ->label('دکمه‌ی لیست قیمت')
-                                    ->content('این دکمه در نوار بالا، منوی موبایل و صفحه‌ی اصلی دیده می‌شود و به صفحه‌ی قیمت‌گذاری می‌رود. اگر خالی بماند، «لیست قیمت» نمایش داده می‌شود.'),
-
-                                $this->localized('cta_pricing_label', 'نام دکمه‌ی لیست قیمت'),
                             ]),
 
                         Forms\Components\Tabs\Tab::make('زبان‌ها')
@@ -292,20 +285,6 @@ class ManageSettings extends Page implements HasForms
                                 Forms\Components\Textarea::make('body_scripts')->label('کدهای اضافی انتهای <body>')->rows(4)->columnSpanFull(),
                             ]),
 
-                        Forms\Components\Tabs\Tab::make('درگاه پرداخت')
-                            ->icon('heroicon-o-credit-card')
-                            ->columns(2)
-                            ->schema([
-                                Forms\Components\TextInput::make('zarinpal_merchant_id')
-                                    ->label('مرچنت‌آی‌دی زرین‌پال')
-                                    ->maxLength(100)
-                                    ->columnSpanFull()
-                                    ->helperText('برای پرداخت آنلاین سفارش‌های جشنواره؛ تا وقتی خالی باشد، فرم فقط درخواست مشتری را ثبت می‌کند.'),
-                                Forms\Components\Toggle::make('zarinpal_sandbox')
-                                    ->label('حالت آزمایشی زرین‌پال')
-                                    ->default(false)
-                                    ->helperText('در حالت آزمایشی از درگاه sandbox استفاده می‌شود.'),
-                            ]),
 
                         Forms\Components\Tabs\Tab::make('پیام‌رسان بله')
                             ->icon('heroicon-o-chat-bubble-left-right')
@@ -336,7 +315,7 @@ class ManageSettings extends Page implements HasForms
                 ->columnSpanFull()
                 ->content(new \Illuminate\Support\HtmlString(
                     '<div style="line-height:2">'
-                    . '<strong>پیام‌های سایت را در بله دریافت کنید.</strong><br>'
+                    . '<strong>اعلان‌های فرم تماس سایت را در بله دریافت کنید.</strong><br>'
                     . '۱. در بله به <code>@BotFather</code> پیام بدهید و با دستور <code>/newbot</code> یک ربات بسازید.<br>'
                     . '۲. توکنی که می‌دهد را پایین وارد کنید.<br>'
                     . '۳. ربات ساخته‌شده را پیدا کنید و به آن <code>/start</code> بزنید — تا این کار را نکنید، ربات اجازه ندارد به شما پیام بدهد.<br>'
@@ -459,13 +438,9 @@ class ManageSettings extends Page implements HasForms
                     }),
             ])->columnSpanFull(),
 
-            Forms\Components\Fieldset::make('کدام فرم‌ها خبر بدهند')
-                ->columns(3)
+            Forms\Components\Fieldset::make('اعلان‌ها')
                 ->schema([
-                    Forms\Components\Toggle::make('bale_notify_contact')->label('تماس با ما')->default(true),
-                    Forms\Components\Toggle::make('bale_notify_quote')->label('استعلام و سفارش')->default(true),
-                    Forms\Components\Toggle::make('bale_notify_pricing')->label('درخواست صفحه قیمت')->default(true),
-                    Forms\Components\Toggle::make('bale_notify_festival')->label('سفارش‌های جشنواره')->default(true),
+                    Forms\Components\Toggle::make('bale_notify_contact')->label('پیام‌های فرم تماس')->default(true),
                 ]),
         ];
     }
@@ -483,7 +458,7 @@ class ManageSettings extends Page implements HasForms
                 ->columnSpanFull()
                 ->content(new \Illuminate\Support\HtmlString(
                     '<div style="line-height:2">'
-                    . '<strong>پیام‌های سایت را در روبیکا دریافت کنید.</strong><br>'
+                    . '<strong>اعلان‌های فرم تماس سایت را در روبیکا دریافت کنید.</strong><br>'
                     . '۱. در روبیکا به <code>@BotFather</code> پیام بدهید و با دستور <code>/newbot</code> یک ربات بسازید.<br>'
                     . '۲. توکنی که می‌دهد را پایین وارد کنید.<br>'
                     . '۳. ربات ساخته‌شده را پیدا کنید و به آن <code>/start</code> بزنید — تا این کار را نکنید، ربات اجازه ندارد به شما پیام بدهد.<br>'
@@ -602,12 +577,9 @@ class ManageSettings extends Page implements HasForms
                     }),
             ])->columnSpanFull(),
 
-            Forms\Components\Fieldset::make('کدام فرم‌ها خبر بدهند')
-                ->columns(3)
+            Forms\Components\Fieldset::make('اعلان‌ها')
                 ->schema([
-                    Forms\Components\Toggle::make('rubika_notify_contact')->label('تماس با ما')->default(true),
-                    Forms\Components\Toggle::make('rubika_notify_quote')->label('استعلام و سفارش')->default(true),
-                    Forms\Components\Toggle::make('rubika_notify_pricing')->label('درخواست صفحه قیمت')->default(true),
+                    Forms\Components\Toggle::make('rubika_notify_contact')->label('پیام‌های فرم تماس')->default(true),
                 ]),
         ];
     }
@@ -627,7 +599,7 @@ class ManageSettings extends Page implements HasForms
                 ->label($label . ' — ' . $info['name'])
                 // merge: without it this call replaced the NO_AUTOFILL
                 // attributes set in boot() — on exactly the localized fields,
-                // cta_pricing_label among them, where autofill did the damage.
+                // localized settings, where autofill can otherwise cause damage.
                 ->extraInputAttributes(['dir' => $info['dir']], merge: true);
         }
 

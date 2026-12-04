@@ -20,30 +20,18 @@ class AdminPermissions
     public const SECTIONS = [
 
 
-        'contact_messages' => ['پیام‌های تماس', 'ارتباطات', [Resources\ContactMessageResource::class]],
-        'quote_requests' => ['درخواست‌های مشاوره', 'ارتباطات', [Resources\QuoteRequestResource::class]],
-        'pricing_requests' => ['درخواست‌های قیمت', 'ارتباطات', [Resources\PricingRequestResource::class]],
-        'festivals' => ['جشنواره', 'جشنواره', [Resources\FestivalResource::class, Resources\FestivalOrderResource::class]],
+        'contact_messages' => ['پیام‌های تماس', 'ارتباط با مخاطبان', [Resources\ContactMessageResource::class]],
 
         'articles' => ['مقالات', 'محتوا', [Resources\ArticleResource::class]],
         'categories' => ['دسته‌بندی‌ها', 'محتوا', [Resources\CategoryResource::class]],
         'tags' => ['برچسب‌ها', 'محتوا', [Resources\TagResource::class]],
         'pages' => ['صفحات', 'محتوا', [Resources\PageResource::class]],
-        'services' => ['خدمات', 'محتوا', [Resources\ServiceResource::class]],
-        'projects' => ['نمونه‌کارها', 'محتوا', [Resources\ProjectResource::class]],
-        'testimonials' => ['نظرات مشتریان', 'محتوا', [Resources\TestimonialResource::class]],
-        'team_members' => ['اعضای تیم', 'محتوا', [Resources\TeamMemberResource::class]],
 
         'gallery' => ['گالری تصاویر', 'محتوا', [Resources\GalleryImageResource::class]],
         'menus' => ['منوها', 'محتوا', [Resources\MenuResource::class]],
 
-        'pricing' => ['تب‌ها، گروه‌ها و ویژگی‌های قیمت', 'قیمت‌گذاری', [
-            Resources\PricingTabResource::class,
-            Resources\PricingFeatureGroupResource::class,
-            Resources\PricingFeatureResource::class,
-        ]],
 
-        'analytics' => ['آمار بازدید', 'آمار و تحلیل', [Pages\Analytics::class, Resources\VisitResource::class, Resources\CampaignLinkResource::class]],
+        'analytics' => ['گزارش بازدید', 'گزارش‌ها', [Pages\Analytics::class, Resources\VisitResource::class, Resources\CampaignLinkResource::class]],
 
         'settings' => ['تنظیمات سایت', 'تنظیمات', [Pages\ManageSettings::class]],
         'social_links' => ['شبکه‌های اجتماعی', 'تنظیمات', [Resources\SocialLinkResource::class]],
@@ -63,14 +51,25 @@ class AdminPermissions
         Resources\WorkTransactionResource::class,
         Resources\UserResource::class,
         Resources\ActivityLogResource::class,
+        Resources\FestivalResource::class,
+        Resources\FestivalOrderResource::class,
+        Resources\PricingTabResource::class,
+        Resources\PricingFeatureGroupResource::class,
+        Resources\PricingFeatureResource::class,
+        Resources\PricingRequestResource::class,
+        Resources\QuoteRequestResource::class,
+        Resources\ServiceResource::class,
+        Resources\ProjectResource::class,
+        Resources\TestimonialResource::class,
+        Resources\TeamMemberResource::class,
         Pages\DatabaseTools::class,
     ];
 
     /** Ready-made sets for the user form, so common roles are one click. */
     public const PRESETS = [
         'writer' => ['نویسنده‌ی محتوا', ['articles', 'categories', 'tags', 'gallery']],
-        'content' => ['مدیر محتوا', ['articles', 'categories', 'tags', 'pages', 'services', 'projects', 'testimonials', 'team_members', 'gallery', 'menus']],
-        'sales' => ['پشتیبان فروش', ['contact_messages', 'quote_requests', 'pricing_requests']],
+        'content' => ['مدیر محتوا', ['articles', 'categories', 'tags', 'pages', 'gallery', 'menus']],
+        'sales' => ['پشتیبان ارتباط با مخاطبان', ['contact_messages']],
     ];
 
     /** @return array<string, string> key => label, for a CheckboxList */

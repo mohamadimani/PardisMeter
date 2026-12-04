@@ -2,9 +2,12 @@
     use App\\Models\\Menu;
     use App\\Support\\Locales;
     use App\\Support\\SiteSettings;
+    use Illuminate\Support\Facades\Storage;
 
     $locale = app()->getLocale();
     $siteName = SiteSettings::get('site_name', 'پردیس متر');
+    $logoPath = SiteSettings::get('logo');
+    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : asset('images/pardis-meter-mark.svg');
     $headerMenu = Menu::query()->where('key', 'header')->first();
     $headerItems = $headerMenu?->rootItems()->get() ?? collect();
 @endphp
@@ -12,7 +15,7 @@
 <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="container-site flex min-h-20 items-center justify-between gap-6 py-3">
         <a href="{{ route('home', ['locale' => $locale]) }}" class="flex shrink-0 items-center gap-3" aria-label="{{ $siteName }}">
-            <img src="{{ asset('images/pardis-meter-mark.svg') }}" alt="" class="h-10 w-10">
+            <img src="{{ $logoUrl }}" alt="" class="h-10 w-10">
             <span class="text-xl font-black tracking-tight text-slate-900">{{ $siteName }}</span>
         </a>
 

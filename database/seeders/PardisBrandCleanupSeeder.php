@@ -97,10 +97,12 @@ class PardisBrandCleanupSeeder extends Seeder
             }
         }
 
-        // Old uploaded branding is not allowed to override the new wordmark.
-        $favicon = (string) SiteSettings::get('favicon', '');
-        if ($favicon !== '' && preg_match('/bamboo|panda|morteza|personal/i', $favicon)) {
-            SiteSettings::set('favicon', '', 'general', false);
+        // Clear inherited logo references without deleting any stored files.
+        // A fresh Pardis Meter logo can be uploaded later from these same fields.
+        foreach (['logo', 'favicon'] as $brandKey) {
+            if (filled(SiteSettings::get($brandKey, ''))) {
+                SiteSettings::set($brandKey, '', 'general', false);
+            }
         }
     }
 
@@ -115,7 +117,7 @@ class PardisBrandCleanupSeeder extends Seeder
             return true;
         }
 
-        foreach (['شرکت نمونه', 'sample company', 'bamboo', 'بامبو', 'مطب یار', 'matab yar', 'professional solutions to grow', 'sample company |', 'راهکارهای حرفه‌ای برای رشد کسب‌وکار شما', 'ارائه خدمات تخصصی و مشاوره برای رشد کسب‌وکار شما', 'ما با ارائه خدمات باکیفیت و مشاوره تخصصی', 'expert services and consulting to grow your business', 'quality services and expert consulting'] as $needle) {
+        foreach (['شرکت نمونه', 'sample company', 'bamboo', 'بامبو', 'مطب یار', 'matab yar', 'professional solutions to grow', 'sample company |', 'راهکارهای حرفه‌ای برای رشد کسب‌وکار شما', 'ارائه خدمات تخصصی و مشاوره برای رشد کسب‌وکار شما', 'ما با ارائه خدمات باکیفیت و مشاوره تخصصی', 'expert services and consulting to grow your business', 'quality services and expert consulting', 'شرکت، خدمات، مشاوره، کسب‌وکار', 'company, services, consulting, business'] as $needle) {
             if (str_contains($text, mb_strtolower($needle))) {
                 return true;
             }

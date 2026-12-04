@@ -2,9 +2,12 @@
     use App\\Models\\Menu;
     use App\\Models\\SocialLink;
     use App\\Support\\SiteSettings;
+    use Illuminate\Support\Facades\Storage;
 
     $locale = app()->getLocale();
     $siteName = SiteSettings::get('site_name', 'پردیس متر');
+    $logoPath = SiteSettings::get('logo');
+    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : asset('images/pardis-meter-mark.svg');
     $footerMenu = Menu::query()->where('key', 'footer')->first();
     $footerItems = $footerMenu?->rootItems()->get() ?? collect();
     $socialLinks = SocialLink::query()->active()->orderBy('sort_order')->get();
@@ -17,7 +20,7 @@
     <div class="container-site grid gap-10 py-12 md:grid-cols-3">
         <div>
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/pardis-meter-mark.svg') }}" alt="" class="h-10 w-10">
+                <img src="{{ $logoUrl }}" alt="" class="h-10 w-10">
                 <span class="text-lg font-black text-white">{{ $siteName }}</span>
             </div>
             <p class="mt-5 max-w-sm text-sm leading-7 text-slate-400">

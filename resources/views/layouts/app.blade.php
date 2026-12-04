@@ -23,7 +23,11 @@
     @endforeach
 
     @include('partials.seo')
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/pardis-meter-mark.svg') }}">
+    @if ($favicon = SiteSettings::get('favicon'))
+        <link rel="icon" href="{{ \\Illuminate\\Support\\Facades\\Storage::disk('public')->url($favicon) }}">
+    @else
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/pardis-meter-mark.svg') }}">
+    @endif
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @if (filled(trim($__env->yieldPushContent('livewire'))))
