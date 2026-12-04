@@ -1,14 +1,16 @@
 /*
- * Copying more than a couple of lines from an article adds a line naming the
- * source, with its link, to what lands on the clipboard — so wherever the text
- * ends up, the way back here travels with it. A short copy (a word, a command)
- * is left alone.
+ * Preserve the source link when a substantial passage is copied from an article.
+ * Short selections are left untouched.
  */
 
 import { toast } from './toast';
 
-const fun = window.bambooFun || {};
 const MIN_LENGTH = 120;
+const locale = document.documentElement.lang;
+const copySource = locale === 'fa' ? 'منبع:' : (locale === 'ar' ? 'المصدر:' : 'Source:');
+const copyToast = locale === 'fa'
+    ? 'نشانی منبع به متن کپی‌شده افزوده شد.'
+    : (locale === 'ar' ? 'تمت إضافة رابط المصدر إلى النص المنسوخ.' : 'The source link was added to the copied text.');
 
 function escape(s) {
     return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -26,9 +28,9 @@ document.querySelectorAll('[data-copy-sign]').forEach((article) => {
         html.appendChild(selection.getRangeAt(0).cloneContents());
 
         e.preventDefault();
-        e.clipboardData.setData('text/plain', `${text}\n\n${fun.copySource} ${title}\n${url}`);
-        e.clipboardData.setData('text/html', `${html.innerHTML}<p>${escape(fun.copySource)} <a href="${escape(url)}">${escape(title)}</a></p>`);
+        e.clipboardData.setData('text/plain', text + '\n\n' + copySource + ' ' + title + '\n' + url);
+        e.clipboardData.setData('text/html', html.innerHTML + '<p>' + escape(copySource) + ' <a href="' + escape(url) + '">' + escape(title) + '</a></p>');
 
-        toast(fun.copyToast);
+        toast(copyToast);
     });
 });

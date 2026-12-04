@@ -8,13 +8,6 @@
 @endphp
 
 @section('content')
-    {{-- Reading progress as a growing bamboo stalk (resources/js/reading-bamboo.js) --}}
-    <div data-reading-bamboo="#article-body" class="reading-bamboo pointer-events-none fixed inset-x-0 top-0 z-50 h-1.5" aria-hidden="true">
-        <div class="reading-bamboo-stalk relative h-full">
-            <svg class="reading-bamboo-leaf absolute end-0 top-full h-3 w-6" viewBox="0 0 40 20"><path d="M2 2C14 0 30 4 38 14 26 18 10 14 2 2Z" fill="#65a30d"/><path d="M4 3L34 13" stroke="#3f6212" stroke-width="1.5"/></svg>
-        </div>
-    </div>
-
     <article>
         {{-- Header --}}
         <div class="border-b border-slate-200 bg-white">

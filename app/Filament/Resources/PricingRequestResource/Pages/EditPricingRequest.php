@@ -24,8 +24,6 @@ class EditPricingRequest extends EditRecord
             $this->record->markAsRead();
             $data['is_read'] = true;
 
-            // A new request deserves a little celebration (public/js/admin-confetti.js).
-            $this->js('window.bambooConfetti?.()');
         }
 
         return $data;
