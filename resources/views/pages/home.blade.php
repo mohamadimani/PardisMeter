@@ -11,6 +11,49 @@
         : null;
 @endphp
 
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-home-slider]').forEach((slider) => {
+        const slides = Array.from(slider.querySelectorAll('[data-home-slide]'));
+        if (slides.length < 2) return;
+        const dots = Array.from(slider.querySelectorAll('[data-home-slider-dot]'));
+        let active = 0;
+        let timer;
+        const show = (next) => {
+            active = (next + slides.length) % slides.length;
+            slides.forEach((slide, index) => {
+                const visible = index === active;
+                slide.classList.toggle('opacity-100', visible);
+                slide.classList.toggle('opacity-0', !visible);
+                slide.classList.toggle('pointer-events-none', !visible);
+                slide.setAttribute('aria-hidden', visible ? 'false' : 'true');
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('w-7', index === active);
+                dot.classList.toggle('w-2.5', index !== active);
+                dot.classList.toggle('bg-white', index === active);
+                dot.classList.toggle('bg-white/55', index !== active);
+                dot.setAttribute('aria-current', index === active ? 'true' : 'false');
+            });
+        };
+        const restart = () => {
+            window.clearInterval(timer);
+            timer = window.setInterval(() => show(active + 1), 5000);
+        };
+        slider.querySelector('[data-home-slider-prev]')?.addEventListener('click', () => { show(active - 1); restart(); });
+        slider.querySelector('[data-home-slider-next]')?.addEventListener('click', () => { show(active + 1); restart(); });
+        dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.homeSliderDot)); restart(); }));
+        slider.addEventListener('mouseenter', () => window.clearInterval(timer));
+        slider.addEventListener('mouseleave', restart);
+        show(0);
+        restart();
+    });
+});
+</script>
+@endpush
+
 @section('content')
     <section class="pardis-home-hero relative isolate overflow-hidden">
         <div class="pardis-home-hero__orb pardis-home-hero__orb--one" aria-hidden="true"></div>
@@ -44,10 +87,36 @@
 
             <div class="relative mx-auto w-full max-w-[570px] lg:me-0">
                 <div class="pardis-home-visual relative overflow-hidden rounded-[26px] bg-white p-3 shadow-[0_30px_90px_rgba(29,78,216,.16)] sm:p-4">
-                    <div class="relative aspect-[5/4.7] overflow-hidden rounded-[19px] bg-slate-200">
-                        @if ($heroCover)
+                    <div class="relative aspect-[5/4.7] overflow-hidden rounded-[19px] bg-slate-200" data-home-slider>
+                        @if ($sliderImages->isNotEmpty())
+                            @foreach ($sliderImages as $index => $slide)
+                                <figure class="absolute inset-0 transition-opacity duration-700 {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}" data-home-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                                    <img src="{{ $slide->getUrl() }}" alt="{{ $slide->altText($locale) }}" class="h-full w-full object-cover" @if ($index !== 0) loading="lazy" @endif>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/5 to-transparent"></div>
+                                    @if ($slide->getTranslation('title', $locale, false) || $slide->getTranslation('caption', $locale, false))
+                                        <figcaption class="absolute inset-x-0 bottom-0 z-10 p-6 text-white">
+                                            @if ($slide->getTranslation('title', $locale, false)) <span class="block text-xl font-black">{{ $slide->getTranslation('title', $locale, false) }}</span> @endif
+                                            @if ($slide->getTranslation('caption', $locale, false)) <span class="mt-1 block text-sm text-white/85">{{ $slide->getTranslation('caption', $locale, false) }}</span> @endif
+                                        </figcaption>
+                                    @endif
+                                </figure>
+                            @endforeach
+                            @if ($sliderImages->count() > 1)
+                                <button type="button" data-home-slider-prev aria-label="{{ $label('اسلاید قبلی', 'Previous slide', 'الشريحة السابقة') }}" class="absolute start-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-lg transition hover:bg-white">‹</button>
+                                <button type="button" data-home-slider-next aria-label="{{ $label('اسلاید بعدی', 'Next slide', 'الشريحة التالية') }}" class="absolute end-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-lg transition hover:bg-white">›</button>
+                                <div class="absolute inset-x-0 bottom-4 z-20 flex justify-center gap-2" data-home-slider-dots>
+                                    @foreach ($sliderImages as $index => $slide)
+                                        <button type="button" data-home-slider-dot="{{ $index }}" aria-label="{{ $label('نمایش اسلاید', 'Show slide', 'عرض الشريحة') }} {{ $index + 1 }}" class="h-2.5 rounded-full transition-all {{ $index === 0 ? 'w-7 bg-white' : 'w-2.5 bg-white/55' }}"></button>
+                                    @endforeach
+                                </div>
+                            @endif
+                        @elseif ($heroCover)
                             <img src="{{ $heroCover }}" alt="{{ $heroProject->getTranslation('title', $locale) }}" class="absolute inset-0 h-full w-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/5 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-7">
+                                <span class="inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[11px] font-extrabold text-white backdrop-blur">{{ $label('ویترین پروژه‌های پردیس متر', 'PARDIS METER SHOWCASE', 'واجهة مشاريع پردیس متر') }}</span>
+                                <h2 class="mt-3 text-2xl font-black text-white sm:text-3xl">{{ $heroProject->getTranslation('title', $locale) }}</h2>
+                            </div>
                         @else
                             <div class="pardis-building-illustration absolute inset-0 flex items-end justify-center">
                                 <svg viewBox="0 0 620 540" class="relative z-10 h-full w-full" fill="none" aria-hidden="true">
@@ -60,19 +129,14 @@
                                     <path d="M286 124L401 90M286 171L401 137M286 218L401 184M286 265L401 231M286 312L401 278M286 359L401 325M286 406L401 372" stroke="#8eb0eb" stroke-width="8" stroke-linecap="round"/>
                                     <path d="M458 255L520 233M458 302L520 280M458 349L520 327M458 396L520 374" stroke="#8eb0eb" stroke-width="7" stroke-linecap="round"/>
                                     <path d="M0 440H620" stroke="#9bb6df" stroke-width="5"/>
-                                    <path d="M40 440V386M22 386H58M40 360L24 386H56L40 360Z" stroke="#5d9c8b" stroke-width="5" stroke-linejoin="round"/>
-                                    <path d="M577 440V372M559 372H595M577 347L560 372H594L577 347Z" stroke="#5d9c8b" stroke-width="5" stroke-linejoin="round"/>
                                 </svg>
                             </div>
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-7">
+                                <span class="inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[11px] font-extrabold text-white backdrop-blur">{{ $label('ویترین پروژه‌های پردیس متر', 'PARDIS METER SHOWCASE', 'واجهة مشاريع پردیس متر') }}</span>
+                                <h2 class="mt-3 text-2xl font-black text-white sm:text-3xl">{{ $label('پروژه‌های ملکی، شفاف و قابل بررسی', 'Property projects, clearly presented', 'مشاريع عقارية معروضة بوضوح') }}</h2>
+                            </div>
                         @endif
-                        <div class="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-7">
-                            <span class="inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[11px] font-extrabold text-white backdrop-blur">{{ $label('ویترین پروژه‌های پردیس متر', 'PARDIS METER SHOWCASE', 'واجهة مشاريع پردیس متر') }}</span>
-                            <h2 class="mt-3 text-2xl font-black text-white sm:text-3xl">{{ $heroProject ? $heroProject->getTranslation('title', $locale) : $label('پروژه‌های ملکی، شفاف و قابل بررسی', 'Property projects, clearly presented', 'مشاريع عقارية معروضة بوضوح') }}</h2>
-                            @if ($heroProject && ($heroProject->city || $heroProject->neighborhood))
-                                <p class="mt-2 flex items-center gap-2 text-sm font-semibold text-white/85"><x-heroicon-o-map-pin class="h-4 w-4" />{{ collect([$heroProject->neighborhood, $heroProject->city])->filter()->implode('، ') }}</p>
-                            @endif
-                        </div>
                     </div>
                 </div>
                 <div class="pointer-events-none absolute -bottom-5 -start-5 -z-10 h-36 w-36 rounded-[28px] border-2 border-brand-200"></div>
