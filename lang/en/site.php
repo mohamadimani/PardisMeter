@@ -224,7 +224,7 @@ return [
     'footer' => [
         'quick_access' => 'Quick access',
         'contact_info' => 'Contact information',
-        'designed' => 'Designed & developed with ❤️ by Bamboo Web',
+        'designed' => 'Designed and developed by Pardis Meter',
         'rights' => 'All rights reserved.',
     ],
 
@@ -282,7 +282,7 @@ return [
 
     // Installable app (AppController, pages/app, partials/app-tabbar).
     'app' => [
-        'title' => 'Bamboo Web app',
+        'title' => 'Pardis Meter',
         'subtitle' => 'Our portfolio, prices, a quick quote and contact details, right on your phone.',
         'tile_projects' => 'Portfolio',
         'tile_projects_desc' => 'Work we built for our clients',
@@ -308,7 +308,7 @@ return [
         'tab_pricing' => 'Pricing',
         'tab_quote' => 'Quote',
         'tab_contact' => 'Contact',
-        'footer_link' => 'Bamboo Web app',
+        'footer_link' => 'Pardis Meter',
     ],
 
     'not_found' => [
@@ -329,58 +329,5 @@ return [
         'secret' => 'A little secret:',
     ],
 
-    // Small surprises spread across the site (resources/js/panda-fun.js).
-    'fun' => [
-        'console_title' => 'Hey there, fellow dev! 👋',
-        'console_body' => 'Reading our source? Then you clearly know your stuff 😉 If you have a project that needs a team as careful as you are, let’s talk:',
-        'tab_away' => '🐼 Come back, we have bamboo!',
-        'tab_back' => 'Yay, you’re back! 🎋',
-        'footer_peek' => 'Read all the way down? Nicely done! 🐾',
-        'sleepy' => 'Still up at this hour? Me too… might as well order 😴',
-        'sleepy_label' => 'Sleepy panda',
-        'gravity_on' => '🌍 Gravity is on! Grab the pieces and throw them',
-        'gravity_restore' => '↩️ Put it all back',
-        'gravity_tilt' => '📱 Tilt your phone and watch everything slide! You can grab and throw the pieces too',
-        'hacker' => [
-            'welcome' => 'Welcome, hacker! Type help to see the commands',
-            'help_title' => 'Available commands:',
-            'help' => [
-                'about' => 'About us',
-                'projects' => 'Our work',
-                'articles' => 'Articles',
-                'hire' => 'Start a project',
-                'contact' => 'Ways to reach us',
-                'whoami' => 'Who are you?',
-                'ls' => 'List files',
-                'panda' => 'A panda!',
-                'bamboo' => 'Bamboo shower',
-                'matrix' => 'Toggle the falling letters',
-                'clear' => 'Clear the screen',
-                'exit' => 'Leave',
-            ],
-            'about' => 'bambo web: e-commerce and corporate websites, plus custom CRM and CMS systems. Clean code, on-time delivery, real support.',
-            'projects' => 'See our work here:',
-            'articles' => 'Articles live here:',
-            'hire' => 'If you made it this far, we should work together 😎',
-            'contact' => 'Drop us a line here:',
-            'whoami' => 'A curious person with great taste 😎',
-            'sudo' => 'Permission denied. The panda says no 🐼🚫',
-            'secret' => 'Next secret: type gravity anywhere on the site 🌍',
-            'bamboo' => 'Bamboo shower! 🎋',
-            'unknown' => 'Command “:cmd” not found. Type help',
-        ],
-        'to_top' => 'Back to top',
-        'yalda' => 'Happy Yalda! Enjoy the longest night of the year with the people you love',
-        'nowruz' => 'Happy Nowruz! May the new year bring plenty of bamboo and good news',
-        'copy_source' => 'Source:',
-        'copy_toast' => '🐼 Copying? That’s fine — just mention where it came from!',
-        'panda_mode_on' => '🐼 Panda mode on! Everything in black and white',
-        'panda_mode_off' => '🎨 Back to colour',
-        'pricing_moods' => [
-            'chill' => 'Nice and simple so far 🙂',
-            'happy' => 'Good choices! 😊',
-            'wow' => 'Ooh, this is getting serious! 😮',
-            'sweat' => 'Whoa! Now that’s a proper website 💪',
-        ],
-    ],
+
 ];

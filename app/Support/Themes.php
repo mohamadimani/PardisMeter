@@ -18,9 +18,9 @@ class Themes
 
     public static function default(): string
     {
-        $default = config('themes.default', 'bamboo');
+        $default = config('themes.default', 'teal');
 
-        return isset(static::all()[$default]) ? $default : (array_key_first(static::all()) ?? 'bamboo');
+        return isset(static::all()[$default]) ? $default : (array_key_first(static::all()) ?? 'teal');
     }
 
     /** The admin-selected theme key, or the default when unset/invalid. */

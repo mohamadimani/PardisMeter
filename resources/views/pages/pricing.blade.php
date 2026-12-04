@@ -236,45 +236,6 @@
                             <h2 class="font-display font-extrabold text-slate-900">{{ __('site.pricing.summary') }}</h2>
                         </header>
 
-                        {{-- The accountant panda: its face follows how much of the tab is picked --}}
-                        <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-3"
-                             x-init="$watch('mood', () => { const p = $refs.panda; p.classList.remove('is-bump'); void p.offsetWidth; p.classList.add('is-bump') })">
-                            <svg x-ref="panda" viewBox="0 0 200 200" class="pricing-panda h-12 w-12 shrink-0 overflow-visible" aria-hidden="true">
-                                <circle cx="46" cy="52" r="25" fill="#1e293b"/>
-                                <circle cx="154" cy="52" r="25" fill="#1e293b"/>
-                                <ellipse cx="100" cy="110" rx="80" ry="72" fill="#fff" stroke="#1e293b" stroke-width="6"/>
-                                <ellipse cx="68" cy="102" rx="19" ry="26" fill="#1e293b" transform="rotate(28 68 102)"/>
-                                <ellipse cx="132" cy="102" rx="19" ry="26" fill="#1e293b" transform="rotate(-28 132 102)"/>
-
-                                {{-- Eyes: calm, ^ ^ when pleased, wide when it gets serious --}}
-                                <g x-show="mood === 'chill' || mood === 'sweat'">
-                                    <circle cx="70" cy="100" r="9" fill="#fff"/><circle cx="130" cy="100" r="9" fill="#fff"/>
-                                    <circle cx="71" cy="102" r="5" fill="#0f172a"/><circle cx="131" cy="102" r="5" fill="#0f172a"/>
-                                </g>
-                                <g x-show="mood === 'happy'" x-cloak fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-                                    <path d="M61 104 Q70 93 79 104"/><path d="M121 104 Q130 93 139 104"/>
-                                </g>
-                                <g x-show="mood === 'wow'" x-cloak>
-                                    <circle cx="70" cy="100" r="13" fill="#fff"/><circle cx="130" cy="100" r="13" fill="#fff"/>
-                                    <circle cx="70" cy="100" r="4" fill="#0f172a"/><circle cx="130" cy="100" r="4" fill="#0f172a"/>
-                                </g>
-
-                                <ellipse cx="50" cy="134" rx="11" ry="6.5" fill="#fda4af" opacity=".55"/>
-                                <ellipse cx="150" cy="134" rx="11" ry="6.5" fill="#fda4af" opacity=".55"/>
-                                <ellipse cx="100" cy="129" rx="10" ry="7" fill="#1e293b"/>
-
-                                {{-- Mouth --}}
-                                <path x-show="mood === 'chill'" d="M90 142 Q100 149 110 142" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-                                <path x-show="mood === 'happy'" x-cloak d="M86 140 Q100 162 114 140 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
-                                <ellipse x-show="mood === 'wow'" x-cloak cx="100" cy="150" rx="8" ry="10" fill="#7f1d1d"/>
-                                <path x-show="mood === 'sweat'" x-cloak d="M84 148 Q92 140 100 148 Q108 156 116 148" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-
-                                {{-- A drop of sweat --}}
-                                <path x-show="mood === 'sweat'" x-cloak d="M166 70 C174 84 178 92 172 98 A9 9 0 0 1 158 90 C158 84 162 78 166 70 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/>
-                            </svg>
-                            <p class="text-xs font-medium leading-6 text-slate-600" x-text="moodLine" aria-live="polite"></p>
-                        </div>
-
                         <div class="space-y-3 px-5 py-4 text-sm">
                             <div class="flex items-center justify-between">
                                 <span class="text-slate-500">{{ __('site.pricing.summary_base') }}</span>
@@ -450,8 +411,7 @@
 
     {{-- Success notice after the redirect --}}
     @if (session('pricing_sent'))
-        {{-- data-panda-courier: the courier panda runs on load (resources/js/panda-courier.js) --}}
-        <div data-panda-courier x-data="{ show: true }" x-show="show" x-transition
+        <div x-data="{ show: true }" x-show="show" x-transition
              class="fixed inset-x-0 bottom-24 z-50 mx-auto w-[92%] max-w-md border border-emerald-200 bg-emerald-50 p-5 shadow-lg lg:bottom-8">
             <div class="flex items-start gap-3">
                 <svg class="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -513,19 +473,6 @@
                 },
 
                 get total() { return this.tab.basePrice + this.optionsTotal; },
-
-                /** The accountant panda's face: how much of this tab's extras are picked. */
-                get mood() {
-                    const optional = this.features.filter(f => !f.included).length;
-                    const share = optional ? this.chosen.length / optional : 0;
-
-                    if (! this.chosen.length) return 'chill';
-                    if (share < 0.4) return 'happy';
-                    if (share < 0.75) return 'wow';
-                    return 'sweat';
-                },
-
-                get moodLine() { return @js(__('site.fun.pricing_moods'))[this.mood]; },
 
                 packageNames: @js(__('site.pricing.package_names')),
                 packageModules: @js(__('site.pricing.package_modules')),
