@@ -3,7 +3,7 @@
 @php
     $locale = app()->getLocale();
     $isFa = $locale === 'fa';
-    $siteName = \\App\\Support\\SiteSettings::get('site_name', 'پردیس متر');
+    $siteName = \App\Support\SiteSettings::get('site_name', 'پردیس متر');
 @endphp
 
 @section('content')
