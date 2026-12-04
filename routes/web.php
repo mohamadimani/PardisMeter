@@ -82,10 +82,11 @@ Route::prefix('{locale}')
         })->name('projects.index');
         Route::get('projects/{slug}', fn (string $locale, string $slug) => redirect()->route('projects.index', ['locale' => $locale], 301))->name('projects.show');
 
-        Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
-        Route::get('articles/category/{slug}', [ArticleController::class, 'category'])->name('articles.category');
-        Route::get('articles/tag/{slug}', [ArticleController::class, 'tag'])->name('articles.tag');
-        Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
+        // Keep old article URLs resolvable, but don't publish inherited agency content yet.
+        Route::get('articles', fn (string $locale) => redirect()->route('home', ['locale' => $locale], 301))->name('articles.index');
+        Route::get('articles/category/{slug}', fn (string $locale, string $slug) => redirect()->route('home', ['locale' => $locale], 301))->name('articles.category');
+        Route::get('articles/tag/{slug}', fn (string $locale, string $slug) => redirect()->route('home', ['locale' => $locale], 301))->name('articles.tag');
+        Route::get('articles/{slug}', fn (string $locale, string $slug) => redirect()->route('home', ['locale' => $locale], 301))->name('articles.show');
 
         Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
     });

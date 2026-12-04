@@ -18,7 +18,7 @@ class WorkReminderResource extends Resource
 
     protected static ?string $model = WorkReminder::class;
     protected static ?string $navigationIcon = 'heroicon-o-bell-alert';
-    protected static ?string $navigationGroup = 'پیگیری و عملیات';
+    protected static ?string $navigationGroup = 'پروژه‌ها و پیگیری';
     protected static ?int $navigationSort = 4;
 
     public static function getModelLabel(): string { return 'یادآوری'; }

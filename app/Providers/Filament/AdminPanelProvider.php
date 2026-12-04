@@ -62,9 +62,9 @@ class AdminPanelProvider extends PanelProvider
              * places you go when you have decided to change something.
              */
             ->navigationGroups([
-                NavigationGroup::make('مدیریت پروژه‌های ملکی')->icon('heroicon-o-building-office-2')->collapsed(),
+                NavigationGroup::make('پروژه‌ها و پیگیری')->icon('heroicon-o-briefcase')->collapsed(),
                 NavigationGroup::make('سرمایه‌گذاران')->icon('heroicon-o-users')->collapsed(),
-                NavigationGroup::make('پیگیری و عملیات')->icon('heroicon-o-clipboard-document-check')->collapsed(),
+                NavigationGroup::make('ثبت‌های مالی داخلی')->icon('heroicon-o-banknotes')->collapsed(),
                 NavigationGroup::make('ارتباط با مخاطبان')->icon('heroicon-o-inbox')->collapsed(),
                 NavigationGroup::make('محتوا')->icon('heroicon-o-document-text')->collapsed(),
                 NavigationGroup::make('گزارش‌ها')->icon('heroicon-o-chart-bar-square')->collapsed(),

@@ -16,11 +16,11 @@ class WorkProjectResource extends Resource
 
     protected static ?string $model = WorkProject::class;
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
-    protected static ?string $navigationGroup = 'مدیریت پروژه‌های ملکی';
+    protected static ?string $navigationGroup = 'پروژه‌ها و پیگیری';
     protected static ?int $navigationSort = 2;
 
-    public static function getModelLabel(): string { return 'پروژه ملکی'; }
-    public static function getPluralModelLabel(): string { return 'پروژه‌های ملکی'; }
+    public static function getModelLabel(): string { return 'پروژه اجرایی'; }
+    public static function getPluralModelLabel(): string { return 'پروژه‌های اجرایی'; }
 
     public static function form(Form $form): Form
     {

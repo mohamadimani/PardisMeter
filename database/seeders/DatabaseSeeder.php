@@ -8,6 +8,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(SiteSeeder::class);
+        // Safe brand/content cleanup does not require the administrator's
+        // private phone/password environment variables.
+        $this->call(PardisBrandCleanupSeeder::class);
     }
 }

@@ -16,7 +16,7 @@ class WorkTransactionResource extends Resource
 
     protected static ?string $model = WorkTransaction::class;
     protected static ?string $navigationIcon = 'heroicon-o-banknotes';
-    protected static ?string $navigationGroup = 'پیگیری و عملیات';
+    protected static ?string $navigationGroup = 'ثبت‌های مالی داخلی';
     protected static ?int $navigationSort = 5;
 
     public static function getModelLabel(): string { return 'ثبت مالی داخلی'; }

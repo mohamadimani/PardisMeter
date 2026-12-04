@@ -230,13 +230,11 @@ class PardisBrandCleanupSeeder extends Seeder
         $items = [
             [$header, 'home', null, ['fa' => 'خانه', 'en' => 'Home'], 1],
             [$header, 'projects', null, ['fa' => 'فرصت‌های سرمایه‌گذاری', 'en' => 'Opportunities'], 2],
-            [$header, 'articles', null, ['fa' => 'مقالات', 'en' => 'Articles'], 3],
             [$header, 'page', (string) $about->id, ['fa' => 'درباره پردیس متر', 'en' => 'About Pardis Meter'], 4],
             [$header, 'contact', null, ['fa' => 'تماس با ما', 'en' => 'Contact'], 5],
             [$footer, 'home', null, ['fa' => 'خانه', 'en' => 'Home'], 1],
             [$footer, 'projects', null, ['fa' => 'فرصت‌های سرمایه‌گذاری', 'en' => 'Opportunities'], 2],
             [$footer, 'page', (string) $about->id, ['fa' => 'درباره پردیس متر', 'en' => 'About Pardis Meter'], 3],
-            [$footer, 'articles', null, ['fa' => 'مقالات', 'en' => 'Articles'], 4],
             [$footer, 'contact', null, ['fa' => 'تماس با ما', 'en' => 'Contact'], 5],
         ];
 

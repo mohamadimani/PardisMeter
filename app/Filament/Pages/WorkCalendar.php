@@ -14,7 +14,7 @@ use Filament\Pages\Page;
 class WorkCalendar extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
-    protected static ?string $navigationGroup = 'پیگیری و عملیات';
+    protected static ?string $navigationGroup = 'پروژه‌ها و پیگیری';
     protected static ?int $navigationSort = 6;
     protected static string $view = 'filament.pages.work-calendar';
 

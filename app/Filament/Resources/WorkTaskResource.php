@@ -18,7 +18,7 @@ class WorkTaskResource extends Resource
 
     protected static ?string $model = WorkTask::class;
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-check';
-    protected static ?string $navigationGroup = 'پیگیری و عملیات';
+    protected static ?string $navigationGroup = 'پروژه‌ها و پیگیری';
     protected static ?int $navigationSort = 3;
 
     public static function getModelLabel(): string { return 'وظیفه'; }
