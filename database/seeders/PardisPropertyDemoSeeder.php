@@ -10,8 +10,8 @@ use Illuminate\Database\Seeder;
  * Safe, fictional property catalogue records for review and interface testing.
  *
  * This seeder is intentionally NOT called by DatabaseSeeder or SiteSeeder.
- * Run it manually from Admin → Database tools after the property migrations.
- * All projects remain unpublished and all units remain hidden from the public.
+ * Run it manually from Admin → Database tools on a demo/staging environment.
+ * The fictional records are published for presentation, but remain noindex.
  */
 class PardisPropertyDemoSeeder extends Seeder
 {
@@ -191,8 +191,8 @@ class PardisPropertyDemoSeeder extends Seeder
                 'floors_count' => $data['floors_count'],
                 'construction_progress' => $data['construction_progress'],
                 'amenities' => ['آسانسور نمایشی', 'لابی نمایشی'],
-                'is_published' => false,
-                'is_featured' => false,
+                'is_published' => true,
+                'is_featured' => true,
                 'is_indexable' => false,
                 'sort_order' => 0,
             ]);
@@ -218,7 +218,7 @@ class PardisPropertyDemoSeeder extends Seeder
                     'orientation' => $unitData['orientation'],
                     'features' => ['نمونه نمایشی'],
                     'status' => 'available',
-                    'is_listed' => false,
+                    'is_listed' => true,
                     'sort_order' => 0,
                 ]);
                 $unit->setTranslations('description', $unitData['description']);
@@ -226,6 +226,6 @@ class PardisPropertyDemoSeeder extends Seeder
             }
         }
 
-        $this->command?->info('۲ پروژه و ۵ واحد نمایشی ثبت شد؛ همه پیش‌نویس و غیرقابل نمایش عمومی هستند.');
+        $this->command?->info('۲ پروژه و ۵ واحد نمایشی برای نمایش عمومی ثبت/به‌روزرسانی شد؛ ایندکس موتورهای جست‌وجو غیرفعال است.');
     }
 }

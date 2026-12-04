@@ -398,3 +398,103 @@
     /* --pricing-bar: the calculator bar on /pricing (phones only). */
     bottom: calc(var(--app-tabbar) + var(--pricing-bar, 0px) + 0.75rem);
 }
+
+
+/* ---------------------------------------------------------------------------
+ * Property catalogue and presentation pages.
+ * A calm architectural palette gives the public site a consistent visual
+ * language while keeping uploaded project photography in the foreground.
+ * ------------------------------------------------------------------------ */
+
+.property-home-hero__grid {
+    background-image:
+        linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+.property-home-hero__frame {
+    min-height: 430px;
+    aspect-ratio: 5 / 5.2;
+    background: #193d3b;
+    box-shadow: 0 28px 80px rgb(0 0 0 / 0.28);
+}
+
+.property-image-placeholder {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, rgb(15 75 70 / 0.18), transparent 56%),
+        linear-gradient(145deg, #8ca99e 0%, #456f67 48%, #193f3c 100%);
+}
+
+.property-image-placeholder::before,
+.property-image-placeholder::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+}
+
+.property-image-placeholder::before {
+    inset: 12% 13% 0;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background:
+        repeating-linear-gradient(90deg, transparent 0 14%, rgb(255 255 255 / 0.10) 14.2% 14.8%, transparent 15% 28%),
+        repeating-linear-gradient(0deg, transparent 0 13%, rgb(255 255 255 / 0.10) 13.2% 13.8%, transparent 14% 27%);
+    clip-path: polygon(0 13%, 70% 0, 100% 11%, 100% 100%, 0 100%);
+}
+
+.property-image-placeholder::after {
+    inset: auto -10% -30% -10%;
+    height: 45%;
+    transform: rotate(-8deg);
+    background: rgb(9 33 32 / 0.22);
+}
+
+.property-image-placeholder--hero {
+    background:
+        radial-gradient(circle at 75% 18%, rgb(181 218 201 / 0.35), transparent 25%),
+        linear-gradient(145deg, #71978a 0%, #315e57 48%, #163b38 100%);
+}
+
+.property-image-placeholder--card {
+    min-height: 100%;
+    background:
+        radial-gradient(circle at 78% 15%, rgb(221 238 228 / 0.36), transparent 24%),
+        linear-gradient(145deg, #99b5a8 0%, #557d70 48%, #244a45 100%);
+}
+
+.property-project-card {
+    border: 1px solid #e2e8e5;
+    box-shadow: 0 8px 26px rgb(15 23 42 / 0.035);
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.property-project-card:hover {
+    transform: translateY(-4px);
+    border-color: #9ac9bc;
+    box-shadow: 0 20px 46px rgb(15 23 42 / 0.09);
+}
+
+.property-project-card__media img {
+    display: block;
+}
+
+@media (max-width: 639px) {
+    .property-home-hero__frame {
+        min-height: 340px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .property-project-card,
+    .property-project-card:hover {
+        transform: none;
+        transition: none;
+    }
+
+    .property-project-card__media img {
+        transition: none;
+    }
+}
