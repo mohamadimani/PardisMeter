@@ -498,3 +498,67 @@
         transition: none;
     }
 }
+
+
+/* Pardis Meter's blue, property-focused presentation system. */
+.pardis-home-hero {
+    background: radial-gradient(circle at 8% 18%, rgb(191 219 254 / .35), transparent 28%), linear-gradient(120deg, #f8faff 0%, #f0f5ff 54%, #f7f9ff 100%);
+}
+.pardis-home-hero__orb {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 9999px;
+}
+.pardis-home-hero__orb--one {
+    top: -9rem;
+    inset-inline-end: 8%;
+    width: 23rem;
+    height: 23rem;
+    border: 1px solid rgb(37 99 235 / .08);
+}
+.pardis-home-hero__orb--two {
+    bottom: -13rem;
+    inset-inline-start: 28%;
+    width: 30rem;
+    height: 30rem;
+    background: rgb(219 234 254 / .26);
+}
+.pardis-home-visual { border: 1px solid rgb(255 255 255 / .9); }
+.pardis-building-illustration {
+    background: radial-gradient(circle at 76% 18%, rgb(255 255 255 / .72), transparent 19%), linear-gradient(145deg, #dce9ff 0%, #b8d0f7 50%, #8daee3 100%);
+}
+.site-header { box-shadow: 0 4px 22px rgb(15 23 42 / .035); }
+.site-nav-link { position: relative; }
+.site-nav-link::after {
+    position: absolute;
+    inset-inline: .75rem;
+    bottom: .35rem;
+    height: 2px;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: center;
+    background: rgb(var(--brand-600));
+    transition: transform 180ms ease;
+}
+.site-nav-link:hover::after { transform: scaleX(1); }
+.site-footer a:focus-visible,
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+    outline: 2px solid rgb(var(--brand-500));
+    outline-offset: 3px;
+}
+.property-project-card { border-radius: 1rem; overflow: hidden; }
+.property-project-card__media { background: #dce8f8; }
+.property-image-placeholder--hero,
+.property-image-placeholder--card {
+    background: radial-gradient(circle at 76% 18%, rgb(255 255 255 / .28), transparent 24%), linear-gradient(145deg, #b8cff1 0%, #6d91c9 48%, #34588f 100%);
+}
+.property-image-placeholder::before { border-color: rgb(255 255 255 / .34); }
+@media (max-width: 639px) {
+    .pardis-home-visual { border-radius: 1.15rem; }
+    .pardis-home-visual > div { border-radius: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-nav-link::after { transition: none; }
+}

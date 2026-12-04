@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PropertyUnit;
 use App\Models\RealEstateProject;
 use App\Support\Seo;
 
@@ -10,11 +11,9 @@ class HomeController extends Controller
     public function index()
     {
         $locale = app()->getLocale();
+        $publishedProjects = RealEstateProject::query()->published();
 
-        // Prefer projects curated for the homepage, but never leave the public
-        // landing page empty merely because no project has been marked featured.
-        $featuredProjects = RealEstateProject::query()
-            ->published()
+        $featuredProjects = (clone $publishedProjects)
             ->translatedIn($locale)
             ->withCount(['units as listed_units_count' => fn ($query) => $query->where('is_listed', true)])
             ->orderByDesc('is_featured')
@@ -22,6 +21,17 @@ class HomeController extends Controller
             ->latest('updated_at')
             ->take(3)
             ->get();
+
+        // Live catalogue counts only; no hard-coded marketing figures.
+        $projectStats = [
+            'projects' => (clone $publishedProjects)->count(),
+            'units' => PropertyUnit::query()
+                ->where('is_listed', true)
+                ->whereHas('realEstateProject', fn ($query) => $query->published())
+                ->count(),
+            'under_construction' => (clone $publishedProjects)->where('status', 'under_construction')->count(),
+            'completed' => (clone $publishedProjects)->where('status', 'completed')->count(),
+        ];
 
         $seo = Seo::make()
             ->title(match ($locale) {
@@ -37,6 +47,6 @@ class HomeController extends Controller
             ->type('website')
             ->alternatesForRoute('home');
 
-        return view('pages.home', compact('seo', 'featuredProjects'));
+        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats'));
     }
 }
