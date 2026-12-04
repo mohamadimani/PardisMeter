@@ -1,6 +1,6 @@
 @php
-    use App\\Support\\Locales;
-    use App\\Support\\SiteSettings;
+    use App\Support\Locales;
+    use App\Support\SiteSettings;
 
     $locale = app()->getLocale();
     $dir = Locales::direction($locale);
@@ -15,16 +15,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="{{ \\App\\Support\\Themes::primaryHex() }}">
-    <style>:root{ {!! \\App\\Support\\Themes::cssVariables() !!}{!! \\App\\Support\\Fonts::cssVariables() !!} }</style>
+    <meta name="theme-color" content="{{ \App\Support\Themes::primaryHex() }}">
+    <style>:root{ {!! \App\Support\Themes::cssVariables() !!}{!! \App\Support\Fonts::cssVariables() !!} }</style>
 
-    @foreach (\\App\\Support\\Fonts::stylesheets() as $fontStylesheet)
+    @foreach (\App\Support\Fonts::stylesheets() as $fontStylesheet)
         <link rel="stylesheet" href="{{ asset($fontStylesheet) }}">
     @endforeach
 
     @include('partials.seo')
     @if ($favicon = SiteSettings::get('favicon'))
-        <link rel="icon" href="{{ \\Illuminate\\Support\\Facades\\Storage::disk('public')->url($favicon) }}">
+        <link rel="icon" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($favicon) }}">
     @else
         <link rel="icon" type="image/svg+xml" href="{{ asset('images/pardis-meter-mark.svg') }}">
     @endif
