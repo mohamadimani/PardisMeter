@@ -74,7 +74,7 @@
                             @foreach ($featuredProjects as $index => $project)
                                 <figure class="absolute inset-0 overflow-hidden transition-opacity duration-700 {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}" data-home-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
                                     @if ($project->cover_image)
-                                        <img src="{{ \\Illuminate\\Support\\Facades\\Storage::disk('public')->url($project->cover_image) }}" alt="{{ $project->getTranslation('title', $locale) }}" class="absolute inset-0 h-full w-full object-cover" @if ($index !== 0) loading="lazy" @endif>
+                                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->cover_image) }}" alt="{{ $project->getTranslation('title', $locale) }}" class="absolute inset-0 h-full w-full object-cover" @if ($index !== 0) loading="lazy" @endif>
                                     @else
                                         <div class="absolute inset-0 bg-gradient-to-br from-[#dbeafe] via-[#93c5fd] to-[#1e3a8a]">
                                             <svg viewBox="0 0 620 540" class="absolute inset-0 h-full w-full opacity-90" fill="none" aria-hidden="true">
