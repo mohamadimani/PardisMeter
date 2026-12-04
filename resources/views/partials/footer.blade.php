@@ -20,7 +20,7 @@
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
 @endphp
 
-<footer class="site-footer border-t border-slate-800 bg-[#101b32] text-slate-300">
+<footer class="site-footer !bg-[#14213d] border-t border-slate-700 text-slate-300" style="background-color:#14213d !important; color:#cbd5e1;">
     <div class="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_.8fr_1fr] lg:gap-16 lg:py-16">
         <div>
             <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center gap-3">
