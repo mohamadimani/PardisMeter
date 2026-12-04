@@ -13,7 +13,7 @@
 @section('content')
     <section class="bg-[#f5f7f5] pb-14 pt-8 sm:pb-20 sm:pt-10">
         <div class="container-site">
-            <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="inline-flex items-center gap-2 text-sm font-bold text-teal-800 hover:text-teal-600">
+            <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-800 hover:text-brand-600">
                 <x-heroicon-o-arrow-right class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
                 {{ $label('بازگشت به پروژه‌ها', 'Back to projects', 'العودة إلى المشاريع') }}
             </a>
@@ -35,7 +35,7 @@
 
                 <div class="flex flex-col justify-center bg-white p-6 sm:p-9">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800">{{ $project->statusLabel($locale) }}</span>
+                        <span class="bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800">{{ $project->statusLabel($locale) }}</span>
                         @if ($project->is_featured)
                             <span class="bg-slate-900 px-3 py-1.5 text-xs font-bold text-white">{{ $label('پروژه منتخب', 'Featured project', 'مشروع مميز') }}</span>
                         @endif
@@ -72,13 +72,13 @@
                     </div>
 
                     @if ($project->location_url)
-                        <a href="{{ $project->location_url }}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-teal-800 hover:underline">
+                        <a href="{{ $project->location_url }}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-800 hover:underline">
                             <x-heroicon-o-map-pin class="h-4 w-4" />
                             {{ $label('مشاهده موقعیت روی نقشه', 'View map location', 'عرض الموقع على الخريطة') }}
                         </a>
                     @endif
 
-                    <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-7 inline-flex items-center justify-center bg-teal-700 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-teal-800">
+                    <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-7 inline-flex items-center justify-center bg-brand-700 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-800">
                         {{ $label('درخواست اطلاعات بیشتر', 'Request more information', 'طلب مزيد من المعلومات') }}
                         <x-heroicon-o-arrow-left class="ms-2 h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
                     </a>
@@ -95,10 +95,10 @@
                         <h2 class="font-black text-slate-900">{{ $label('وضعیت پیشرفت ساخت', 'Construction progress', 'تقدم أعمال البناء') }}</h2>
                         <p class="mt-1 text-sm text-slate-500">{{ $label('درصد ثبت‌شده برای آخرین وضعیت پروژه', 'Latest recorded project progress', 'آخر نسبة تقدم مسجلة للمشروع') }}</p>
                     </div>
-                    <strong class="text-2xl font-black text-teal-800">{{ number_format($project->construction_progress) }}٪</strong>
+                    <strong class="text-2xl font-black text-brand-800">{{ number_format($project->construction_progress) }}٪</strong>
                 </div>
                 <div class="mt-4 h-2.5 overflow-hidden bg-slate-100" role="progressbar" aria-valuenow="{{ $project->construction_progress }}" aria-valuemin="0" aria-valuemax="100">
-                    <div class="h-full bg-teal-600" style="width: {{ min(100, max(0, $project->construction_progress)) }}%"></div>
+                    <div class="h-full bg-brand-600" style="width: {{ min(100, max(0, $project->construction_progress)) }}%"></div>
                 </div>
             </div>
         </section>
@@ -108,7 +108,7 @@
         <section class="bg-white py-10 sm:py-14">
             <div class="container-site">
                 <div class="mb-6">
-                    <p class="text-xs font-extrabold tracking-[.16em] text-teal-800">{{ $label('تصاویر پروژه', 'PROJECT GALLERY', 'معرض صور المشروع') }}</p>
+                    <p class="text-xs font-extrabold tracking-[.16em] text-brand-800">{{ $label('تصاویر پروژه', 'PROJECT GALLERY', 'معرض صور المشروع') }}</p>
                     <h2 class="mt-2 text-2xl font-black text-slate-950">{{ $label('نگاهی از نزدیک', 'A closer look', 'نظرة عن قرب') }}</h2>
                 </div>
                 <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -124,7 +124,7 @@
         <section class="bg-white py-10 sm:py-14">
             <div class="container-site grid gap-8 lg:grid-cols-[1fr_340px]">
                 <div>
-                    <p class="text-xs font-extrabold tracking-[.16em] text-teal-800">{{ $label('درباره پروژه', 'ABOUT THE PROJECT', 'حول المشروع') }}</p>
+                    <p class="text-xs font-extrabold tracking-[.16em] text-brand-800">{{ $label('درباره پروژه', 'ABOUT THE PROJECT', 'حول المشروع') }}</p>
                     <h2 class="mt-2 text-2xl font-black text-slate-950">{{ $label('مشخصات و معرفی', 'Overview and details', 'نظرة عامة والتفاصيل') }}</h2>
                     @if ($project->getTranslation('description', $locale, false))
                         <div class="mt-5 max-w-none text-sm leading-8 text-slate-700 sm:text-base">
@@ -133,7 +133,7 @@
                     @endif
                     @if ($project->getTranslation('address', $locale, false))
                         <div class="mt-6 flex items-start gap-3 border-t border-slate-100 pt-5 text-sm leading-7 text-slate-600">
-                            <x-heroicon-o-map-pin class="mt-1 h-5 w-5 shrink-0 text-teal-700" />
+                            <x-heroicon-o-map-pin class="mt-1 h-5 w-5 shrink-0 text-brand-700" />
                             <span>{{ $project->getTranslation('address', $locale, false) }}</span>
                         </div>
                     @endif
@@ -145,7 +145,7 @@
                         <ul class="mt-5 grid gap-3 text-sm text-slate-700">
                             @foreach ($project->amenities as $amenity)
                                 <li class="flex items-start gap-2">
-                                    <x-heroicon-o-check-circle class="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+                                    <x-heroicon-o-check-circle class="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />
                                     <span>{{ $amenity }}</span>
                                 </li>
                             @endforeach
@@ -160,7 +160,7 @@
         <div class="container-site">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <p class="text-xs font-extrabold tracking-[.16em] text-teal-800">{{ $label('واحدهای پروژه', 'PROJECT UNITS', 'وحدات المشروع') }}</p>
+                    <p class="text-xs font-extrabold tracking-[.16em] text-brand-800">{{ $label('واحدهای پروژه', 'PROJECT UNITS', 'وحدات المشروع') }}</p>
                     <h2 class="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">{{ $label('واحدهای معرفی‌شده', 'Listed units', 'الوحدات المعروضة') }}</h2>
                     <p class="mt-2 text-sm text-slate-500">{{ $label('مشخصات واحدهایی که برای نمایش عمومی انتخاب شده‌اند.', 'Details of units selected for public display.', 'تفاصيل الوحدات المختارة للعرض العام.') }}</p>
                 </div>
@@ -183,7 +183,7 @@
                                 </div>
                             @else
                                 <div class="flex h-28 items-center gap-4 bg-slate-900 px-6 text-white">
-                                    <x-heroicon-o-home-modern class="h-10 w-10 text-teal-300" />
+                                    <x-heroicon-o-home-modern class="h-10 w-10 text-brand-300" />
                                     <div>
                                         <span class="block text-xs text-slate-300">{{ $label('شناسه واحد', 'UNIT NUMBER', 'رقم الوحدة') }}</span>
                                         <strong class="mt-1 block text-xl font-black">{{ $unit->unit_number }}</strong>
@@ -194,7 +194,7 @@
                             <div class="p-6">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <h3 class="font-black text-slate-900">{{ $unit->unitTypeLabel($locale) }} · {{ $unit->unit_number }}</h3>
-                                    <span class="bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-800">{{ $unit->statusLabel($locale) }}</span>
+                                    <span class="bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-800">{{ $unit->statusLabel($locale) }}</span>
                                 </div>
                                 <div class="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 text-sm">
                                     @if ($unit->area)
@@ -222,7 +222,7 @@
                                 @endif
 
                                 @if ($unit->plan_image)
-                                    <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($unit->plan_image) }}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-teal-800 hover:underline">
+                                    <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($unit->plan_image) }}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800 hover:underline">
                                         <x-heroicon-o-document-magnifying-glass class="h-4 w-4" />
                                         {{ $label('مشاهده نقشه واحد', 'View unit plan', 'عرض مخطط الوحدة') }}
                                     </a>
