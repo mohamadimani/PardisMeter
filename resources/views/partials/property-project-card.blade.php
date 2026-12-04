@@ -29,7 +29,7 @@
                 {{ $project->propertyTypeLabel($locale) }}
             </span>
             @if ($project->is_featured)
-                <span class="absolute end-4 top-4 bg-teal-700 px-3 py-1.5 text-xs font-bold text-white">
+                <span class="absolute end-4 top-4 bg-brand-700 px-3 py-1.5 text-xs font-bold text-white">
                     {{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}
                 </span>
             @endif
@@ -40,14 +40,14 @@
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
             @if ($location)
                 <span class="inline-flex items-center gap-1.5">
-                    <x-heroicon-o-map-pin class="h-4 w-4 text-teal-700" />
+                    <x-heroicon-o-map-pin class="h-4 w-4 text-brand-700" />
                     {{ $location }}
                 </span>
             @endif
             <span>{{ $project->statusLabel($locale) }}</span>
         </div>
 
-        <h3 class="mt-3 text-xl font-black leading-8 text-slate-900 transition group-hover:text-teal-800">
+        <h3 class="mt-3 text-xl font-black leading-8 text-slate-900 transition group-hover:text-brand-800">
             <a href="{{ $project->getUrl($locale) }}">{{ $title }}</a>
         </h3>
 
@@ -68,7 +68,7 @@
             </div>
         </div>
 
-        <a href="{{ $project->getUrl($locale) }}" class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-teal-800">
+        <a href="{{ $project->getUrl($locale) }}" class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-brand-800">
             {{ $label('مشاهده جزئیات پروژه', 'Explore project', 'عرض تفاصيل المشروع') }}
             <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
         </a>

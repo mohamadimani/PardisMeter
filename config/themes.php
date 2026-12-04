@@ -15,7 +15,7 @@
 
 return [
 
-    'default' => 'teal',
+    'default' => 'ocean',
 
     'themes' => [
 

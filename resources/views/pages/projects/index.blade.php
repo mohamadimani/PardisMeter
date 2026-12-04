@@ -12,10 +12,10 @@
         <div class="property-home-hero__grid pointer-events-none absolute inset-0 opacity-25" aria-hidden="true"></div>
         <div class="container-site relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end">
             <div class="max-w-3xl">
-                <a href="{{ route('home', ['locale' => $locale]) }}" class="text-sm font-bold text-teal-200 hover:text-white">
+                <a href="{{ route('home', ['locale' => $locale]) }}" class="text-sm font-bold text-brand-200 hover:text-white">
                     {{ $label('صفحه اصلی', 'Home', 'الرئيسية') }}
                 </a>
-                <p class="mt-8 text-xs font-extrabold tracking-[.18em] text-teal-300">{{ $label('کاتالوگ املاک پردیس متر', 'PARDIS METER PROPERTY CATALOGUE', 'دليل عقارات پردیس متر') }}</p>
+                <p class="mt-8 text-xs font-extrabold tracking-[.18em] text-brand-300">{{ $label('کاتالوگ املاک پردیس متر', 'PARDIS METER PROPERTY CATALOGUE', 'دليل عقارات پردیس متر') }}</p>
                 <h1 class="mt-4 text-3xl font-black leading-relaxed text-white sm:text-5xl">
                     {{ $label('پروژه‌ها و ساختمان‌های ملکی', 'Property projects and buildings', 'المشاريع والمباني العقارية') }}
                 </h1>
@@ -27,7 +27,7 @@
                     ) }}
                 </p>
             </div>
-            <div class="hidden h-36 w-36 items-center justify-center border border-white/15 bg-white/5 text-teal-200 lg:flex">
+            <div class="hidden h-36 w-36 items-center justify-center border border-white/15 bg-white/5 text-brand-200 lg:flex">
                 <x-heroicon-o-building-office-2 class="h-16 w-16" />
             </div>
         </div>
@@ -45,7 +45,7 @@
 
             @if ($projects->isEmpty())
                 <div class="border border-dashed border-slate-300 bg-white px-6 py-16 text-center sm:px-10">
-                    <div class="mx-auto flex h-16 w-16 items-center justify-center bg-teal-50 text-teal-800">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center bg-brand-50 text-brand-800">
                         <x-heroicon-o-building-office-2 class="h-8 w-8" />
                     </div>
                     <h2 class="mt-6 text-xl font-black text-slate-900">
@@ -54,7 +54,7 @@
                     <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-600">
                         {{ $label('پروژه‌ها پس از تکمیل مشخصات و تأیید اطلاعات در این صفحه قرار می‌گیرند.', 'Projects will appear here after their details are complete and approved.', 'ستظهر المشاريع هنا بعد استكمال بياناتها واعتمادها.') }}
                     </p>
-                    <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-7 inline-flex bg-teal-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-teal-800">
+                    <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-7 inline-flex bg-brand-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-800">
                         {{ $label('ارتباط با پردیس متر', 'Contact Pardis Meter', 'تواصل مع پردیس متر') }}
                     </a>
                 </div>
