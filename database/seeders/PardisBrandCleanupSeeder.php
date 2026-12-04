@@ -27,11 +27,14 @@ class PardisBrandCleanupSeeder extends Seeder
 
     private function localeMap(string $fa, string $en): array
     {
-        return ['fa' => $fa, 'en' => $en, 'ar' => $fa, 'ur' => $fa, 'ps' => $fa];
+        return ['fa' => $fa, 'en' => $en, 'ar' => $fa];
     }
 
     private function seedBrandSettings(): void
     {
+        // Keep only the three languages currently offered by Pardis Meter.
+        SiteSettings::set('active_locales', ['fa', 'en', 'ar'], 'general', false);
+
         // The product name is explicit and should always be exactly this.
         SiteSettings::set('site_name', $this->localeMap('پردیس متر', 'Pardis Meter'), 'general', true);
 
@@ -239,7 +242,7 @@ class PardisBrandCleanupSeeder extends Seeder
 
         $items = [
             [$header, 'home', null, ['fa' => 'خانه', 'en' => 'Home'], 1],
-            [$header, 'projects', null, ['fa' => 'فرصت‌های سرمایه‌گذاری', 'en' => 'Opportunities'], 2],
+            [$header, 'projects', null, ['fa' => 'پروژه‌های ملکی', 'en' => 'Properties', 'ar' => 'المشاريع العقارية'], 2],
             [$header, 'page', (string) $about->id, ['fa' => 'درباره پردیس متر', 'en' => 'About Pardis Meter'], 4],
             [$header, 'contact', null, ['fa' => 'تماس با ما', 'en' => 'Contact'], 5],
             [$footer, 'home', null, ['fa' => 'خانه', 'en' => 'Home'], 1],
