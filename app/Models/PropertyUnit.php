@@ -60,7 +60,7 @@ class PropertyUnit extends Model
         $labels = [
             'available' => ['fa' => 'قابل ارائه', 'en' => 'Available', 'ar' => 'متاحة'],
             'reserved' => ['fa' => 'رزروشده', 'en' => 'Reserved', 'ar' => 'محجوزة'],
-            'sold' => ['fa' => 'واگذارشده', 'en' => 'Transferred', 'ar' => 'تم التخصيص'],
+            'sold' => ['fa' => 'فروخته‌شده', 'en' => 'Sold', 'ar' => 'مباعة'],
             'unavailable' => ['fa' => 'فعلاً غیرقابل ارائه', 'en' => 'Unavailable', 'ar' => 'غير متاحة حالياً'],
         ];
 
