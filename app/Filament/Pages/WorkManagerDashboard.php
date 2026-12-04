@@ -74,7 +74,6 @@ class WorkManagerDashboard extends Page
                 'newClient' => ClientResource::getUrl('create'),
                 'transactions' => WorkTransactionResource::getUrl(),
                 'reports' => WorkReports::getUrl(),
-                'chat' => AssistantChat::getUrl(),
             ],
             'taskEdit' => fn (WorkTask $t) => WorkTaskResource::getUrl('edit', ['record' => $t]),
             'reminderEdit' => fn (WorkReminder $r) => WorkReminderResource::getUrl('edit', ['record' => $r]),
