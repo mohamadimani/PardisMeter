@@ -30,10 +30,10 @@ class PardisPropertyHomepageSeeder extends Seeder
             PardisPropertyPresentationSeeder::class,
         ]);
 
-        // Earlier panel uploads used the default private/local disk while
-        // GalleryImage URLs are public. Move those existing slider files to
-        // the public disk so they become visible without asking for re-upload.
-        $this->publishExistingSliderUploads();
+        // Earlier panel uploads could be saved to the private/local disk. Move both
+        // homepage-slider and existing main-gallery uploads to the public disk
+        // so old photos become browser-accessible without asking for re-upload.
+        $this->publishExistingHomepageUploads();
 
         $covers = $this->seedSliderImages();
         $this->assignProjectCovers($covers);
@@ -46,12 +46,12 @@ class PardisPropertyHomepageSeeder extends Seeder
      * Older GalleryImage forms wrote files to the default local/private disk.
      * Copy only missing files and keep the existing public records untouched.
      */
-    private function publishExistingSliderUploads(): void
+    private function publishExistingHomepageUploads(): void
     {
         $public = Storage::disk('public');
 
         GalleryImage::query()
-            ->collection('slider')
+            ->whereIn('collection', ['slider', 'gallery'])
             ->whereNotNull('path')
             ->where('path', '!=', '')
             ->get()

@@ -12,6 +12,9 @@ class HomeController extends Controller
     public function index()
     {
         $locale = app()->getLocale();
+        // Prefer images explicitly assigned to the homepage slider. For
+        // existing uploads made while "Gallery" was the default collection,
+        // fall back to active main-gallery images when no slider was selected.
         $sliderImages = GalleryImage::query()
             ->active()
             ->collection('slider')
@@ -20,6 +23,17 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
+
+        if ($sliderImages->isEmpty()) {
+            $sliderImages = GalleryImage::query()
+                ->active()
+                ->collection('gallery')
+                ->whereNotNull('path')
+                ->where('path', '!=', '')
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get();
+        }
         $publishedProjects = RealEstateProject::query()->published();
 
         $featuredProjects = (clone $publishedProjects)

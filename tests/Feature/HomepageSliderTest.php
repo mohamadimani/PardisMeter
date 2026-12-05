@@ -40,6 +40,23 @@ class HomepageSliderTest extends TestCase
         );
     }
 
+    public function test_homepage_uses_existing_active_main_gallery_uploads_when_no_slider_collection_images_exist(): void
+    {
+        Storage::fake('public');
+
+        $this->makeSlide('gallery/main-first.jpg', 1, true, 'gallery');
+        $this->makeSlide('gallery/main-second.jpg', 2, true, 'gallery');
+        $this->makeSlide('gallery/main-inactive.jpg', 3, false, 'gallery');
+
+        $this->get('/fa')
+            ->assertOk()
+            ->assertSee('main-first.jpg')
+            ->assertSee('main-second.jpg')
+            ->assertSee('data-home-slider-prev')
+            ->assertSee('data-home-slider-next')
+            ->assertDontSee('main-inactive.jpg');
+    }
+
     private function makeSlide(string $path, int $order, bool $active, string $collection): GalleryImage
     {
         $image = new GalleryImage();
