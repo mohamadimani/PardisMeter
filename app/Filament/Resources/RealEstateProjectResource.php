@@ -61,13 +61,36 @@ class RealEstateProjectResource extends Resource
                     Forms\Components\TextInput::make('province')->label('استان')->maxLength(100),
                     Forms\Components\TextInput::make('city')->label('شهر')->maxLength(100),
                     Forms\Components\TextInput::make('neighborhood')->label('محله')->maxLength(150),
+                    Forms\Components\TextInput::make('builder_name')->label('نام سازنده')->maxLength(255),
                     Forms\Components\TextInput::make('land_area')->label('مساحت زمین')->numeric()->minValue(0)->suffix('مترمربع'),
                     Forms\Components\TextInput::make('built_area')->label('زیربنای کل')->numeric()->minValue(0)->suffix('مترمربع'),
                     Forms\Components\TextInput::make('floors_count')->label('تعداد طبقات')->numeric()->integer()->minValue(0),
                     Forms\Components\TextInput::make('construction_progress')->label('پیشرفت ساخت')->numeric()->integer()->minValue(0)->maxValue(100)->suffix('٪')->default(0),
                     Forms\Components\DatePicker::make('start_date')->label('تاریخ شروع')->native(false),
                     Forms\Components\DatePicker::make('estimated_completion_date')->label('تاریخ پیش‌بینی‌شده تکمیل')->native(false),
+                    Forms\Components\TextInput::make('duration_months')->label('کل مدت پروژه')->numeric()->integer()->minValue(0)->suffix('ماه'),
                     Forms\Components\TagsInput::make('amenities')->label('امکانات پروژه')->placeholder('آسانسور، لابی، نگهبانی')->columnSpanFull(),
+                ])->columns(2),
+
+            Forms\Components\Section::make('اطلاعات سرمایه‌پذیری')
+                ->description('این بخش فقط برای نمایش قیمت و ماشین‌حساب است. پرداخت آنلاین در این مرحله فعال نیست.')
+                ->schema([
+                    Forms\Components\Select::make('investment_status')->label('وضعیت سرمایه‌پذیری')->options([
+                        'closed' => 'بسته (ماشین‌حساب نمایش داده نمی‌شود)',
+                        'coming_soon' => 'به‌زودی',
+                        'open' => 'در حال سرمایه‌پذیری (ماشین‌حساب نمایش داده می‌شود)',
+                    ])->default('closed')->required()->native(false)
+                        ->helperText('برای نمایش ماشین‌حساب، «در حال سرمایه‌پذیری» را انتخاب کنید و قیمت مبنا را وارد کنید.'),
+                    Forms\Components\TextInput::make('investable_area')->label('متراژ قابل‌عرضه')->numeric()->minValue(0)->suffix('مترمربع'),
+                    Forms\Components\TextInput::make('base_price_per_meter')->label('قیمت مبنا (هر مترمربع)')->numeric()->integer()->minValue(0)->suffix('تومان')
+                        ->helperText('قیمت واحد طبقه اول؛ قیمت سایر طبقات با ضریب پایین محاسبه می‌شود.'),
+                    Forms\Components\TextInput::make('similar_area_price_per_meter')->label('قیمت هر متر مشابه در منطقه')->numeric()->integer()->minValue(0)->suffix('تومان'),
+                    Forms\Components\TextInput::make('min_investment_amount')->label('حداقل مبلغ سرمایه‌گذاری')->numeric()->integer()->minValue(0)->suffix('تومان'),
+                    Forms\Components\TextInput::make('video_url')->label('لینک ویدیوی معرفی')->url()->maxLength(2048),
+                    Forms\Components\KeyValue::make('floor_coefficients')->label('ضریب قیمت هر طبقه')
+                        ->keyLabel('شماره طبقه')->valueLabel('ضریب (مثلاً 1.05)')->addActionLabel('افزودن طبقه')
+                        ->helperText('طبقه‌ای که ضریب ندارد با ضریب ۱ محاسبه می‌شود.')
+                        ->columnSpanFull(),
                 ])->columns(2),
 
             Forms\Components\Section::make('موقعیت مکانی')
@@ -115,6 +138,9 @@ class RealEstateProjectResource extends Resource
                     'planning' => 'برنامه‌ریزی', 'under_construction' => 'در حال ساخت',
                     'completed' => 'تکمیل‌شده', 'paused' => 'متوقف',
                 ][$state] ?? $state),
+                Tables\Columns\TextColumn::make('investment_status')->label('سرمایه‌پذیری')->badge()->formatStateUsing(fn ($state) => [
+                    'closed' => 'بسته', 'coming_soon' => 'به‌زودی', 'open' => 'باز',
+                ][$state] ?? $state)->toggleable(),
                 Tables\Columns\TextColumn::make('units_count')->label('تعداد واحد')->counts('units')->sortable(),
                 Tables\Columns\IconColumn::make('is_published')->label('منتشرشده')->boolean(),
                 Tables\Columns\TextColumn::make('updated_at')->label('آخرین تغییر')->dateTime('Y/m/d')->sortable()->toggleable(isToggledHiddenByDefault: true),
