@@ -67,6 +67,7 @@ class GalleryImageResource extends Resource
 
                         Forms\Components\TextInput::make('sort_order')
                             ->label('ترتیب')
+                            ->helperText('عدد کمتر زودتر نمایش داده می‌شود؛ برای ترتیب خودکار می‌توانید از ۰، ۱، ۲ و ... استفاده کنید.')
                             ->numeric()
                             ->default(0),
 
