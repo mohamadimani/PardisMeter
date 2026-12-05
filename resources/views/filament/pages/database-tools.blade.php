@@ -31,7 +31,7 @@
     {{-- Seeders --}}
     <x-filament::section icon="heroicon-o-document-plus">
         <x-slot name="heading">Seederهای محتوا</x-slot>
-        <x-slot name="description">مقاله‌ها و نمونه‌کارهایی که به‌صورت Seeder آماده شده‌اند. اجرای دوباره چیزی را تکراری نمی‌کند، فقط همان محتوا را به‌روز می‌کند.</x-slot>
+        <x-slot name="description">پروژه‌های ملکی نمایشی، واحدها و تصاویر اسلایدر صفحه اصلی. برای آماده‌سازی یک‌جای ویترین، Seeder «راه‌اندازی ویترین صفحه اصلی» را اجرا کنید. اجرای دوباره همان رکوردها را به‌روزرسانی می‌کند و تصویر یا محتوای واقعی موجود را جایگزین نمی‌کند.</x-slot>
 
         @unless ($historyReady)
             <div class="mb-4 rounded-lg bg-warning-50 p-3 text-sm text-warning-700 dark:bg-warning-500/10 dark:text-warning-400">

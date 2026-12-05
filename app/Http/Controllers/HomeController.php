@@ -26,7 +26,7 @@ class HomeController extends Controller
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
             ->latest('updated_at')
-            ->take(3)
+            ->take(6)
             ->get();
 
         // Live catalogue counts only; no hard-coded marketing figures.

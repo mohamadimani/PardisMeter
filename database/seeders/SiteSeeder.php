@@ -12,7 +12,10 @@ class SiteSeeder extends Seeder
     public function run(): void
     {
         $this->seedAdmin();
-        $this->call(PardisBrandCleanupSeeder::class);
+        $this->call([
+            PardisBrandCleanupSeeder::class,
+            PardisPropertyHomepageSeeder::class,
+        ]);
     }
 
     private function seedAdmin(): void

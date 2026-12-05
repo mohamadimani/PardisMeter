@@ -12,12 +12,8 @@ class DatabaseSeeder extends Seeder
         // private phone/password environment variables.
         $this->call(PardisBrandCleanupSeeder::class);
 
-        // Fictional, noindex showcase records keep a fresh demo/staging install
-        // from having an empty property catalogue. These seeders are idempotent.
-        $this->call([
-            PardisPropertyDemoSeeder::class,
-            PardisPropertyShowcaseSeeder::class,
-            PardisPropertyPresentationSeeder::class,
-        ]);
+        // One idempotent entry point prepares the public homepage for demo
+        // and staging: showcase projects/units, cover art and active slider.
+        $this->call(PardisPropertyHomepageSeeder::class);
     }
 }
