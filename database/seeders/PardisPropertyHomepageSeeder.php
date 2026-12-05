@@ -36,7 +36,7 @@ class PardisPropertyHomepageSeeder extends Seeder
     }
 
     /**
-     * @return array<string, string> Farsi project slug => public storage path
+     * @return list<string> public storage paths in slide order
      */
     private function seedSliderImages(): array
     {
