@@ -21,7 +21,8 @@
 @endphp
 
 <footer class="site-footer !bg-[#14213d] border-t border-slate-700 text-slate-300" style="background-color:#14213d !important; color:#cbd5e1;">
-    <style>.site-footer__columns{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem}@media(min-width:768px){.site-footer__columns{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2.5rem}}</style>\n    <div class="container-site site-footer__columns py-14 lg:gap-16 lg:py-16">
+    <style>.site-footer__columns{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem}@media(min-width:768px){.site-footer__columns{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2.5rem}}</style>
+    <div class="container-site site-footer__columns py-14 lg:gap-16 lg:py-16">
         <div>
             <h2 class="mb-5 text-sm font-extrabold text-white">{{ $label('درباره ما', 'About us', 'من نحن') }}</h2>
             <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center gap-3">
