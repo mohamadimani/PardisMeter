@@ -79,7 +79,7 @@ class PardisPropertyHomepageSeeder extends Seeder
                     }
 
                     if (! $public->put($path, $source->get($path))) {
-                        throw new \\RuntimeException('انتقال تصویر اسلایدر به فضای عمومی ناموفق بود: ' . $path);
+                        throw new \RuntimeException('انتقال تصویر اسلایدر به فضای عمومی ناموفق بود: ' . $path);
                     }
 
                     $image->disk = 'public';
