@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Pardis Meter modern architecture</title><desc id="d">A modern residential building with layered balconies and landscaped foreground.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#dcecff"/><stop offset="1" stop-color="#9dbbe7"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#eaf4ff"/><stop offset="1" stop-color="#6388b9"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="300" cy="190" r="105" fill="#fff" opacity=".48"/>
+<path d="M0 705 250 640l260 55 255-80 260 65 270-75 305 75v220H0Z" fill="#7595c3" opacity=".5"/>
+<g stroke="#52749f" stroke-width="9"><path d="M360 735V265l275-115 275 115v470Z" fill="url(#glass)"/><path d="M930 735V365l180-75 180 75v370Z" fill="#edf5ff"/></g>
+<g fill="#426d9e"><path d="M420 300h430v24H420zm0 112h430v24H420zm0 112h430v24H420zm0 112h430v24H420z"/><path d="M465 245h70v60h-70zm115-38h70v60h-70zm115 38h70v60h-70zm-230 150h70v60h-70zm115 0h70v60h-70zm115 0h70v60h-70zm-230 150h70v60h-70zm115 0h70v60h-70zm115 0h70v60h-70z"/><path d="M975 405h90v72h-90zm145 0h90v72h-90zm-145 120h90v72h-90zm145 0h90v72h-90z"/></g>
+<path d="M0 760h1600v140H0Z" fill="#24466f"/><path d="M90 760q70-130 140 0m70 0q80-155 160 0m800 0q75-140 150 0m70 0q70-130 140 0" fill="#3e806e" stroke="#3e806e" stroke-width="35" stroke-linecap="round"/>
+<text x="800" y="850" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="8">PARDIS METER</text></svg>
