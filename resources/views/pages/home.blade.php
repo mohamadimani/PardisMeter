@@ -15,38 +15,38 @@
         <div class="container-site">
             <div class="grid items-stretch gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-[0_14px_45px_rgba(15,23,42,.06)] sm:gap-4 sm:p-4 lg:grid-cols-[1.05fr_.95fr]">
                 <div class="homepage-image-slider group relative min-h-[180px] overflow-hidden rounded-xl bg-slate-100 sm:min-h-[205px] lg:min-h-[220px]"
-                     @if ($sliderImages->isNotEmpty())
+                     @if ($homepageSlides->isNotEmpty())
                          data-home-slider
                          role="region"
                          aria-roledescription="carousel"
                          aria-label="{{ $label('اسلایدر تصاویر صفحه اصلی', 'Homepage image slider', 'عارض صور الصفحة الرئيسية') }}"
                          tabindex="0"
                      @endif>
-                    @if ($sliderImages->isNotEmpty())
-                        @foreach ($sliderImages as $index => $slide)
+                    @if ($homepageSlides->isNotEmpty())
+                        @foreach ($homepageSlides as $index => $slide)
                             <figure class="absolute inset-0 transition-opacity duration-700 {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
                                     data-home-slide="{{ $index }}"
                                     aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
-                                <img src="{{ $slide->getUrl() }}"
-                                     alt="{{ $slide->altText($locale) }}"
+                                <img src="{{ $slide['url'] }}"
+                                     alt="{{ $slide['alt'] }}"
                                      class="absolute inset-0 h-full w-full object-cover"
                                      @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif>
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-slate-950/5"></div>
 
-                                @if ($slide->getTranslation('title', $locale, false) || $slide->getTranslation('caption', $locale, false))
+                                @if (! empty($slide['title']) || ! empty($slide['caption']))
                                     <figcaption class="absolute inset-x-4 bottom-4 z-10 text-start text-sm leading-6 text-white drop-shadow sm:inset-x-5 sm:bottom-5">
-                                        @if ($slide->getTranslation('title', $locale, false))
-                                            <span class="block font-extrabold">{{ $slide->getTranslation('title', $locale, false) }}</span>
+                                        @if (! empty($slide['title']))
+                                            <span class="block font-extrabold">{{ $slide['title'] }}</span>
                                         @endif
-                                        @if ($slide->getTranslation('caption', $locale, false))
-                                            <span class="mt-1 block text-xs text-white/90">{{ $slide->getTranslation('caption', $locale, false) }}</span>
+                                        @if (! empty($slide['caption']))
+                                            <span class="mt-1 block text-xs text-white/90">{{ $slide['caption'] }}</span>
                                         @endif
                                     </figcaption>
                                 @endif
                             </figure>
                         @endforeach
 
-                        @if ($sliderImages->count() > 1)
+                        @if ($homepageSlides->count() > 1)
                             <button type="button"
                                     data-home-slider-prev
                                     aria-label="{{ $label('عکس قبلی', 'Previous image', 'الصورة السابقة') }}"
@@ -60,7 +60,7 @@
                                 {{ $isFa || $isAr ? '‹' : '›' }}
                             </button>
                             <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center gap-1.5" data-home-slider-dots>
-                                @foreach ($sliderImages as $index => $slide)
+                                @foreach ($homepageSlides as $index => $slide)
                                     <button type="button"
                                             data-home-slider-dot="{{ $index }}"
                                             aria-label="{{ $label('نمایش عکس', 'Show image', 'عرض الصورة') }} {{ $index + 1 }}"
