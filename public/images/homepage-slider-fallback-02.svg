@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Pardis Meter residential community</title><desc id="d">Contemporary apartments surrounded by landscaped gardens.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e7f2ff"/><stop offset="1" stop-color="#b6d2e8"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#91b3c9"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1270" cy="170" r="95" fill="#fff" opacity=".65"/>
+<path d="M0 675Q250 575 500 670T1000 650T1600 660V900H0Z" fill="#8bb4a5"/>
+<g stroke="#668da7" stroke-width="8"><path d="M210 710V330l170-65 170 65v380Z" fill="url(#b)"/><path d="M575 710V235l210-80 210 80v475Z" fill="#f7fbff"/><path d="M1010 710V355l160-60 160 60v355Z" fill="url(#b)"/></g>
+<g fill="#72a2c2"><path d="M245 370h70v68h-70zm115 0h70v68h-70zm-115 115h70v68h-70zm115 0h70v68h-70zm-115 115h70v68h-70zm115 0h70v68h-70z"/><path d="M625 205h72v78h-72zm118 0h72v78h-72zm-118 130h72v78h-72zm118 0h72v78h-72zm-118 130h72v78h-72zm118 0h72v78h-72z"/><path d="M1045 395h65v72h-65zm110 0h65v72h-65zm-110 120h65v72h-65zm110 0h65v72h-65z"/></g>
+<g fill="#285b4c"><circle cx="135" cy="690" r="55"/><circle cx="480" cy="730" r="68"/><circle cx="925" cy="730" r="70"/><circle cx="1400" cy="700" r="78"/></g>
+<path d="M0 775Q350 720 680 785T1600 760V900H0Z" fill="#315f56"/><path d="M0 800Q400 750 800 810T1600 795" fill="none" stroke="#d7eee1" stroke-width="12" opacity=".6"/>
+<text x="800" y="850" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="8">PARDIS METER</text></svg>
