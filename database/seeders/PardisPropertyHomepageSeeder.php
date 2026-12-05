@@ -11,9 +11,10 @@ use Illuminate\Support\Facades\Storage;
  * One-step, repeatable setup for the public Pardis Meter homepage.
  *
  * It creates/updates the fictional, noindex showcase projects and their units,
- * writes original SVG artwork to the public disk, registers three active
- * homepage slides, and assigns those same images as project covers where no
- * real cover has been uploaded.
+ * migrates older panel uploads from the private local disk to the public disk,
+ * writes neutral SVG artwork for demo project covers, and assigns those covers
+ * only where no real project cover has been uploaded. Slider content itself
+ * remains entirely controlled by active admin uploads in the slider collection.
  *
  * This is presentation data only, not real property or investment inventory.
  */
@@ -37,7 +38,7 @@ class PardisPropertyHomepageSeeder extends Seeder
         $covers = $this->seedSliderImages();
         $this->assignProjectCovers($covers);
 
-        $this->command?->info('ویترین صفحه اصلی آماده شد: ۸ پروژه نمایشی، اسلایدر سه‌تصویری و تصاویر جلد پروژه‌ها ثبت/به‌روزرسانی شدند.');
+        $this->command?->info('پروژه‌های نمایشی و تصاویر جلد آماده شدند؛ عکس‌های اسلایدر صفحه اصلی فقط از تصاویر فعالِ بارگذاری‌شده در پنل خوانده می‌شوند.');
     }
 
     /**
@@ -256,21 +257,19 @@ SVG,
                 throw new \RuntimeException('امکان ذخیره تصویر اسلایدر وجود ندارد: ' . $slide['path']);
             }
 
-            $image = GalleryImage::query()->firstOrNew([
-                'collection' => 'slider',
-                'path' => $slide['path'],
-            ]);
+            $image = GalleryImage::query()->firstOrNew(['path' => $slide['path']]);
 
             $image->disk = 'public';
             $image->setTranslations('alt', $slide['alt']);
             $image->setTranslations('title', $slide['title']);
             $image->setTranslations('caption', $slide['caption']);
             $image->fill([
+                'collection' => 'general',
                 'mime' => 'image/svg+xml',
                 'size' => strlen($slide['svg']),
                 'width' => 1200,
                 'height' => 900,
-                'is_active' => true,
+                'is_active' => false,
                 'sort_order' => $slide['sort_order'],
             ]);
             $image->save();
