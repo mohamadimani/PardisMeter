@@ -15,6 +15,8 @@ class HomeController extends Controller
         $sliderImages = GalleryImage::query()
             ->active()
             ->collection('slider')
+            ->whereNotNull('path')
+            ->where('path', '!=', '')
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
