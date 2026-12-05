@@ -29,10 +29,65 @@ class PardisPropertyHomepageSeeder extends Seeder
             PardisPropertyPresentationSeeder::class,
         ]);
 
+        // Earlier panel uploads used the default private/local disk while
+        // GalleryImage URLs are public. Move those existing slider files to
+        // the public disk so they become visible without asking for re-upload.
+        $this->publishExistingSliderUploads();
+
         $covers = $this->seedSliderImages();
         $this->assignProjectCovers($covers);
 
         $this->command?->info('ویترین صفحه اصلی آماده شد: ۸ پروژه نمایشی، اسلایدر سه‌تصویری و تصاویر جلد پروژه‌ها ثبت/به‌روزرسانی شدند.');
+    }
+
+    /**
+     * Ensure all already-uploaded homepage slides have browser-accessible URLs.
+     * Older GalleryImage forms wrote files to the default local/private disk.
+     * Copy only missing files and keep the existing public records untouched.
+     */
+    private function publishExistingSliderUploads(): void
+    {
+        $public = Storage::disk('public');
+
+        GalleryImage::query()
+            ->collection('slider')
+            ->whereNotNull('path')
+            ->where('path', '!=', '')
+            ->get()
+            ->each(function (GalleryImage $image) use ($public): void {
+                $path = ltrim((string) $image->path, '/');
+
+                if ($public->exists($path)) {
+                    if ($image->disk !== 'public') {
+                        $image->disk = 'public';
+                        $image->save();
+                    }
+
+                    return;
+                }
+
+                $sourceDisks = array_values(array_unique(array_filter([
+                    filled($image->disk) && $image->disk !== 'public' ? $image->disk : null,
+                    'local',
+                ])));
+
+                foreach ($sourceDisks as $sourceName) {
+                    $source = Storage::disk($sourceName);
+
+                    if (! $source->exists($path)) {
+                        continue;
+                    }
+
+                    if (! $public->put($path, $source->get($path))) {
+                        throw new \\RuntimeException('انتقال تصویر اسلایدر به فضای عمومی ناموفق بود: ' . $path);
+                    }
+
+                    $image->disk = 'public';
+                    $image->save();
+
+                    return;
+                }
+            });
     }
 
     /**
