@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Pardis Meter property projects</title>
+  <desc id="desc">A modern architectural illustration of residential buildings under a blue sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#b9d1f3"/></linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#9bb9e3"/></linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#31588f"/><stop offset="1" stop-color="#193d70"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1280" cy="175" r="95" fill="#fff" opacity=".55"/>
+  <path d="M0 690 250 570l190 85 230-160 210 140 210-115 260 155 250-120v345H0Z" fill="#789ac7" opacity=".28"/>
+  <path d="M0 760 300 650l230 80 220-125 240 110 210-90 400 130v145H0Z" fill="#5379ad" opacity=".22"/>
+  <g stroke="#6e91bf" stroke-width="8">
+    <path d="M250 745V340l175-85 175 85v405Z" fill="url(#tower)"/>
+    <path d="M610 745V210l210-95 210 95v535Z" fill="#f7fbff"/>
+    <path d="M1040 745V375l155-75 155 75v370Z" fill="url(#tower)"/>
+  </g>
+  <g fill="#6e9bd2">
+    <path d="M290 380h70v65h-70zm115 0h70v65h-70zm-115 115h70v65h-70zm115 0h70v65h-70zm-115 115h70v65h-70zm115 0h70v65h-70z"/>
+    <path d="M665 245h90v78h-90zm150 0h90v78h-90zM665 380h90v78h-90zm150 0h90v78h-90zM665 515h90v78h-90zm150 0h90v78h-90z"/>
+    <path d="M1080 415h65v70h-65zm115 0h65v70h-65zm-115 120h65v70h-65zm115 0h65v70h-65z"/>
+  </g>
+  <path d="M0 745h1600v155H0Z" fill="url(#ground)"/>
+  <path d="M0 745c260-35 430 35 690 0s520-32 910 5" fill="none" stroke="#d8e7fb" stroke-width="10" opacity=".7"/>
+  <g fill="#fff" opacity=".8"><circle cx="170" cy="180" r="7"/><circle cx="220" cy="220" r="5"/><circle cx="520" cy="145" r="6"/><circle cx="1450" cy="300" r="7"/></g>
+  <text x="800" y="830" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="8">PARDIS METER</text>
+</svg>
