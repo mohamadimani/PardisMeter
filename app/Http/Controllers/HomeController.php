@@ -69,6 +69,29 @@ class HomeController extends Controller
                 ]);
         }
 
+        // Keep the homepage visual area populated even before the first
+        // gallery/project photos are uploaded in the admin panel.
+        if ($homepageSlides->isEmpty()) {
+            $homepageSlides = collect([[
+                'url' => asset('images/homepage-slider-fallback.svg'),
+                'alt' => match ($locale) {
+                    'ar' => 'مشاريع پردیس متر العقارية',
+                    'en' => 'Pardis Meter property projects',
+                    default => 'پروژه‌های ملکی پردیس متر',
+                },
+                'title' => match ($locale) {
+                    'ar' => 'اكتشف المشاريع العقارية',
+                    'en' => 'Explore property projects',
+                    default => 'پروژه‌های ملکی را ببینید',
+                },
+                'caption' => match ($locale) {
+                    'ar' => 'معلومات أوضح، واختيار أسهل',
+                    'en' => 'Clearer information. Better choices.',
+                    default => 'اطلاعات روشن‌تر، انتخاب آگاهانه‌تر',
+                },
+            ]]);
+        }
+
         // Live catalogue counts only; no hard-coded marketing figures.
         $projectStats = [
             'projects' => (clone $publishedProjects)->count(),
