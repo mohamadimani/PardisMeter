@@ -47,6 +47,8 @@ class GalleryImageResource extends Resource
                             ->label('فایل تصویر')
                             ->image()
                             ->required()
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('gallery')
                             ->getUploadedFileNameForStorageUsing(\App\Filament\Support\Upload::normalizedName())
                             ->imageEditor()
@@ -54,6 +56,7 @@ class GalleryImageResource extends Resource
 
                         Forms\Components\Select::make('collection')
                             ->label('مجموعه')
+                            ->helperText('برای نمایش عکس در اسلایدر صفحه اول، «اسلایدر صفحه اصلی» را انتخاب کنید. عکس باید فعال باشد؛ ترتیب نمایش را هم مشخص کنید.')
                             ->options([
                                 'gallery' => 'گالری اصلی',
                                 'slider' => 'اسلایدر صفحه اصلی',
