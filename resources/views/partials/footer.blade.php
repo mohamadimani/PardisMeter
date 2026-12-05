@@ -21,7 +21,7 @@
 @endphp
 
 <footer class="site-footer !bg-[#14213d] border-t border-slate-700 text-slate-300" style="background-color:#14213d !important; color:#cbd5e1;">
-    <div class="container-site grid grid-cols-1 gap-10 py-14 md:grid-cols-[1.2fr_.8fr_1fr] md:gap-10 lg:gap-16 lg:py-16">
+    <div class="container-site grid grid-cols-1 gap-10 py-14 md:grid-cols-3 md:gap-10 lg:gap-16 lg:py-16">
         <div>
             <h2 class="mb-5 text-sm font-extrabold text-white">{{ $label('درباره پردیس متر', 'About Pardis Meter', 'عن پردیس متر') }}</h2>
             <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center gap-3">
