@@ -47,7 +47,7 @@
 
             <div class="relative mx-auto w-full max-w-[570px] lg:me-0">
                 <div class="pardis-home-visual relative overflow-hidden rounded-[26px] bg-white p-3 shadow-[0_30px_90px_rgba(29,78,216,.16)] sm:p-4">
-                    <div class="relative aspect-[5/4.7] overflow-hidden rounded-[19px] bg-slate-200" data-home-slider role="region" aria-roledescription="carousel" aria-label="{{ $label('اسلایدر تصاویر صفحه اصلی', 'Homepage image slider', 'عارض صور الصفحة الرئيسية') }}" tabindex="0">
+                    <div class="homepage-image-slider relative aspect-[5/4.7] overflow-hidden rounded-[19px] bg-slate-200" data-home-slider role="region" aria-roledescription="carousel" aria-label="{{ $label('اسلایدر تصاویر صفحه اصلی', 'Homepage image slider', 'عارض صور الصفحة الرئيسية') }}" tabindex="0">
                         @if ($sliderImages->isNotEmpty())
                             @foreach ($sliderImages as $index => $slide)
                                 <figure class="absolute inset-0 transition-opacity duration-700 {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}" data-home-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
