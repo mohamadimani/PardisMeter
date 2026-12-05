@@ -6,6 +6,7 @@ use App\Models\GalleryImage;
 use App\Models\PropertyUnit;
 use App\Models\RealEstateProject;
 use App\Support\Seo;
+use Illuminate\Support\Facades\Storage;
 
 class HomeController extends Controller
 {
@@ -45,6 +46,29 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
+        // Prefer dedicated slider images, then the main gallery. If neither
+        // has active images, use published project cover photos so the
+        // homepage carousel is still populated from existing project content.
+        $homepageSlides = $sliderImages->map(fn (GalleryImage $image) => [
+            'url' => $image->getUrl(),
+            'alt' => $image->altText($locale),
+            'title' => $image->getTranslation('title', $locale, false) ?: null,
+            'caption' => $image->getTranslation('caption', $locale, false) ?: null,
+        ]);
+
+        if ($homepageSlides->isEmpty()) {
+            $homepageSlides = $featuredProjects
+                ->filter(fn (RealEstateProject $project) => filled($project->cover_image))
+                ->take(6)
+                ->values()
+                ->map(fn (RealEstateProject $project) => [
+                    'url' => Storage::disk('public')->url($project->cover_image),
+                    'alt' => $project->getTranslation('title', $locale),
+                    'title' => $project->getTranslation('title', $locale, false) ?: null,
+                    'caption' => $project->getTranslation('short_description', $locale, false) ?: null,
+                ]);
+        }
+
         // Live catalogue counts only; no hard-coded marketing figures.
         $projectStats = [
             'projects' => (clone $publishedProjects)->count(),
@@ -70,6 +94,6 @@ class HomeController extends Controller
             ->type('website')
             ->alternatesForRoute('home');
 
-        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'sliderImages'));
+        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'homepageSlides'));
     }
 }
