@@ -20,9 +20,8 @@ class HomeController extends Controller
             ->get();
         $publishedProjects = RealEstateProject::query()->published();
 
-        // Do not filter out a published project just because one locale is
-        // missing a translation. The model resolves the configured fallback.
         $featuredProjects = (clone $publishedProjects)
+            ->translatedIn($locale)
             ->withCount(['units as listed_units_count' => fn ($query) => $query->where('is_listed', true)])
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
