@@ -36,7 +36,7 @@
         </div>
     </a>
 
-    <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <div class="flex flex-1 flex-col p-4 sm:p-5">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
             @if ($location)
                 <span class="inline-flex items-center gap-1.5">
@@ -47,7 +47,7 @@
             <span>{{ $project->statusLabel($locale) }}</span>
         </div>
 
-        <h3 class="mt-3 text-xl font-black leading-8 text-slate-900 transition group-hover:text-brand-800">
+        <h3 class="mt-3 text-lg font-black leading-7 text-slate-900 transition group-hover:text-brand-800">
             <a href="{{ $project->getUrl($locale) }}">{{ $title }}</a>
         </h3>
 
@@ -68,7 +68,7 @@
             </div>
         </div>
 
-        <a href="{{ $project->getUrl($locale) }}" class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-brand-800">
+        <a href="{{ $project->getUrl($locale) }}" class="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-brand-800">
             {{ $label('مشاهده جزئیات پروژه', 'Explore project', 'عرض تفاصيل المشروع') }}
             <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
         </a>
