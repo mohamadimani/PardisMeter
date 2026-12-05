@@ -47,6 +47,8 @@ class GalleryImageResource extends Resource
                             ->label('فایل تصویر')
                             ->image()
                             ->required()
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('gallery')
                             ->getUploadedFileNameForStorageUsing(\App\Filament\Support\Upload::normalizedName())
                             ->imageEditor()
@@ -54,6 +56,7 @@ class GalleryImageResource extends Resource
 
                         Forms\Components\Select::make('collection')
                             ->label('مجموعه')
+                            ->helperText('برای نمایش عکس در اسلایدر صفحه اول، «اسلایدر صفحه اصلی» را انتخاب کنید. عکس باید فعال باشد؛ ترتیب نمایش را هم مشخص کنید.')
                             ->options([
                                 'gallery' => 'گالری اصلی',
                                 'slider' => 'اسلایدر صفحه اصلی',
@@ -64,6 +67,7 @@ class GalleryImageResource extends Resource
 
                         Forms\Components\TextInput::make('sort_order')
                             ->label('ترتیب')
+                            ->helperText('عدد کمتر زودتر نمایش داده می‌شود؛ برای ترتیب خودکار می‌توانید از ۰، ۱، ۲ و ... استفاده کنید.')
                             ->numeric()
                             ->default(0),
 
@@ -100,6 +104,7 @@ class GalleryImageResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('path')
                     ->label('تصویر')
+                    ->disk('public')
                     ->square()
                     ->size(70),
 

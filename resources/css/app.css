@@ -562,3 +562,28 @@
 @media (prefers-reduced-motion: reduce) {
     .site-nav-link::after { transition: none; }
 }
+
+
+/* Homepage image carousel: keep horizontal gestures for slides while preserving
+   normal vertical page scrolling on touch screens. */
+.homepage-image-slider {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.homepage-image-slider [data-home-slide] {
+    inset: 0;
+}
+.homepage-image-slider img {
+    -webkit-user-drag: none;
+}
+.homepage-image-slider [data-home-slider-prev],
+.homepage-image-slider [data-home-slider-next],
+.homepage-image-slider [data-home-slider-dot] {
+    cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+    .homepage-image-slider [data-home-slide] {
+        transition: none !important;
+    }
+}
