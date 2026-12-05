@@ -12,7 +12,8 @@ class RealEstateController extends Controller
     {
         $projects = RealEstateProject::query()
             ->published()
-            ->translatedIn($locale)
+            // Keep published catalogue entries visible when a translation is
+            // missing; getTranslation() falls back to the configured locale.
             ->withCount(['units as listed_units_count' => fn ($query) => $query->where('is_listed', true)])
             ->orderBy('sort_order')
             ->latest('updated_at')
