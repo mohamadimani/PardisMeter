@@ -179,13 +179,13 @@
                     <h2 class="mt-3 text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('پروژه‌های ملکی', 'Property projects', 'المشاريع العقارية') }}</h2>
                     <p class="mt-3 max-w-2xl text-sm leading-8 text-slate-600 sm:text-base">{{ $label('مشخصات هر پروژه را بررسی کنید و برای آشنایی بیشتر، وارد صفحه اختصاصی آن شوید.', 'Review each project and open its dedicated page to learn more.', 'راجع تفاصيل كل مشروع وانتقل إلى صفحته الخاصة لمعرفة المزيد.') }}</p>
                 </div>
-                <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-200 bg-white px-5 py-3 text-sm font-extrabold text-brand-700 transition hover:border-brand-500 hover:bg-brand-50">
+                <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="inline-flex w-fit shrink-0 self-start items-center gap-2 rounded-lg border border-brand-200 bg-white px-4 py-2.5 text-sm font-extrabold text-brand-700 transition hover:border-brand-500 hover:bg-brand-50 sm:self-auto">
                     {{ $label('مشاهده همه پروژه‌ها', 'View all projects', 'عرض جميع المشاريع') }}
                     <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
                 </a>
             </div>
             @if ($featuredProjects->isNotEmpty())
-                <div class="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($featuredProjects as $project)
                         @include('partials.property-project-card', ['project' => $project, 'locale' => $locale])
                     @endforeach
