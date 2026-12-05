@@ -103,6 +103,7 @@ class GalleryImageResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('path')
                     ->label('تصویر')
+                    ->disk('public')
                     ->square()
                     ->size(70),
 
