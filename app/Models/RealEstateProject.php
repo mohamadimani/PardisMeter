@@ -28,7 +28,10 @@ class RealEstateProject extends Model
     protected $fillable = [
         'title', 'slug', 'short_description', 'description', 'address',
         'property_type', 'status', 'province', 'city', 'neighborhood',
+        'builder_name', 'video_url', 'duration_months',
         'land_area', 'built_area', 'floors_count', 'construction_progress',
+        'investable_area', 'base_price_per_meter', 'similar_area_price_per_meter',
+        'min_investment_amount', 'floor_coefficients', 'investment_status',
         'start_date', 'estimated_completion_date', 'latitude', 'longitude',
         'location_url', 'amenities', 'cover_image', 'gallery',
         'is_published', 'is_featured', 'sort_order', 'meta_title',
@@ -38,6 +41,12 @@ class RealEstateProject extends Model
     protected $casts = [
         'land_area' => 'decimal:2',
         'built_area' => 'decimal:2',
+        'investable_area' => 'decimal:2',
+        'base_price_per_meter' => 'integer',
+        'similar_area_price_per_meter' => 'integer',
+        'min_investment_amount' => 'integer',
+        'duration_months' => 'integer',
+        'floor_coefficients' => 'array',
         'floors_count' => 'integer',
         'construction_progress' => 'integer',
         'start_date' => 'date',
@@ -75,6 +84,54 @@ class RealEstateProject extends Model
             'locale' => $locale,
             'slug' => $this->routeSlug($locale),
         ]);
+    }
+
+    /** Multiplier for a floor; floors without an entry use 1.0. */
+    public function floorCoefficient(?int $floor): float
+    {
+        if ($floor === null) {
+            return 1.0;
+        }
+
+        $value = ($this->floor_coefficients ?? [])[(string) $floor] ?? null;
+
+        return is_numeric($value) && $value > 0 ? (float) $value : 1.0;
+    }
+
+    /** Price per square metre (Toman) for a floor, or null if no base price is set. */
+    public function pricePerMeterForFloor(?int $floor): ?int
+    {
+        if (! $this->base_price_per_meter) {
+            return null;
+        }
+
+        return (int) round($this->base_price_per_meter * $this->floorCoefficient($floor));
+    }
+
+    /** Total price (Toman) for an area on a floor. Server-side source of truth. */
+    public function priceForArea(float $area, ?int $floor): ?int
+    {
+        $perMeter = $this->pricePerMeterForFloor($floor);
+
+        return $perMeter === null ? null : (int) round($perMeter * $area);
+    }
+
+    public function isInvestmentOpen(): bool
+    {
+        return $this->investment_status === 'open' && (bool) $this->base_price_per_meter;
+    }
+
+    public function investmentStatusLabel(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+
+        $labels = [
+            'coming_soon' => ['fa' => 'به‌زودی', 'en' => 'Coming soon', 'ar' => 'قريباً'],
+            'open' => ['fa' => 'در حال سرمایه‌پذیری', 'en' => 'Open for investment', 'ar' => 'مفتوح للاستثمار'],
+            'closed' => ['fa' => 'سرمایه‌پذیری بسته است', 'en' => 'Investment closed', 'ar' => 'الاستثمار مغلق'],
+        ];
+
+        return $labels[$this->investment_status][$locale] ?? $labels['closed'][$locale] ?? $labels['closed']['fa'];
     }
 
     public function propertyTypeLabel(?string $locale = null): string

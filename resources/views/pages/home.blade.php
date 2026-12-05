@@ -4,115 +4,243 @@
     $locale = app()->getLocale();
     $isFa = $locale === 'fa';
     $isAr = $locale === 'ar';
+    $rtl = $isFa || $isAr;
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
+    $arrow = 'h-4 w-4 ' . ($rtl ? '' : 'rotate-180');
+    $hasStats = ($projectStats['projects'] ?? 0) > 0;
+    $latestArticles = \App\Models\Article::query()
+        ->published()
+        ->translatedIn()
+        ->with('category')
+        ->latest('published_at')
+        ->take(6)
+        ->get();
 @endphp
 
-
-
-
 @section('content')
-    <section class="relative z-10 bg-white py-6 sm:py-10">
-        <div class="container-site">
-            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-[0_20px_60px_rgba(15,23,42,.16)] sm:rounded-3xl">
-                <div class="homepage-image-slider group relative h-[340px] overflow-hidden bg-slate-900 sm:h-[430px] lg:h-[510px]"
-                     data-home-slider
-                     role="region"
-                     aria-roledescription="carousel"
-                     aria-label="{{ $label('اسلایدر پروژه‌های پردیس متر', 'Pardis Meter project slider', 'عارض مشاريع پردیس متر') }}"
-                     tabindex="0">
-                    @foreach ($homepageSlides as $index => $slide)
-                        <figure class="absolute inset-0 transition-opacity duration-700 ease-in-out {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
-                                data-home-slide="{{ $index }}"
-                                aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
-                            <img src="{{ $slide['url'] }}"
-                                 alt="{{ $slide['alt'] ?: $label('پروژه‌های ملکی پردیس متر', 'Pardis Meter property projects', 'مشاريع پردیس متر العقارية') }}"
-                                 class="absolute inset-0 h-full w-full object-cover"
-                                 onerror="this.onerror=null;this.src='{{ asset('images/homepage-slider-fallback.svg') }}';"
-                                 @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif>
-                            <div class="absolute inset-0 bg-gradient-to-l from-slate-950/85 via-slate-950/45 to-slate-950/10"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"></div>
+    {{-- Hero --}}
+    <section class="relative isolate overflow-hidden bg-brand-950 text-white">
+        <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+            <div class="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-brand-600/30 blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-brand-400/20 blur-3xl"></div>
+            <div class="absolute inset-0 opacity-[.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:48px_48px]"></div>
+        </div>
 
-                            <figcaption class="absolute inset-y-0 start-0 z-10 flex max-w-3xl flex-col items-start justify-center px-7 py-10 text-start text-white sm:px-12 lg:px-16">
-                                <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur">
-                                    <span class="h-2 w-2 rounded-full bg-blue-300"></span>
-                                    {{ $label('پردیس متر | معرفی پروژه‌های ملکی', 'Pardis Meter | Property Projects', 'پردیس متر | المشاريع العقارية') }}
-                                </span>
-                                <h1 class="max-w-2xl text-2xl font-black leading-[1.7] text-white drop-shadow sm:text-4xl lg:text-5xl">
-                                    {{ filled($slide['title']) ? $slide['title'] : $label('پروژه‌های ملکی را شفاف‌تر بشناسید', 'Discover property projects with clarity', 'اكتشف المشاريع العقارية بوضوح') }}
-                                </h1>
-                                <p class="mt-4 max-w-xl text-sm leading-8 text-white/90 drop-shadow sm:text-base">
-                                    {{ filled($slide['caption']) ? $slide['caption'] : $label('مشخصات ساختمان‌ها و واحدهای معرفی‌شده را در یک نگاه بررسی کنید.', 'Explore building specifications and listed units in one place.', 'استكشف مواصفات المباني والوحدات المعروضة في مكان واحد.') }}
-                                </p>
-                                <a href="{{ route('projects.index', ['locale' => $locale]) }}"
-                                   class="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-slate-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50">
-                                    {{ $label('مشاهده پروژه‌ها', 'Explore projects', 'استكشف المشاريع') }}
-                                    <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
-                                </a>
-                            </figcaption>
-                        </figure>
-                    @endforeach
+        <div class="container-site grid items-center gap-12 pt-12 {{ $hasStats ? 'pb-28' : 'pb-16' }} lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pt-20">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur">
+                    <span class="h-2 w-2 rounded-full bg-brand-300"></span>
+                    {{ $label('پردیس متر | ویترین پروژه‌های ملکی', 'Pardis Meter | Property Project Showcase', 'پردیس متر | واجهة المشاريع العقارية') }}
+                </span>
 
-                    <button type="button"
-                            data-home-slider-prev
-                            aria-label="{{ $label('اسلاید قبلی', 'Previous slide', 'الشريحة السابقة') }}"
-                            class="absolute start-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-slate-950/35 text-2xl text-white shadow-lg backdrop-blur transition hover:bg-slate-950/65 sm:start-6 sm:h-12 sm:w-12">
-                        {{ $isFa || $isAr ? '›' : '‹' }}
-                    </button>
-                    <button type="button"
-                            data-home-slider-next
-                            aria-label="{{ $label('اسلاید بعدی', 'Next slide', 'الشريحة التالية') }}"
-                            class="absolute end-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-slate-950/35 text-2xl text-white shadow-lg backdrop-blur transition hover:bg-slate-950/65 sm:end-6 sm:h-12 sm:w-12">
-                        {{ $isFa || $isAr ? '‹' : '›' }}
-                    </button>
+                <h1 class="mt-6 font-display text-3xl font-black leading-[1.7] text-white sm:text-4xl lg:text-5xl">
+                    {{ $label('پروژه‌های ملکی را دقیق بشناسید، آگاهانه تصمیم بگیرید', 'Know every property project in detail. Decide with confidence.', 'تعرّف على كل مشروع عقاري بدقة، وقرّر بثقة') }}
+                </h1>
 
-                    <div class="absolute inset-x-0 bottom-5 z-20 flex justify-center gap-2" data-home-slider-dots>
-                        @foreach ($homepageSlides as $index => $slide)
-                            <button type="button"
-                                    data-home-slider-dot="{{ $index }}"
-                                    aria-label="{{ $label('نمایش اسلاید', 'Show slide', 'عرض الشريحة') }} {{ $index + 1 }}"
-                                    aria-current="{{ $index === 0 ? 'true' : 'false' }}"
-                                    class="h-2.5 rounded-full transition-all {{ $index === 0 ? 'w-8 bg-white' : 'w-2.5 bg-white/60' }}">
-                            </button>
-                        @endforeach
-                    </div>
+                <p class="mt-5 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
+                    {{ $label('مشخصات ساختمان، واحدها، تصاویر و وضعیت ساخت هر پروژه، در یک صفحه روشن و منظم؛ پیش از هر گفت‌وگو.', 'Building specifications, units, images and construction status for each project, laid out clearly before you get in touch.', 'مواصفات المباني والوحدات والصور وحالة البناء لكل مشروع، في صفحة واضحة ومنظمة قبل أي تواصل.') }}
+                </p>
+
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="{{ route('projects.index', ['locale' => $locale]) }}"
+                       class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-950/40 transition hover:-translate-y-0.5 hover:bg-brand-400">
+                        {{ $label('مشاهده پروژه‌ها', 'Explore projects', 'استكشف المشاريع') }}
+                        <x-heroicon-o-arrow-left class="{{ $arrow }}" />
+                    </a>
+                    <a href="{{ route('contact', ['locale' => $locale]) }}"
+                       class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-extrabold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/15">
+                        {{ $label('درخواست مشاوره', 'Request a consultation', 'اطلب استشارة') }}
+                    </a>
                 </div>
+
+                <ul class="mt-9 flex flex-col gap-3 text-xs font-bold text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-sm">
+                    @foreach ([
+                        $label('اطلاعات منظم و قابل‌مقایسه', 'Organized, comparable information', 'معلومات منظمة وقابلة للمقارنة'),
+                        $label('وضعیت ساخت ثبت‌شده', 'Recorded construction status', 'حالة بناء مسجلة'),
+                        $label('گفت‌وگو با تیم پردیس متر', 'Talk to the Pardis Meter team', 'تحدث مع فريق پردیس متر'),
+                    ] as $trust)
+                        <li class="flex items-center gap-2">
+                            <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-brand-300" />
+                            <span>{{ $trust }}</span>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
 
-            <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-                @foreach ([
-                    [$projectStats['projects'] ?? 0, $label('پروژه منتشرشده', 'Published projects', 'مشاريع منشورة'), 'building'],
-                    [$projectStats['units'] ?? 0, $label('واحد معرفی‌شده', 'Listed units', 'وحدات معروضة'), 'home'],
-                    [$projectStats['under_construction'] ?? 0, $label('پروژه در حال ساخت', 'Under construction', 'مشاريع قيد الإنشاء'), 'tools'],
-                    [$projectStats['completed'] ?? 0, $label('پروژه تکمیل‌شده', 'Completed projects', 'مشاريع مكتملة'), 'check'],
-                ] as $stat)
-                    <div class="flex min-h-[86px] items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-3 sm:px-4">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                            @if ($stat[2] === 'building') <x-heroicon-o-building-office-2 class="h-5 w-5" />
-                            @elseif ($stat[2] === 'home') <x-heroicon-o-home-modern class="h-5 w-5" />
-                            @elseif ($stat[2] === 'tools') <x-heroicon-o-wrench-screwdriver class="h-5 w-5" />
-                            @else <x-heroicon-o-check-circle class="h-5 w-5" /> @endif
+            <div class="relative">
+                <div class="overflow-hidden rounded-3xl bg-slate-900 shadow-2xl shadow-black/40 ring-1 ring-white/15">
+                    <div class="homepage-image-slider group relative h-[320px] overflow-hidden bg-slate-900 sm:h-[400px] lg:h-[460px]"
+                         data-home-slider
+                         role="region"
+                         aria-roledescription="carousel"
+                         aria-label="{{ $label('اسلایدر پروژه‌های پردیس متر', 'Pardis Meter project slider', 'عارض مشاريع پردیس متر') }}"
+                         tabindex="0">
+                        @foreach ($homepageSlides as $index => $slide)
+                            <figure class="absolute inset-0 transition-opacity duration-700 ease-in-out {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
+                                    data-home-slide="{{ $index }}"
+                                    aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                                <img src="{{ $slide['url'] }}"
+                                     alt="{{ $slide['alt'] ?: $label('پروژه‌های ملکی پردیس متر', 'Pardis Meter property projects', 'مشاريع پردیس متر العقارية') }}"
+                                     class="absolute inset-0 h-full w-full object-cover"
+                                     onerror="this.onerror=null;this.src='{{ asset('images/homepage-slider-fallback.svg') }}';"
+                                     @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif>
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+
+                                <figcaption class="absolute inset-x-0 bottom-0 z-10 px-6 pb-12 pt-20 text-start text-white sm:px-8">
+                                    <p class="text-lg font-black leading-8 drop-shadow sm:text-xl">
+                                        {{ filled($slide['title']) ? $slide['title'] : $label('پروژه‌های ملکی را شفاف‌تر بشناسید', 'Discover property projects with clarity', 'اكتشف المشاريع العقارية بوضوح') }}
+                                    </p>
+                                    <p class="mt-1 max-w-md text-xs leading-7 text-white/85 drop-shadow sm:text-sm">
+                                        {{ filled($slide['caption']) ? $slide['caption'] : $label('مشخصات ساختمان‌ها و واحدهای معرفی‌شده را در یک نگاه بررسی کنید.', 'Explore building specifications and listed units in one place.', 'استكشف مواصفات المباني والوحدات المعروضة في مكان واحد.') }}
+                                    </p>
+                                </figcaption>
+                            </figure>
+                        @endforeach
+
+                        <button type="button"
+                                data-home-slider-prev
+                                aria-label="{{ $label('اسلاید قبلی', 'Previous slide', 'الشريحة السابقة') }}"
+                                class="absolute start-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-slate-950/35 text-2xl text-white shadow-lg backdrop-blur transition hover:bg-slate-950/65">
+                            {{ $rtl ? '›' : '‹' }}
+                        </button>
+                        <button type="button"
+                                data-home-slider-next
+                                aria-label="{{ $label('اسلاید بعدی', 'Next slide', 'الشريحة التالية') }}"
+                                class="absolute end-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-slate-950/35 text-2xl text-white shadow-lg backdrop-blur transition hover:bg-slate-950/65">
+                            {{ $rtl ? '‹' : '›' }}
+                        </button>
+
+                        <div class="absolute inset-x-0 bottom-5 z-20 flex justify-center gap-2" data-home-slider-dots>
+                            @foreach ($homepageSlides as $index => $slide)
+                                <button type="button"
+                                        data-home-slider-dot="{{ $index }}"
+                                        aria-label="{{ $label('نمایش اسلاید', 'Show slide', 'عرض الشريحة') }} {{ $index + 1 }}"
+                                        aria-current="{{ $index === 0 ? 'true' : 'false' }}"
+                                        class="h-2.5 rounded-full transition-all {{ $index === 0 ? 'w-7 bg-white' : 'w-2.5 bg-white/55' }}">
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                @if ($hasStats)
+                    <div class="absolute -bottom-6 start-5 hidden items-center gap-3 rounded-2xl border border-white/20 bg-white px-4 py-3 text-slate-900 shadow-xl sm:flex">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                            <x-heroicon-o-building-office-2 class="h-5 w-5" />
                         </span>
-                        <span class="min-w-0">
-                            <strong class="block text-xl font-black leading-7 text-slate-950 sm:text-2xl">{{ number_format($stat[0]) }}</strong>
-                            <span class="mt-1 block text-[10px] font-bold leading-5 text-slate-500 sm:text-xs">{{ $stat[1] }}</span>
+                        <span>
+                            <strong class="block text-xl font-black leading-6">{{ number_format($projectStats['projects']) }}</strong>
+                            <span class="block text-[11px] font-bold text-slate-500">{{ $label('پروژه منتشرشده', 'Published projects', 'مشاريع منشورة') }}</span>
                         </span>
                     </div>
-                @endforeach
+                @endif
             </div>
         </div>
     </section>
 
+    {{-- Live catalogue stats --}}
+    @if ($hasStats)
+        <section class="relative z-10 -mt-12 [background:linear-gradient(to_bottom,transparent_3rem,white_3rem)] pb-4">
+            <div class="container-site">
+                <div class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-[0_20px_50px_rgba(15,23,42,.12)] lg:grid-cols-4">
+                    @foreach ([
+                        [$projectStats['projects'] ?? 0, $label('پروژه منتشرشده', 'Published projects', 'مشاريع منشورة'), 'building'],
+                        [$projectStats['units'] ?? 0, $label('واحد معرفی‌شده', 'Listed units', 'وحدات معروضة'), 'home'],
+                        [$projectStats['under_construction'] ?? 0, $label('پروژه در حال ساخت', 'Under construction', 'مشاريع قيد الإنشاء'), 'tools'],
+                        [$projectStats['completed'] ?? 0, $label('پروژه تکمیل‌شده', 'Completed projects', 'مشاريع مكتملة'), 'check'],
+                    ] as $stat)
+                        <div class="flex items-center gap-3 bg-white px-4 py-5 sm:px-6">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                                @if ($stat[2] === 'building') <x-heroicon-o-building-office-2 class="h-5 w-5" />
+                                @elseif ($stat[2] === 'home') <x-heroicon-o-home-modern class="h-5 w-5" />
+                                @elseif ($stat[2] === 'tools') <x-heroicon-o-wrench-screwdriver class="h-5 w-5" />
+                                @else <x-heroicon-o-check-circle class="h-5 w-5" /> @endif
+                            </span>
+                            <span class="min-w-0">
+                                <strong class="block text-2xl font-black leading-7 text-slate-950">{{ number_format($stat[0]) }}</strong>
+                                <span class="mt-0.5 block text-[11px] font-bold leading-5 text-slate-500 sm:text-xs">{{ $stat[1] }}</span>
+                            </span>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- Participation paths --}}
+    <section class="bg-white py-16 sm:py-20">
+        <div class="container-site">
+            <div class="mx-auto max-w-2xl text-center">
+                <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('مسیرهای آشنایی با مشارکت', 'WAYS TO PARTICIPATE', 'مسارات المشاركة') }}</p>
+                <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('متری یا پروژه‌ای؛ مسیر خودتان را بشناسید', 'By the metre or by the project: know your path', 'بالمتر أو بالمشروع: اعرف مسارك') }}</h2>
+                <p class="mt-4 text-sm leading-8 text-slate-600 sm:text-base">{{ $label('بسته به اندازه و هدف شما، دو مسیر برای آشنایی با مشارکت در پروژه‌ها در نظر گرفته شده است.', 'Depending on your scale and goals, two paths are being considered for taking part in projects.', 'بحسب حجمك وهدفك، هناك مساران قيد الدراسة للمشاركة في المشاريع.') }}</p>
+            </div>
+
+            <div class="mt-10 grid gap-5 lg:grid-cols-2">
+                @foreach ([
+                    [
+                        'icon' => 'squares',
+                        'title' => $label('مشارکت متری', 'Participation by the metre', 'مشاركة بالمتر'),
+                        'desc' => $label('برای کسانی که می‌خواهند به‌جای یک واحد کامل، مشارکت در بخشی از یک پروژه را بر پایه متراژ بررسی کنند.', 'For those who want to explore taking part in a project by area rather than through a whole unit.', 'لمن يرغب في دراسة المشاركة في جزء من مشروع بحسب المساحة بدلاً من وحدة كاملة.'),
+                        'points' => [
+                            $label('آشنایی با مفهوم مشارکت بر پایه متراژ', 'Understand the idea of area-based participation', 'التعرف على فكرة المشاركة القائمة على المساحة'),
+                            $label('بررسی اطلاعات پروژه پیش از هر گفت‌وگو', 'Review project information before any conversation', 'مراجعة معلومات المشروع قبل أي حديث'),
+                            $label('مشاوره با تیم پردیس متر', 'Consult the Pardis Meter team', 'استشارة فريق پردیس متر'),
+                        ],
+                    ],
+                    [
+                        'icon' => 'building',
+                        'title' => $label('مشارکت پروژه‌ای', 'Participation by the project', 'مشاركة بالمشروع'),
+                        'desc' => $label('برای سرمایه‌گذارانی که به‌دنبال ورود در مقیاس بزرگ‌تر، روی کل یا بخش عمده‌ای از یک پروژه هستند.', 'For investors looking to take part at a larger scale, in a whole project or a major part of one.', 'للمستثمرين الباحثين عن دخول أوسع على مستوى مشروع كامل أو جزء كبير منه.'),
+                        'points' => [
+                            $label('بررسی کامل مشخصات و وضعیت ساخت پروژه', 'Full review of project specifications and construction status', 'مراجعة كاملة لمواصفات المشروع وحالة البناء'),
+                            $label('گفت‌وگوی اختصاصی درباره چارچوب همکاری', 'A dedicated conversation about the framework of cooperation', 'حوار خاص حول إطار التعاون'),
+                            $label('اطلاعات شفاف پیش از تصمیم', 'Clear information before you decide', 'معلومات واضحة قبل اتخاذ القرار'),
+                        ],
+                    ],
+                ] as $path)
+                    <article class="flex flex-col rounded-3xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60 p-7 shadow-soft transition hover:-translate-y-1 hover:border-brand-300 sm:p-9">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg shadow-brand-600/25">
+                            @if ($path['icon'] === 'squares') <x-heroicon-o-squares-2x2 class="h-7 w-7" />
+                            @else <x-heroicon-o-building-office-2 class="h-7 w-7" /> @endif
+                        </span>
+                        <h3 class="mt-6 text-xl font-black text-slate-950">{{ $path['title'] }}</h3>
+                        <p class="mt-3 text-sm leading-8 text-slate-600">{{ $path['desc'] }}</p>
+                        <ul class="mt-5 space-y-3 text-sm font-bold text-slate-700">
+                            @foreach ($path['points'] as $point)
+                                <li class="flex items-start gap-2">
+                                    <x-heroicon-o-check-circle class="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                                    <span>{{ $point }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-7 inline-flex items-center gap-2 pt-1 text-sm font-extrabold text-brand-700 hover:underline">
+                            {{ $label('درخواست مشاوره', 'Request a consultation', 'اطلب استشارة') }}
+                            <x-heroicon-o-arrow-left class="{{ $arrow }}" />
+                        </a>
+                    </article>
+                @endforeach
+            </div>
+
+            <div class="mt-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-xs leading-7 text-amber-900 sm:text-sm">
+                <x-heroicon-o-shield-check class="mt-0.5 h-5 w-5 shrink-0" />
+                <p>{{ $label('جزئیات، شرایط و چارچوب حقوقی هر مسیر پس از تکمیل بررسی‌های حقوقی و مالی اعلام می‌شود. در حال حاضر دریافت وجه از طریق این وب‌سایت انجام نمی‌شود.', 'Details, terms and the legal framework of each path will be announced once legal and financial review is complete. No funds are currently collected through this website.', 'تُعلن تفاصيل وشروط والإطار القانوني لكل مسار بعد اكتمال المراجعة القانونية والمالية. لا يتم حالياً تحصيل أي أموال عبر هذا الموقع.') }}</p>
+            </div>
+        </div>
+    </section>
+
+    {{-- Featured projects --}}
     <section id="projects" class="bg-[#f7f9fc] py-16 sm:py-20">
         <div class="container-site">
             <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
                 <div>
                     <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('انتخاب پروژه‌ها', 'PROJECT COLLECTION', 'مجموعة المشاريع') }}</p>
-                    <h2 class="mt-3 text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('پروژه‌های ملکی', 'Property projects', 'المشاريع العقارية') }}</h2>
+                    <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('پروژه‌های ملکی', 'Property projects', 'المشاريع العقارية') }}</h2>
                     <p class="mt-3 max-w-2xl text-sm leading-8 text-slate-600 sm:text-base">{{ $label('مشخصات هر پروژه را بررسی کنید و برای آشنایی بیشتر، وارد صفحه اختصاصی آن شوید.', 'Review each project and open its dedicated page to learn more.', 'راجع تفاصيل كل مشروع وانتقل إلى صفحته الخاصة لمعرفة المزيد.') }}</p>
                 </div>
                 <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="inline-flex h-10 min-h-0 w-fit shrink-0 self-start items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white px-4 py-0 text-xs font-bold leading-none text-brand-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 hover:shadow-md sm:self-end">
                     {{ $label('مشاهده همه پروژه‌ها', 'View all projects', 'عرض جميع المشاريع') }}
-                    <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
+                    <x-heroicon-o-arrow-left class="{{ $arrow }}" />
                 </a>
             </div>
             @if ($featuredProjects->isNotEmpty())
@@ -134,13 +262,14 @@
         </div>
     </section>
 
+    {{-- Why Pardis Meter --}}
     <section class="bg-white py-16 sm:py-20">
         <div class="container-site grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16">
             <div>
                 <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('چرا پردیس متر؟', 'WHY PARDIS METER', 'لماذا پردیس متر؟') }}</p>
-                <h2 class="mt-3 text-3xl font-black leading-[1.6] text-slate-950 sm:text-4xl">{{ $label('اطلاعات پروژه، منظم و در دسترس.', 'Project information, organized and accessible.', 'معلومات المشروع، منظمة ومتاحة.') }}</h2>
+                <h2 class="mt-3 font-display text-3xl font-black leading-[1.6] text-slate-950 sm:text-4xl">{{ $label('اطلاعات پروژه، منظم و در دسترس.', 'Project information, organized and accessible.', 'معلومات المشروع، منظمة ومتاحة.') }}</h2>
                 <p class="mt-4 text-sm leading-8 text-slate-600">{{ $label('هدف این ویترین آن است که پیش از هر گفت‌وگو، تصویر روشن‌تری از پروژه، ساختمان و واحدهای معرفی‌شده داشته باشید.', 'This catalogue is designed to give you a clearer picture of each project, building and listed unit before you get in touch.', 'يهدف هذا الدليل إلى منحك صورة أوضح عن كل مشروع ومبنى ووحدة معروضة قبل التواصل معنا.') }}</p>
-                <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-brand-700">{{ $label('شروع بررسی پروژه‌ها', 'Start exploring', 'ابدأ الاستكشاف') }}<x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" /></a>
+                <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-brand-700">{{ $label('شروع بررسی پروژه‌ها', 'Start exploring', 'ابدأ الاستكشاف') }}<x-heroicon-o-arrow-left class="{{ $arrow }}" /></a>
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
                 @foreach ([
@@ -164,20 +293,21 @@
         </div>
     </section>
 
+    {{-- Steps --}}
     <section class="bg-[#f3f7ff] py-16 sm:py-20">
         <div class="container-site">
-            <div class="mb-9 max-w-2xl">
+            <div class="mb-10 max-w-2xl">
                 <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('مسیر آشنایی با پروژه', 'HOW TO EXPLORE', 'كيف تستكشف المشاريع') }}</p>
-                <h2 class="mt-3 text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('از مشاهده تا دریافت اطلاعات، در سه قدم.', 'From browsing to more information in three steps.', 'من التصفح إلى طلب المعلومات في ثلاث خطوات.') }}</h2>
+                <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('از مشاهده تا دریافت اطلاعات، در سه قدم.', 'From browsing to more information in three steps.', 'من التصفح إلى طلب المعلومات في ثلاث خطوات.') }}</h2>
             </div>
-            <div class="grid gap-4 md:grid-cols-3">
+            <div class="grid gap-5 md:grid-cols-3">
                 @foreach ([
                     [$label('انتخاب پروژه', 'Choose a project', 'اختر مشروعاً'), $label('از میان پروژه‌های معرفی‌شده، پروژه موردنظر را انتخاب کنید.', 'Choose a project from the published catalogue.', 'اختر مشروعاً من دليل المشاريع المنشورة.')],
                     [$label('بررسی جزئیات', 'Review the details', 'راجع التفاصيل'), $label('تصاویر، مشخصات ساختمان و اطلاعات واحدهای معرفی‌شده را ببینید.', 'Review images, building specifications and listed unit details.', 'راجع الصور ومواصفات المبنى وتفاصيل الوحدات المعروضة.')],
                     [$label('درخواست اطلاعات', 'Request information', 'اطلب المعلومات'), $label('برای پرسش یا دریافت توضیحات بیشتر با تیم پردیس متر ارتباط بگیرید.', 'Contact the Pardis Meter team with questions or requests.', 'تواصل مع فريق پردیس متر لطرح الأسئلة أو طلب التوضيحات.')],
                 ] as $index => $step)
-                    <article class="rounded-2xl border border-brand-100 bg-white p-7">
-                        <span class="text-4xl font-black text-brand-100">0{{ $index + 1 }}</span>
+                    <article class="relative rounded-3xl border border-brand-100 bg-white p-7 shadow-soft">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-lg font-black text-white shadow-lg shadow-brand-600/25">{{ $index + 1 }}</span>
                         <h3 class="mt-5 text-lg font-black text-slate-900">{{ $step[0] }}</h3>
                         <p class="mt-3 text-sm leading-8 text-slate-600">{{ $step[1] }}</p>
                     </article>
@@ -186,23 +316,69 @@
         </div>
     </section>
 
-    <section class="bg-[#14213d] py-14 text-white sm:py-16">
+    {{-- FAQ --}}
+    <section class="bg-white py-16 sm:py-20">
+        <div class="container-site grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+            <div>
+                <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('پرسش‌های متداول', 'FAQ', 'الأسئلة الشائعة') }}</p>
+                <h2 class="mt-3 font-display text-3xl font-black leading-[1.6] text-slate-950 sm:text-4xl">{{ $label('پیش از شروع، این‌ها را بدانید', 'Good to know before you start', 'أمور تستحق المعرفة قبل البدء') }}</h2>
+                <p class="mt-4 text-sm leading-8 text-slate-600">{{ $label('پاسخ روشن به رایج‌ترین پرسش‌ها درباره این وب‌سایت و پروژه‌ها.', 'Clear answers to the most common questions about this website and its projects.', 'إجابات واضحة عن أكثر الأسئلة شيوعاً حول هذا الموقع ومشاريعه.') }}</p>
+            </div>
+            <div class="space-y-3">
+                @foreach ([
+                    [$label('آیا از طریق این وب‌سایت می‌توانم سرمایه‌گذاری کنم؟', 'Can I invest through this website?', 'هل يمكنني الاستثمار عبر هذا الموقع؟'), $label('در حال حاضر خیر. این وب‌سایت برای معرفی و بررسی اطلاعات پروژه‌هاست و امکان پرداخت یا خرید سهم در آن فعال نیست.', 'Not at the moment. This website presents and reviews project information; payments and share purchases are not enabled.', 'ليس في الوقت الحالي. يعرض هذا الموقع معلومات المشاريع فقط، والدفع أو شراء الحصص غير مفعّل.')],
+                    [$label('آیا بازدهی مشخصی وعده داده می‌شود؟', 'Is any specific return promised?', 'هل يتم الوعد بعائد محدد؟'), $label('خیر. اطلاعات این وب‌سایت وعده یا تضمین بازدهی نیست و صرفاً مشخصات ثبت‌شده پروژه‌ها را نمایش می‌دهد.', 'No. The information on this website is not a promise or guarantee of returns; it only shows recorded project details.', 'لا. المعلومات في هذا الموقع ليست وعداً أو ضماناً بعائد، وإنما تعرض بيانات المشاريع المسجلة فقط.')],
+                    [$label('اطلاعات هر پروژه شامل چه مواردی است؟', 'What does each project page include?', 'ماذا تتضمن صفحة كل مشروع؟'), $label('نوع کاربری، موقعیت، متراژ، تصاویر، اطلاعات واحدهای معرفی‌شده و وضعیت ساخت ثبت‌شده.', 'Property type, location, area, images, listed unit details and the recorded construction status.', 'نوع العقار والموقع والمساحة والصور وتفاصيل الوحدات المعروضة وحالة البناء المسجلة.')],
+                    [$label('چطور با تیم پردیس متر در ارتباط باشم؟', 'How do I reach the Pardis Meter team?', 'كيف أتواصل مع فريق پردیس متر؟'), $label('از صفحه «ارتباط با ما» درخواست خود را ثبت کنید تا با شما در ارتباط باشیم.', 'Submit your request from the Contact page and we will get back to you.', 'أرسل طلبك من صفحة «تواصل معنا» وسنعود إليك.')],
+                ] as $faq)
+                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 transition open:border-brand-200 open:shadow-soft">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-black text-slate-900 sm:text-base [&::-webkit-details-marker]:hidden">
+                            <span>{{ $faq[0] }}</span>
+                            <x-heroicon-o-chevron-down class="h-5 w-5 shrink-0 text-brand-700 transition group-open:rotate-180" />
+                        </summary>
+                        <p class="mt-3 text-sm leading-8 text-slate-600">{{ $faq[1] }}</p>
+                    </details>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Closing call to action --}}
+    <section class="relative isolate overflow-hidden bg-brand-950 py-14 text-white sm:py-16">
+        <div class="pointer-events-none absolute -top-24 right-0 -z-10 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
         <div class="container-site flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
             <div class="max-w-2xl">
-                <p class="text-xs font-black tracking-[.16em] text-blue-200">{{ $label('در کنار شما هستیم', 'WE ARE HERE TO HELP', 'نحن هنا لمساعدتك') }}</p>
-                <h2 class="mt-3 text-3xl font-black leading-relaxed text-white sm:text-4xl">{{ $label('درباره یک پروژه سؤال دارید؟', 'Have a question about a project?', 'هل لديك سؤال حول أحد المشاريع؟') }}</h2>
+                <p class="text-xs font-black tracking-[.16em] text-brand-200">{{ $label('در کنار شما هستیم', 'WE ARE HERE TO HELP', 'نحن هنا لمساعدتك') }}</p>
+                <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-white sm:text-4xl">{{ $label('درباره یک پروژه سؤال دارید؟', 'Have a question about a project?', 'هل لديك سؤال حول أحد المشاريع؟') }}</h2>
                 <p class="mt-3 text-sm leading-8 text-slate-300">{{ $label('برای دریافت اطلاعات تکمیلی یا هماهنگی گفت‌وگو، با پردیس متر در ارتباط باشید.', 'Contact Pardis Meter to request further information or arrange a conversation.', 'تواصل مع پردیس متر لطلب معلومات إضافية أو تنسيق محادثة.') }}</p>
             </div>
-            <a href="{{ route('contact', ['locale' => $locale]) }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-500 px-7 py-4 text-sm font-extrabold text-white transition hover:bg-brand-400">
+            <a href="{{ route('contact', ['locale' => $locale]) }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-500 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-brand-950/40 transition hover:-translate-y-0.5 hover:bg-brand-400">
                 {{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}
-                <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
+                <x-heroicon-o-arrow-left class="{{ $arrow }}" />
             </a>
         </div>
     </section>
 
-    <div class="bg-white py-4">
-        <div class="container-site text-center text-[11px] leading-6 text-slate-400">{{ $label('این وب‌سایت در حال حاضر برای معرفی و بررسی اطلاعات پروژه‌هاست و به‌تنهایی پیشنهاد سرمایه‌گذاری یا عرضه سهم محسوب نمی‌شود.', 'This website currently presents project information and does not constitute an investment or share offering.', 'يعرض هذا الموقع حالياً معلومات المشاريع فقط ولا يشكل عرضاً استثمارياً أو طرحاً للحصص.') }}</div>
-    </div>
-
-
+    {{-- Latest articles --}}
+    @if ($latestArticles->isNotEmpty())
+        <section class="bg-white py-16 sm:py-20">
+            <div class="container-site">
+                <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                    <div>
+                        <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('تازه‌ترین نوشته‌ها', 'LATEST ARTICLES', 'أحدث المقالات') }}</p>
+                        <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('مقالات', 'Articles', 'المقالات') }}</h2>
+                    </div>
+                    <a href="{{ route('articles.index', ['locale' => $locale]) }}" class="inline-flex h-10 min-h-0 w-fit shrink-0 self-start items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white px-4 py-0 text-xs font-bold leading-none text-brand-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 hover:shadow-md sm:self-end">
+                        {{ $label('مشاهده همه مقالات', 'View all articles', 'عرض جميع المقالات') }}
+                        <x-heroicon-o-arrow-left class="{{ $arrow }}" />
+                    </a>
+                </div>
+                <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($latestArticles as $article)
+                        @include('partials.article-card', ['article' => $article])
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 @endsection
