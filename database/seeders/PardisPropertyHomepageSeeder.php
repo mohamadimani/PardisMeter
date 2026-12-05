@@ -198,7 +198,7 @@ SVG,
 
         foreach ($slides as $slide) {
             if (! Storage::disk('public')->put($slide['path'], $slide['svg'])) {
-                throw new \\RuntimeException('امکان ذخیره تصویر اسلایدر وجود ندارد: ' . $slide['path']);
+                throw new \RuntimeException('امکان ذخیره تصویر اسلایدر وجود ندارد: ' . $slide['path']);
             }
 
             $image = GalleryImage::query()->firstOrNew([
