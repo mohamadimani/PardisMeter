@@ -47,7 +47,7 @@
 
             <div class="relative mx-auto w-full max-w-[570px] lg:me-0">
                 <div class="pardis-home-visual relative overflow-hidden rounded-[26px] bg-white p-3 shadow-[0_30px_90px_rgba(29,78,216,.16)] sm:p-4">
-                    <div class="relative aspect-[5/4.7] overflow-hidden rounded-[19px] bg-slate-200" data-home-slider>
+                    <div class="relative aspect-[5/4.7] overflow-hidden rounded-[19px] bg-slate-200" data-home-slider role="region" aria-roledescription="carousel" aria-label="{{ $label('اسلایدر تصاویر صفحه اصلی', 'Homepage image slider', 'عارض صور الصفحة الرئيسية') }}" tabindex="0">
                         @if ($sliderImages->isNotEmpty())
                             @foreach ($sliderImages as $index => $slide)
                                 <figure class="absolute inset-0 transition-opacity duration-700 {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}" data-home-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
@@ -264,44 +264,6 @@
     <div class="bg-white py-4">
         <div class="container-site text-center text-[11px] leading-6 text-slate-400">{{ $label('این وب‌سایت در حال حاضر برای معرفی و بررسی اطلاعات پروژه‌هاست و به‌تنهایی پیشنهاد سرمایه‌گذاری یا عرضه سهم محسوب نمی‌شود.', 'This website currently presents project information and does not constitute an investment or share offering.', 'يعرض هذا الموقع حالياً معلومات المشاريع فقط ولا يشكل عرضاً استثمارياً أو طرحاً للحصص.') }}</div>
     </div>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-home-slider]').forEach((slider) => {
-        const slides = Array.from(slider.querySelectorAll('[data-home-slide]'));
-        if (slides.length < 2) return;
-        const dots = Array.from(slider.querySelectorAll('[data-home-slider-dot]'));
-        let active = 0;
-        let timer;
-        const show = (next) => {
-            active = (next + slides.length) % slides.length;
-            slides.forEach((slide, index) => {
-                const visible = index === active;
-                slide.classList.toggle('opacity-100', visible);
-                slide.classList.toggle('opacity-0', !visible);
-                slide.classList.toggle('pointer-events-none', !visible);
-                slide.setAttribute('aria-hidden', visible ? 'false' : 'true');
-            });
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('w-7', index === active);
-                dot.classList.toggle('w-2.5', index !== active);
-                dot.classList.toggle('bg-white', index === active);
-                dot.classList.toggle('bg-white/55', index !== active);
-                dot.setAttribute('aria-current', index === active ? 'true' : 'false');
-            });
-        };
-        const restart = () => {
-            window.clearInterval(timer);
-            timer = window.setInterval(() => show(active + 1), 5000);
-        };
-        slider.querySelector('[data-home-slider-prev]')?.addEventListener('click', () => { show(active - 1); restart(); });
-        slider.querySelector('[data-home-slider-next]')?.addEventListener('click', () => { show(active + 1); restart(); });
-        dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.homeSliderDot)); restart(); }));
-        slider.addEventListener('mouseenter', () => window.clearInterval(timer));
-        slider.addEventListener('mouseleave', restart);
-        show(0);
-        restart();
-    });
-});
-</script>
+
 
 @endsection
