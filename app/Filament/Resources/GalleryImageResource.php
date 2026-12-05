@@ -55,14 +55,14 @@ class GalleryImageResource extends Resource
                             ->columnSpanFull(),
 
                         Forms\Components\Select::make('collection')
-                            ->label('مجموعه')
-                            ->helperText('برای نمایش عکس در اسلایدر صفحه اول، «اسلایدر صفحه اصلی» را انتخاب کنید. عکس باید فعال باشد؛ ترتیب نمایش را هم مشخص کنید.')
+                            ->label('محل نمایش تصویر')
+                            ->helperText('به‌صورت پیش‌فرض تصویر در اسلایدر بزرگ بالای صفحه اصلی نمایش داده می‌شود. برای تصاویر معمولی گالری، «گالری اصلی» را انتخاب کنید.')
                             ->options([
+                                'slider' => 'اسلایدر صفحه اصلی (بنر بالای سایت)',
                                 'gallery' => 'گالری اصلی',
-                                'slider' => 'اسلایدر صفحه اصلی',
                                 'general' => 'عمومی',
                             ])
-                            ->default('gallery')
+                            ->default('slider')
                             ->required(),
 
                         Forms\Components\TextInput::make('sort_order')
