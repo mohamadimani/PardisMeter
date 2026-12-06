@@ -313,6 +313,17 @@
 
                         <div class="mt-6 rounded-2xl bg-brand-50/70 p-4 sm:p-5" x-data="investCalc(@js($calcConfig))">
                             <h2 class="text-sm font-black text-slate-900">{{ $label('محاسبه سرمایه‌گذاری', 'Investment calculator', 'حاسبة الاستثمار') }}</h2>
+                            @if (session('investment_created'))
+                                <div class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs leading-6 text-emerald-800">
+                                    {{ $label('درخواست شما با وضعیت «در انتظار پرداخت» ثبت شد.', 'Your request was saved as “Pending payment”.', 'تم تسجيل طلبك بحالة «بانتظار الدفع».') }}
+                                    <strong class="block">{{ $label('کد پیگیری', 'Reference code', 'رمز المتابعة') }}: <span dir="ltr">{{ session('investment_created') }}</span></strong>
+                                </div>
+                            @endif
+                            @if ($errors->any())
+                                <div class="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs leading-6 text-rose-700">
+                                    @foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach
+                                </div>
+                            @endif
 
                             @if ($calcUnits->isNotEmpty())
                                 <label class="mt-4 block text-xs font-bold text-slate-600">{{ $label('انتخاب واحد', 'Choose a unit', 'اختر وحدة') }}</label>
@@ -346,11 +357,16 @@
                                 <div class="flex justify-between border-t border-brand-100 pt-2"><dt class="font-bold text-slate-700">{{ $label('مبلغ قابل پرداخت', 'Total amount', 'المبلغ الإجمالي') }}</dt><dd class="text-base font-black text-brand-800"><span x-text="fmt(amount)"></span> {{ $currency }}</dd></div>
                             </dl>
 
-                            {{-- Step 5 turns this into the order button (login + create pending order). --}}
-                            <button type="button" disabled class="mt-5 w-full cursor-not-allowed rounded-xl bg-brand-600/50 px-5 py-3.5 text-sm font-extrabold text-white">
-                                {{ $label('ادامه', 'Continue', 'متابعة') }}
-                            </button>
-                            <p class="mt-3 text-xs leading-6 text-slate-500">{{ $label('ثبت و پرداخت آنلاین هنوز فعال نیست و پس از دریافت مجوزهای لازم اعلام می‌شود. این محاسبه فقط برای اطلاع شماست.', 'Online ordering and payment are not active yet and will be announced once the required licences are obtained. This calculation is for information only.', 'الطلب والدفع عبر الإنترنت غير مفعّلين بعد وسيُعلن عنهما بعد الحصول على التراخيص اللازمة. هذا الحساب للاطلاع فقط.') }}</p>
+                            <form method="POST" action="{{ route('investments.store', ['locale' => $locale, 'slug' => $project->getTranslation('slug', $locale)]) }}" class="mt-5">
+                                @csrf
+                                <input type="hidden" name="unit_id" :value="unitId">
+                                <input type="hidden" name="mode" :value="mode">
+                                <input type="hidden" name="value" :value="mode === 'area' ? areaInput : amountInput">
+                                <button type="submit" :disabled="!valid" :class="valid ? 'hover:bg-brand-700' : 'cursor-not-allowed opacity-50'" class="w-full rounded-xl bg-brand-600 px-5 py-3.5 text-sm font-extrabold text-white transition">
+                                    {{ $label('ادامه', 'Continue', 'متابعة') }}
+                                </button>
+                            </form>
+                            <p class="mt-3 text-xs leading-6 text-slate-500">{{ $label('پرداخت آنلاین هنوز فعال نیست. با زدن «ادامه»، درخواست شما با وضعیت «در انتظار پرداخت» ثبت می‌شود و هیچ مبلغی از شما کسر نمی‌شود.', 'Online payment is not active yet. Pressing “Continue” saves your request as “Pending payment” and nothing is charged.', 'الدفع عبر الإنترنت غير مفعّل بعد. بالضغط على «متابعة» يُسجَّل طلبك بحالة «بانتظار الدفع» ولا يُخصم أي مبلغ.') }}</p>
                         </div>
                     @else
                         <p class="mt-6 rounded-2xl bg-slate-50 p-4 text-xs leading-7 text-slate-600">

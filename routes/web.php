@@ -3,6 +3,8 @@
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvestmentController;
+use App\Http\Controllers\InvestorAuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RealEstateController;
 use App\Http\Controllers\SitemapController;
@@ -66,6 +68,16 @@ Route::prefix('{locale}')
 
         Route::get('projects', [RealEstateController::class, 'index'])->name('projects.index');
         Route::get('projects/{slug}', [RealEstateController::class, 'show'])->name('projects.show');
+        Route::post('projects/{slug}/invest', [InvestmentController::class, 'store'])
+            ->middleware('throttle:20,1')
+            ->name('investments.store');
+
+        // Investor accounts (separate from admin users).
+        Route::get('investor/login', [InvestorAuthController::class, 'showLogin'])->name('investor.login');
+        Route::post('investor/login', [InvestorAuthController::class, 'login'])->middleware('throttle:10,1')->name('investor.login.submit');
+        Route::get('investor/register', [InvestorAuthController::class, 'showRegister'])->name('investor.register');
+        Route::post('investor/register', [InvestorAuthController::class, 'register'])->middleware('throttle:10,1')->name('investor.register.submit');
+        Route::post('investor/logout', [InvestorAuthController::class, 'logout'])->name('investor.logout');
 
         // Restore the article catalogue routes; the old redirects sent visitors back home.
         Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
