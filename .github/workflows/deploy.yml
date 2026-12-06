@@ -1,46 +1,46 @@
-name: 🚀Sync Changes using FTP
+name: 🚀 Deploy Kidly over FTP
 
 on:
   push:
-    # Development pushes to master must not deploy until the demo host is ready.
     branches:
-      - deploy
+      - master
 
 jobs:
   web-deploy:
     name: 🎉 Deploy
     runs-on: ubuntu-latest
     steps:
-    - name: 🚚 Get latest code
-      uses: actions/checkout@v4
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v4
 
-    - name: ⬢ Setup Node 20
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        cache: 'npm'
+      # vendor در گیت نیست؛ روی سرور هم composer نداریم، پس همین‌جا نصب و همراه کد آپلود می‌شود
+      - name: 🐘 Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
 
-    - name: 🎨 Build front-end assets
-      run: |
-        npm ci
-        npm run build
+      - name: 📦 Install PHP dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-    - name: 🔖 Stamp deploy id
-      run: echo "${{ github.sha }}" > bootstrap/deploy-id.txt
-
-    - name: 📂 Sync files
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-      with:
-        server: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-
-        exclude: |
-          **/.git*
-          **/.git*/**
-          **/.github/**
-          **/node_modules/**
-          **/vendor/**
-          **/storage/**
-          .env
-          .env.*
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          # مقادیر از GitHub Secrets خوانده می‌شوند: Settings › Secrets and variables › Actions
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # پوشه‌ی مقصد نسبت به ریشه‌ی حساب FTP؛ حساب FTP را روی ریشه‌ی سایت بسازید
+          server-dir: ./
+          # .gitignore پوشه‌های storage آپلود می‌شوند تا خود پوشه‌ها روی سرور ساخته شوند؛
+          # .htaccess ریشه دسترسی وب به همه‌ی فایل‌های نقطه‌دار را می‌بندد
+          exclude: |
+            **/.git/**
+            **/.github/**
+            **/node_modules/**
+            **/tests/**
+            .env
+            .env.example
+            .claude/**
+            phpunit.xml
+            README.md
