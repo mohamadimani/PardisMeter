@@ -22,9 +22,18 @@ class InvestorPanelController extends Controller
             'paid_area' => (float) $investments->where('status', Investment::STATUS_PAID)->sum('area'),
         ];
 
+        // Projects with a PAID stake only, grouped for the "my projects" cards.
+        $projects = $investments->where('status', Investment::STATUS_PAID)->filter(fn ($i) => $i->project)
+            ->groupBy('real_estate_project_id')
+            ->map(fn ($group) => [
+                'project' => $group->first()->project,
+                'area' => (float) $group->sum('area'),
+                'amount' => (int) $group->sum('amount'),
+            ])->values();
+
         $seo = $this->seo($this->t('پنل سرمایه‌گذار | پردیس متر', 'Investor panel | Pardis Meter', 'لوحة المستثمر | پردیس متر'));
 
-        return view('pages.investor.panel', compact('investor', 'investments', 'totals', 'locale', 'seo'));
+        return view('pages.investor.panel', compact('investor', 'investments', 'projects', 'totals', 'locale', 'seo'));
     }
 
     public function show(string $locale, string $code)

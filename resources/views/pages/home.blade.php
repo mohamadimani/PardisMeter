@@ -43,7 +43,7 @@
 
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                     <a href="{{ route('projects.index', ['locale' => $locale]) }}"
-                       class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-950/40 transition hover:-translate-y-0.5 hover:bg-brand-400">
+                       class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-brand-500 to-brand-400 px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-500/30 transition hover:-translate-y-0.5 hover:bg-brand-400">
                         {{ $label('انتخاب پروژه و سرمایه‌گذاری', 'Choose a project', 'اختر مشروعاً') }}
                         <x-heroicon-o-arrow-left class="{{ $arrow }}" />
                     </a>
