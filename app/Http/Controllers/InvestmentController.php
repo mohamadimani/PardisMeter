@@ -41,6 +41,6 @@ class InvestmentController extends Controller
 
         $investment = $orders->createPending($investor, $project, $quote);
 
-        return redirect()->to($project->getUrl($locale))->with('investment_created', $investment->code);
+        return redirect()->route('investor.investments.show', ['locale' => $locale, 'code' => $investment->code])->with('investment_created', true);
     }
 }

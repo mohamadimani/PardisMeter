@@ -5,9 +5,11 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvestmentController;
 use App\Http\Controllers\InvestorAuthController;
+use App\Http\Controllers\InvestorPanelController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RealEstateController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Middleware\EnsureInvestor;
 use App\Http\Middleware\SetLocale;
 use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
@@ -78,6 +80,13 @@ Route::prefix('{locale}')
         Route::get('investor/register', [InvestorAuthController::class, 'showRegister'])->name('investor.register');
         Route::post('investor/register', [InvestorAuthController::class, 'register'])->middleware('throttle:10,1')->name('investor.register.submit');
         Route::post('investor/logout', [InvestorAuthController::class, 'logout'])->name('investor.logout');
+
+        // Investor panel (requires an investor login).
+        Route::middleware(EnsureInvestor::class)->prefix('investor')->group(function () {
+            Route::get('panel', [InvestorPanelController::class, 'index'])->name('investor.panel');
+            Route::get('investments/{code}', [InvestorPanelController::class, 'show'])->name('investor.investments.show');
+            Route::post('investments/{code}/cancel', [InvestorPanelController::class, 'cancel'])->name('investor.investments.cancel');
+        });
 
         // Restore the article catalogue routes; the old redirects sent visitors back home.
         Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
