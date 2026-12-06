@@ -8,6 +8,11 @@
         : null;
     $location = collect([$project->neighborhood, $project->city])->filter()->implode('، ');
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
+    $investBadgeClass = [
+        'open' => 'bg-emerald-600 text-white',
+        'coming_soon' => 'bg-amber-500 text-white',
+        'closed' => 'bg-slate-500/90 text-white',
+    ][$project->investment_status] ?? 'bg-slate-500/90 text-white';
 @endphp
 
 <article class="property-project-card group flex h-full flex-col overflow-hidden bg-white">
@@ -25,8 +30,8 @@
             @endif
 
             <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/45 to-transparent"></div>
-            <span class="absolute start-4 top-4 bg-white/95 px-3 py-1.5 text-xs font-bold text-slate-800">
-                {{ $project->propertyTypeLabel($locale) }}
+            <span class="absolute start-4 top-4 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm {{ $investBadgeClass }}">
+                {{ $project->investmentStatusLabel($locale) }}
             </span>
             @if ($project->is_featured)
                 <span class="absolute end-4 top-4 bg-brand-700 px-3 py-1.5 text-xs font-bold text-white">
@@ -44,7 +49,10 @@
                     {{ $location }}
                 </span>
             @endif
-            <span>{{ $project->statusLabel($locale) }}</span>
+            <span class="inline-flex items-center gap-1">
+                <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">{{ $project->propertyTypeLabel($locale) }}</span>
+                {{ $project->statusLabel($locale) }}
+            </span>
         </div>
 
         <h3 class="mt-3 text-lg font-black leading-7 text-slate-900 transition group-hover:text-brand-800">
@@ -56,7 +64,12 @@
         @endif
 
         <div class="mt-5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-sm">
-            @if ($project->built_area)
+            @if ($project->isInvestmentOpen())
+                <div>
+                    <span class="block text-xs text-slate-400">{{ $label('قیمت هر متر', 'Per m²', 'سعر المتر') }}</span>
+                    <strong class="mt-1 block font-extrabold text-emerald-700">{{ number_format($project->base_price_per_meter) }} {{ $label('تومان', 'Toman', 'تومان') }}</strong>
+                </div>
+            @elseif ($project->built_area)
                 <div>
                     <span class="block text-xs text-slate-400">{{ $label('زیربنای کل', 'Built area', 'المساحة المبنية') }}</span>
                     <strong class="mt-1 block font-extrabold text-slate-800">{{ number_format((float) $project->built_area) }} {{ $label('مترمربع', 'm²', 'م²') }}</strong>
