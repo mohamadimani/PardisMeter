@@ -85,13 +85,13 @@ class InvestorAuthController extends Controller
         $intent = session()->pull('investment_intent');
 
         if (! $intent) {
-            return redirect()->route('home', ['locale' => $locale]);
+            return redirect()->route('investor.panel', ['locale' => $locale]);
         }
 
         $project = RealEstateProject::query()->published()->find($intent['project_id']);
 
         if (! $project) {
-            return redirect()->route('home', ['locale' => $locale]);
+            return redirect()->route('investor.panel', ['locale' => $locale]);
         }
 
         try {
@@ -102,7 +102,7 @@ class InvestorAuthController extends Controller
 
         $investment = $orders->createPending(Auth::guard('investor')->user(), $project, $quote);
 
-        return redirect()->to($project->getUrl($locale))->with('investment_created', $investment->code);
+        return redirect()->route('investor.investments.show', ['locale' => $locale, 'code' => $investment->code])->with('investment_created', true);
     }
 
     private function page(string $mode, string $locale)
