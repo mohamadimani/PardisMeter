@@ -49,6 +49,7 @@ class AdminPermissions
         Resources\WorkTransactionResource::class,
         Resources\RealEstateProjectResource::class,
         Resources\PropertyUnitResource::class,
+        Resources\InvestmentResource::class,
         Resources\UserResource::class,
         Resources\ActivityLogResource::class,
         Resources\FestivalResource::class,

@@ -23,7 +23,7 @@
         <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
             <div class="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-brand-600/30 blur-3xl"></div>
             <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-brand-400/20 blur-3xl"></div>
-            <div class="absolute inset-0 opacity-[.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:48px_48px]"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-900 via-brand-950 to-slate-950 opacity-90"></div><div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-300/40 to-transparent"></div>
         </div>
 
         <div class="container-site grid items-center gap-12 pt-12 {{ $hasStats ? 'pb-28' : 'pb-16' }} lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pt-20">
@@ -67,50 +67,60 @@
                 </ul>
             </div>
 
-            @php
-                $heroProject = $featuredProjects->first();
-                $heroCover = $heroProject?->cover_image ? \Illuminate\Support\Facades\Storage::disk('public')->url($heroProject->cover_image) : null;
-            @endphp
             <div class="relative">
-                <div class="overflow-hidden rounded-3xl bg-white/[.07] p-3 shadow-2xl shadow-black/40 ring-1 ring-white/15 backdrop-blur">
-                    @if ($heroProject)
-                        <a href="{{ $heroProject->getUrl($locale) }}" class="group block">
-                            <div class="relative aspect-[16/11] overflow-hidden rounded-2xl bg-brand-900">
-                                @if ($heroCover)
-                                    <img src="{{ $heroCover }}" alt="{{ $heroProject->getTranslation('title', $locale) }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" fetchpriority="high">
-                                @else
-                                    <div class="flex h-full items-center justify-center text-white/40"><x-heroicon-o-building-office-2 class="h-20 w-20" /></div>
-                                @endif
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-                                <span class="absolute start-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-black text-brand-800">{{ $heroProject->investmentStatusLabel($locale) }}</span>
-                            </div>
-                            <div class="px-3 pb-3 pt-4 text-white">
-                                <h3 class="text-lg font-black leading-8">{{ $heroProject->getTranslation('title', $locale) }}</h3>
-                                <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-                                    <div class="rounded-xl bg-white/10 px-2 py-2.5">
-                                        <span class="block text-[10px] text-slate-300">{{ $label('قیمت هر متر', 'Per m²', 'سعر المتر') }}</span>
-                                        <strong class="mt-1 block text-xs font-black">{{ $heroProject->base_price_per_meter ? number_format($heroProject->base_price_per_meter) : '—' }}</strong>
-                                    </div>
-                                    <div class="rounded-xl bg-white/10 px-2 py-2.5">
-                                        <span class="block text-[10px] text-slate-300">{{ $label('پیشرفت ساخت', 'Progress', 'التقدم') }}</span>
-                                        <strong class="mt-1 block text-xs font-black">{{ $heroProject->construction_progress !== null ? $heroProject->construction_progress . '%' : '—' }}</strong>
-                                    </div>
-                                    <div class="rounded-xl bg-white/10 px-2 py-2.5">
-                                        <span class="block text-[10px] text-slate-300">{{ $label('حداقل مبلغ', 'Minimum', 'الحد الأدنى') }}</span>
-                                        <strong class="mt-1 block text-xs font-black">{{ $heroProject->min_investment_amount ? number_format($heroProject->min_investment_amount) : '—' }}</strong>
-                                    </div>
-                                </div>
-                                @if ($heroProject->construction_progress !== null)
-                                    <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-white/15"><div class="h-full rounded-full bg-brand-300" style="width: {{ min(100, (int) $heroProject->construction_progress) }}%"></div></div>
-                                @endif
-                            </div>
-                        </a>
-                    @else
-                        <div class="flex aspect-[16/11] flex-col items-center justify-center gap-3 rounded-2xl bg-white/5 px-6 text-center text-white">
-                            <x-heroicon-o-building-office-2 class="h-14 w-14 text-brand-300" />
-                            <p class="text-sm font-bold leading-7">{{ $label('نخستین پروژه‌ها به‌زودی در همین بخش معرفی می‌شوند.', 'The first projects will be introduced here soon.', 'ستُعرض أولى المشاريع هنا قريباً.') }}</p>
+                <div class="overflow-hidden rounded-3xl bg-slate-900 shadow-2xl shadow-black/40 ring-1 ring-white/15">
+                    <div class="homepage-image-slider group relative h-[320px] overflow-hidden bg-slate-900 sm:h-[400px] lg:h-[460px]"
+                         data-home-slider
+                         role="region"
+                         aria-roledescription="carousel"
+                         aria-label="{{ $label('اسلایدر پروژه‌های پردیس متر', 'Pardis Meter project slider', 'عارض مشاريع پردیس متر') }}"
+                         tabindex="0">
+                        @foreach ($homepageSlides as $index => $slide)
+                            <figure class="absolute inset-0 transition-opacity duration-700 ease-in-out {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
+                                    data-home-slide="{{ $index }}"
+                                    aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                                <img src="{{ $slide['url'] }}"
+                                     alt="{{ $slide['alt'] ?: $label('پروژه‌های ملکی پردیس متر', 'Pardis Meter property projects', 'مشاريع پردیس متر العقارية') }}"
+                                     class="absolute inset-0 h-full w-full object-cover"
+                                     onerror="this.onerror=null;this.src='{{ asset('images/homepage-slider-fallback.svg') }}';"
+                                     @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif>
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+
+                                <figcaption class="absolute inset-x-0 bottom-0 z-10 px-6 pb-12 pt-20 text-start text-white sm:px-8">
+                                    <p class="text-lg font-black leading-8 drop-shadow sm:text-xl">
+                                        {{ filled($slide['title']) ? $slide['title'] : $label('پروژه‌های ملکی را شفاف‌تر بشناسید', 'Discover property projects with clarity', 'اكتشف المشاريع العقارية بوضوح') }}
+                                    </p>
+                                    <p class="mt-1 max-w-md text-xs leading-7 text-white/85 drop-shadow sm:text-sm">
+                                        {{ filled($slide['caption']) ? $slide['caption'] : $label('مشخصات ساختمان‌ها و واحدهای معرفی‌شده را در یک نگاه بررسی کنید.', 'Explore building specifications and listed units in one place.', 'استكشف مواصفات المباني والوحدات المعروضة في مكان واحد.') }}
+                                    </p>
+                                </figcaption>
+                            </figure>
+                        @endforeach
+
+                        <button type="button"
+                                data-home-slider-prev
+                                aria-label="{{ $label('اسلاید قبلی', 'Previous slide', 'الشريحة السابقة') }}"
+                                class="absolute start-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-slate-950/35 text-2xl text-white shadow-lg backdrop-blur transition hover:bg-slate-950/65">
+                            {{ $rtl ? '›' : '‹' }}
+                        </button>
+                        <button type="button"
+                                data-home-slider-next
+                                aria-label="{{ $label('اسلاید بعدی', 'Next slide', 'الشريحة التالية') }}"
+                                class="absolute end-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-slate-950/35 text-2xl text-white shadow-lg backdrop-blur transition hover:bg-slate-950/65">
+                            {{ $rtl ? '‹' : '›' }}
+                        </button>
+
+                        <div class="absolute inset-x-0 bottom-5 z-20 flex justify-center gap-2" data-home-slider-dots>
+                            @foreach ($homepageSlides as $index => $slide)
+                                <button type="button"
+                                        data-home-slider-dot="{{ $index }}"
+                                        aria-label="{{ $label('نمایش اسلاید', 'Show slide', 'عرض الشريحة') }} {{ $index + 1 }}"
+                                        aria-current="{{ $index === 0 ? 'true' : 'false' }}"
+                                        class="h-2.5 rounded-full transition-all {{ $index === 0 ? 'w-7 bg-white' : 'w-2.5 bg-white/55' }}">
+                                </button>
+                            @endforeach
                         </div>
-                    @endif
+                    </div>
                 </div>
 
                 @if ($hasStats)
