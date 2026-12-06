@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Models\Menu;
-use App\Models\Project;
 use App\Models\SocialLink;
 use Filament\Forms\Components\FileUpload;
 use Illuminate\Pagination\Paginator;
@@ -17,8 +16,6 @@ class AppServiceProvider extends ServiceProvider
     protected array $menuCache = [];
 
     protected $socialCache = null;
-
-    protected ?int $projectCountCache = null;
 
     public function register(): void
     {
@@ -60,11 +57,10 @@ class AppServiceProvider extends ServiceProvider
         // pages.contact is here too: it lists the social accounts beside the
         // phone/email cards. The links are cached per request, so naming a third
         // view costs no extra query.
-        View::composer(['partials.header', 'partials.footer', 'pages.contact', 'pages.quote'], function ($view) {
+        View::composer(['partials.header', 'partials.footer', 'pages.contact'], function ($view) {
             $view->with('headerMenu', $this->menu('header'));
             $view->with('footerMenu', $this->menu('footer'));
             $view->with('socialLinks', $this->socialLinks());
-            $view->with('projectCount', $this->projectCount());
         });
 
         /*
@@ -178,17 +174,5 @@ class AppServiceProvider extends ServiceProvider
     protected function socialLinks()
     {
         return $this->socialCache ??= SocialLink::query()->active()->orderBy('sort_order')->get();
-    }
-
-    /**
-     * Number of live projects, shown as a badge on the portfolio menu item.
-     *
-     * A count draws the eye without borrowing the styling that already means
-     * "current page", and it doubles as proof of volume — which is the reason
-     * that item is being emphasised in the first place.
-     */
-    protected function projectCount(): int
-    {
-        return $this->projectCountCache ??= Project::query()->active()->count();
     }
 }

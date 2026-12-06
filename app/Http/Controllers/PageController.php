@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
-use App\Models\TeamMember;
 use App\Support\Locales;
 use App\Support\Seo;
 
@@ -24,10 +23,9 @@ class PageController extends Controller
             ->canonical($page->canonical_url ?: null)
             ->alternates(collect(Locales::enabledCodes())->mapWithKeys(fn ($l) => [$l => $page->getUrl($l)])->all());
 
-        // Only the About page lists the team; other pages skip the query.
-        $team = $page->template === 'about'
-            ? TeamMember::query()->active()->orderBy('sort_order')->oldest('id')->get()
-            : collect();
+        // The team member module was removed; the "about" template's team
+        // section stays hidden (it only renders when $team is non-empty).
+        $team = collect();
 
         return view('pages.page', compact('page', 'seo', 'team'));
     }

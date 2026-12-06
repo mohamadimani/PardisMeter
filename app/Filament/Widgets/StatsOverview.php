@@ -5,9 +5,8 @@ namespace App\Filament\Widgets;
 use App\Models\Article;
 use App\Models\ContactMessage;
 use App\Models\GalleryImage;
-use App\Models\Project;
-use App\Models\QuoteRequest;
-use App\Models\Service;
+use App\Models\Investment;
+use App\Models\RealEstateProject;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
@@ -24,9 +23,9 @@ class StatsOverview extends BaseWidget
     /** Each card needs its own section; a colleague with none of them sees no row. */
     protected const CARD_PERMISSIONS = [
         'unreadMessages' => 'contact_messages',
-        'openQuotes' => 'quote_requests',
+        'pendingInvestments' => 'investments',
         'publishedArticles' => 'articles',
-        'catalogue' => 'projects',
+        'catalogue' => 'gallery',
     ];
 
     public static function canView(): bool
@@ -61,15 +60,15 @@ class StatsOverview extends BaseWidget
             ->color($unread === 0 ? 'success' : 'danger');
     }
 
-    private function openQuotes(): Stat
+    private function pendingInvestments(): Stat
     {
-        $open = QuoteRequest::where('is_read', false)->count();
+        $pending = Investment::where('status', Investment::STATUS_PENDING_PAYMENT)->count();
 
-        return Stat::make('استعلام‌های بی‌پاسخ', $open)
-            ->description($open === 0 ? 'همه رسیدگی شده‌اند' : 'در انتظار رسیدگی')
-            ->descriptionIcon($open === 0 ? 'heroicon-m-check-circle' : 'heroicon-m-clock')
-            ->icon('heroicon-o-clipboard-document-list')
-            ->color($open === 0 ? 'success' : 'warning');
+        return Stat::make('درخواست‌های سرمایه‌گذاری', $pending)
+            ->description($pending === 0 ? 'درخواست در انتظاری نیست' : 'در انتظار بررسی')
+            ->descriptionIcon($pending === 0 ? 'heroicon-m-check-circle' : 'heroicon-m-clock')
+            ->icon('heroicon-o-banknotes')
+            ->color($pending === 0 ? 'success' : 'warning');
     }
 
     private function publishedArticles(): Stat
@@ -85,13 +84,13 @@ class StatsOverview extends BaseWidget
             ->color('primary');
     }
 
-    /** Everything the public site shows off: services, projects, gallery. */
+    /** Everything the public site shows off: real-estate projects and gallery. */
     private function catalogue(): Stat
     {
-        return Stat::make('خدمات و نمونه‌کارها', Service::count() . ' / ' . Project::count())
+        return Stat::make('پروژه‌های ملکی', RealEstateProject::published()->count())
             ->description(GalleryImage::count() . ' تصویر در گالری')
             ->descriptionIcon('heroicon-m-photo')
-            ->icon('heroicon-o-briefcase')
+            ->icon('heroicon-o-building-office-2')
             ->color('gray');
     }
 }

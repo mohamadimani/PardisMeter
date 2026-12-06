@@ -39,30 +39,12 @@ class AdminPermissions
 
     /** Only a super admin, never grantable. */
     public const SUPER_ADMIN_ONLY = [
-        Pages\WorkManagerDashboard::class,
-        Pages\WorkCalendar::class,
-        Pages\WorkReports::class,
-        Resources\ClientResource::class,
-        Resources\WorkProjectResource::class,
-        Resources\WorkTaskResource::class,
-        Resources\WorkReminderResource::class,
-        Resources\WorkTransactionResource::class,
         Resources\RealEstateProjectResource::class,
         Resources\PropertyUnitResource::class,
         Resources\InvestmentResource::class,
         Resources\UserResource::class,
         Resources\ActivityLogResource::class,
-        Resources\FestivalResource::class,
-        Resources\FestivalOrderResource::class,
-        Resources\PricingTabResource::class,
-        Resources\PricingFeatureGroupResource::class,
-        Resources\PricingFeatureResource::class,
-        Resources\PricingRequestResource::class,
-        Resources\QuoteRequestResource::class,
         Resources\ServiceResource::class,
-        Resources\ProjectResource::class,
-        Resources\TestimonialResource::class,
-        Resources\TeamMemberResource::class,
         Pages\DatabaseTools::class,
     ];
 

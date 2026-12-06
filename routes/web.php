@@ -21,14 +21,6 @@ Route::post('analytics/beacon', \App\Http\Controllers\AnalyticsBeaconController:
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])
     ->name('analytics.beacon');
 
-Route::get('admin/pricing-requests/{record}/print', function (App\Models\PricingRequest $record) {
-    abort_unless(auth()->user()?->hasPermission('pricing_requests'), 403);
-
-    return response()->view('filament.pricing-request-print', ['record' => $record]);
-})
-    ->middleware(['web', \Filament\Http\Middleware\Authenticate::class])
-    ->name('admin.pricing-requests.print');
-
 Route::get('admin/impersonate/leave', function () {
     App\Support\Impersonation::stop();
 
