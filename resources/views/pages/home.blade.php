@@ -221,11 +221,6 @@
                     </article>
                 @endforeach
             </div>
-
-            <div class="mt-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-xs leading-7 text-amber-900 sm:text-sm">
-                <x-heroicon-o-shield-check class="mt-0.5 h-5 w-5 shrink-0" />
-                <p>{{ $label('جزئیات، شرایط و چارچوب حقوقی هر مسیر پس از تکمیل بررسی‌های حقوقی و مالی اعلام می‌شود. در حال حاضر دریافت وجه از طریق این وب‌سایت انجام نمی‌شود.', 'Details, terms and the legal framework of each path will be announced once legal and financial review is complete. No funds are currently collected through this website.', 'تُعلن تفاصيل وشروط والإطار القانوني لكل مسار بعد اكتمال المراجعة القانونية والمالية. لا يتم حالياً تحصيل أي أموال عبر هذا الموقع.') }}</p>
-            </div>
         </div>
     </section>
 

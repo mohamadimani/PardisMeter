@@ -64,15 +64,16 @@
                 </dl>
 
                 @if ($isPending)
-                    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-                        <button type="button" disabled class="cursor-not-allowed rounded-xl bg-brand-600/50 px-6 py-3.5 text-sm font-extrabold text-white">{{ $label('پرداخت', 'Pay', 'الدفع') }}</button>
+                    @php $gatewayMsg = $label('درگاه پرداخت هنوز متصل نیست. این درخواست فقط ثبت شده و پس از فعال‌سازی درگاه، برای پرداخت اطلاع‌رسانی می‌شود.', 'The payment gateway is not connected yet. This request is only recorded; you will be notified once the gateway is active.', 'بوابة الدفع غير متصلة بعد. هذا الطلب مسجَّل فقط وسيتم إعلامك عند تفعيل البوابة للدفع.'); @endphp
+                    <div class="mt-6 flex flex-col gap-3 sm:flex-row" x-data="{ showGatewayMsg: false }">
+                        <button type="button" @click="showGatewayMsg = true" class="rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-700">{{ $label('پرداخت', 'Pay', 'الدفع') }}</button>
                         <form method="POST" action="{{ route('investor.investments.cancel', ['locale' => $locale, 'code' => $investment->code]) }}"
                               onsubmit="return confirm('{{ $label('این درخواست لغو شود؟', 'Cancel this request?', 'هل تريد إلغاء هذا الطلب؟') }}')">
                             @csrf
                             <button type="submit" class="rounded-xl border border-slate-200 px-6 py-3.5 text-sm font-extrabold text-slate-700 hover:bg-slate-50">{{ $label('لغو درخواست', 'Cancel request', 'إلغاء الطلب') }}</button>
                         </form>
+                        <p x-show="showGatewayMsg" x-cloak x-transition class="w-full rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-900 sm:order-first">{{ $gatewayMsg }}</p>
                     </div>
-                    <p class="mt-3 text-xs leading-6 text-slate-500">{{ $label('پرداخت آنلاین هنوز فعال نیست و پس از دریافت مجوزهای لازم اعلام می‌شود. تا آن زمان این درخواست فقط ثبت شده است.', 'Online payment is not active yet and will be announced once the required licences are obtained. Until then this request is only recorded.', 'الدفع عبر الإنترنت غير مفعّل بعد وسيُعلن عنه بعد الحصول على التراخيص اللازمة. حتى ذلك الحين الطلب مسجَّل فقط.') }}</p>
                 @endif
             </div>
         </div>

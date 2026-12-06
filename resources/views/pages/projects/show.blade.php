@@ -31,6 +31,14 @@
 
     $isVideoFile = $project->video_url && preg_match('/\.(mp4|webm)(\?.*)?$/i', $project->video_url);
 
+    // Hero slider: cover image first, then gallery photos.
+    $heroImages = collect([$project->cover_image])
+        ->merge($project->gallery ?? [])
+        ->filter()
+        ->unique()
+        ->map(fn ($path) => \Illuminate\Support\Facades\Storage::disk('public')->url($path))
+        ->values();
+
     // Units that can be picked in the calculator (available + has area).
     $calcUnits = $project->units
         ->filter(fn ($u) => $u->status === 'available' && (float) $u->area > 0)
@@ -72,15 +80,41 @@
                                 {{ $label('این پروژه در حال سرمایه‌پذیری است', 'This project is open for investment', 'هذا المشروع مفتوح للاستثمار') }}
                             </div>
                         @endif
-                        <div class="relative aspect-[16/10] w-full">
-                            @if ($cover)
-                                <img src="{{ $cover }}" alt="{{ $title }}" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high">
-                            @else
-                                <div class="property-image-placeholder property-image-placeholder--hero absolute inset-0 flex items-center justify-center">
-                                    <x-heroicon-o-building-office-2 class="relative z-10 h-28 w-28 text-white/90" />
+                        @if ($heroImages->count() > 1)
+                            <div class="homepage-image-slider group relative aspect-[16/9] w-full overflow-hidden bg-slate-900 sm:aspect-[16/8]"
+                                 data-home-slider role="region" aria-roledescription="carousel"
+                                 aria-label="{{ $label('تصاویر پروژه', 'Project images', 'صور المشروع') }}" tabindex="0">
+                                @foreach ($heroImages as $index => $image)
+                                    <figure class="absolute inset-0 transition-opacity duration-700 ease-in-out {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
+                                            data-home-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                                        <img src="{{ $image }}" alt="{{ $title }}" class="absolute inset-0 h-full w-full object-cover"
+                                             @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif>
+                                    </figure>
+                                @endforeach
+                                <button type="button" data-home-slider-prev aria-label="{{ $label('تصویر قبلی', 'Previous image', 'الصورة السابقة') }}"
+                                        class="absolute start-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-slate-950/35 text-xl text-white backdrop-blur transition hover:bg-slate-950/65">{{ $rtl ? '›' : '‹' }}</button>
+                                <button type="button" data-home-slider-next aria-label="{{ $label('تصویر بعدی', 'Next image', 'الصورة التالية') }}"
+                                        class="absolute end-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-slate-950/35 text-xl text-white backdrop-blur transition hover:bg-slate-950/65">{{ $rtl ? '‹' : '›' }}</button>
+                                <div class="absolute inset-x-0 bottom-4 z-20 flex justify-center gap-1.5" data-home-slider-dots>
+                                    @foreach ($heroImages as $index => $image)
+                                        <button type="button" data-home-slider-dot="{{ $index }}"
+                                                aria-label="{{ $label('نمایش تصویر', 'Show image', 'عرض الصورة') }} {{ $index + 1 }}"
+                                                aria-current="{{ $index === 0 ? 'true' : 'false' }}"
+                                                class="h-2 rounded-full transition-all {{ $index === 0 ? 'w-6 bg-white' : 'w-2 bg-white/55' }}"></button>
+                                    @endforeach
                                 </div>
-                            @endif
-                        </div>
+                            </div>
+                        @else
+                            <div class="relative aspect-[16/9] w-full sm:aspect-[16/8]">
+                                @if ($cover)
+                                    <img src="{{ $cover }}" alt="{{ $title }}" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high">
+                                @else
+                                    <div class="property-image-placeholder property-image-placeholder--hero absolute inset-0 flex items-center justify-center">
+                                        <x-heroicon-o-building-office-2 class="relative z-10 h-28 w-28 text-white/90" />
+                                    </div>
+                                @endif
+                            </div>
+                        @endif
                     </div>
 
                     {{-- Tabs --}}
@@ -122,17 +156,6 @@
                                         <li class="flex items-start gap-2"><x-heroicon-o-check-circle class="mt-0.5 h-4 w-4 shrink-0 text-brand-700" /><span>{{ $amenity }}</span></li>
                                     @endforeach
                                 </ul>
-                            </div>
-                        @endif
-
-                        @if ($project->gallery)
-                            <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-                                <h2 class="text-lg font-black text-slate-950">{{ $label('تصاویر پروژه', 'Project gallery', 'معرض صور المشروع') }}</h2>
-                                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                                    @foreach ($project->gallery as $image)
-                                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($image) }}" alt="{{ $title }}" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover">
-                                    @endforeach
-                                </div>
                             </div>
                         @endif
 
