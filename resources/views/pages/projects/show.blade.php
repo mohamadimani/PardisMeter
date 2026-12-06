@@ -347,7 +347,6 @@
                                     @foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach
                                 </div>
                             @endif
-
                             @if ($calcUnits->isNotEmpty())
                                 <label class="mt-4 block text-xs font-bold text-slate-600">{{ $label('انتخاب واحد', 'Choose a unit', 'اختر وحدة') }}</label>
                                 <select x-model="unitId" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800">
@@ -357,7 +356,6 @@
                                     @endforeach
                                 </select>
                             @endif
-
                             <div class="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-white p-1 text-xs font-bold">
                                 <button type="button" @click="mode = 'area'" :class="mode === 'area' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="rounded-lg py-2">{{ $label('بر اساس متراژ', 'By area', 'حسب المساحة') }}</button>
                                 <button type="button" @click="mode = 'amount'" :class="mode === 'amount' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="rounded-lg py-2">{{ $label('بر اساس مبلغ', 'By amount', 'حسب المبلغ') }}</button>
