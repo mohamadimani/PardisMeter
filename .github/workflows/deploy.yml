@@ -27,9 +27,9 @@ jobs:
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           # مقادیر از GitHub Secrets خوانده می‌شوند: Settings › Secrets and variables › Actions
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          server: '89.39.208.254'
+          username: 'cicd@pardismeter.ir'
+          password: 'm09191930406'
           # پوشه‌ی مقصد نسبت به ریشه‌ی حساب FTP؛ حساب FTP را روی ریشه‌ی سایت بسازید
           server-dir: ./
           # .gitignore پوشه‌های storage آپلود می‌شوند تا خود پوشه‌ها روی سرور ساخته شوند؛
