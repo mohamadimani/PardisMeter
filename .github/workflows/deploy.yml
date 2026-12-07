@@ -38,7 +38,8 @@ jobs:
             **/.git/**
             **/.github/**
             **/node_modules/**
-            **/env/**
+            **/vendor/**
+            /vendor/**
             **/tests/**
             .env
             .env.example
