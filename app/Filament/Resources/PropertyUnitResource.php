@@ -76,9 +76,11 @@ class PropertyUnitResource extends Resource
             Forms\Components\Section::make('نقشه و تصاویر')
                 ->schema([
                     Forms\Components\FileUpload::make('plan_image')->label('تصویر نقشه واحد')->image()
+                        ->disk('public')->visibility('public')
                         ->directory('real-estate/units/plans')
                         ->getUploadedFileNameForStorageUsing(Upload::normalizedName()),
                     Forms\Components\FileUpload::make('images')->label('تصاویر واحد')->image()->multiple()->reorderable()
+                        ->disk('public')->visibility('public')
                         ->directory('real-estate/units/gallery')
                         ->getUploadedFileNameForStorageUsing(Upload::normalizedName()),
                 ])->columns(2),

@@ -103,11 +103,12 @@ class RealEstateProjectResource extends Resource
             Forms\Components\Section::make('تصاویر')
                 ->schema([
                     Forms\Components\FileUpload::make('cover_image')->label('تصویر اصلی')->image()
+                        ->disk('public')->visibility('public')
                         ->directory('real-estate/projects')
                         ->getUploadedFileNameForStorageUsing(Upload::normalizedName())
                         ->imageEditor(),
                     Forms\Components\FileUpload::make('gallery')->label('گالری تصاویر پروژه')->image()
-                        ->multiple()->reorderable()->directory('real-estate/projects/gallery')
+                        ->multiple()->reorderable()->disk('public')->visibility('public')->directory('real-estate/projects/gallery')
                         ->getUploadedFileNameForStorageUsing(Upload::normalizedName())
                         ->columnSpanFull(),
                 ])->columns(2),
