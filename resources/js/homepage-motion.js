@@ -139,20 +139,6 @@ const initScrollReveals = () => {
     sections.forEach((section) => observer.observe(section));
 };
 
-const initHomepageMotion = () => {
-    initRails();
-    initCounters();
-    initTestimonials();
-    initScrollReveals();
-};
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHomepageMotion, { once: true });
-} else {
-    initHomepageMotion();
-}
-
-
 const initTestimonials = () => {
     document.querySelectorAll('[data-testimonial-slider]').forEach((slider) => {
         if (slider.dataset.testimonialReady === 'true') return;
@@ -298,3 +284,16 @@ const initTestimonials = () => {
         show(active);
     });
 };
+
+const initHomepageMotion = () => {
+    initRails();
+    initCounters();
+    initTestimonials();
+    initScrollReveals();
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHomepageMotion, { once: true });
+} else {
+    initHomepageMotion();
+}
