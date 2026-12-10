@@ -662,3 +662,13 @@
     .home-rail-arrow:hover, .property-project-card:hover { transform: none; }
     .home-motion-ready [data-home-reveal] { opacity: 1; transform: none; transition: none; }
 }
+
+
+.homepage-image-slider [data-home-slide] img {
+    transform: scale(1.07);
+    transition: transform 7s cubic-bezier(.2,.65,.25,1);
+}
+.homepage-image-slider [data-home-slide][aria-hidden="false"] img { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) {
+    .homepage-image-slider [data-home-slide] img { transform: none !important; transition: none !important; }
+}
