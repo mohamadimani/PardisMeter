@@ -50,7 +50,7 @@
 
     {!! SiteSettings::get('head_scripts') !!}
 </head>
-<body class="flex min-h-screen flex-col bg-slate-50 text-slate-700">
+<body class="flex min-h-screen flex-col bg-[#fff8ef] text-slate-700">
     @if ($gtm = $trackingId('google_tag_manager_id', '/^GTM-[A-Z0-9]+$/i'))
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     @endif

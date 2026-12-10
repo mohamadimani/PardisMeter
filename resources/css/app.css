@@ -18,7 +18,7 @@
     }
 
     body {
-        @apply bg-white font-sans text-slate-700 antialiased;
+        @apply bg-[#fff8ef] font-sans text-slate-700 antialiased;
     }
 
     /*
@@ -417,7 +417,7 @@
 .property-home-hero__frame {
     min-height: 430px;
     aspect-ratio: 5 / 5.2;
-    background: #193d3b;
+    background: #1C3541;
     box-shadow: 0 28px 80px rgb(0 0 0 / 0.28);
 }
 
@@ -425,8 +425,8 @@
     position: relative;
     overflow: hidden;
     background:
-        linear-gradient(135deg, rgb(15 75 70 / 0.18), transparent 56%),
-        linear-gradient(145deg, #8ca99e 0%, #456f67 48%, #193f3c 100%);
+        linear-gradient(135deg, rgb(217 119 6 / .18), transparent 56%),
+        linear-gradient(145deg, #3A506B 0%, #1C3541 48%, #0B132B 100%);
 }
 
 .property-image-placeholder::before,
@@ -449,31 +449,31 @@
     inset: auto -10% -30% -10%;
     height: 45%;
     transform: rotate(-8deg);
-    background: rgb(9 33 32 / 0.22);
+    background: rgb(11 19 43 / 0.32);
 }
 
 .property-image-placeholder--hero {
     background:
-        radial-gradient(circle at 75% 18%, rgb(181 218 201 / 0.35), transparent 25%),
-        linear-gradient(145deg, #71978a 0%, #315e57 48%, #163b38 100%);
+        radial-gradient(circle at 75% 18%, rgb(217 119 6 / .28), transparent 25%),
+        linear-gradient(145deg, #3A506B 0%, #1C3541 48%, #0B132B 100%);
 }
 
 .property-image-placeholder--card {
     min-height: 100%;
     background:
-        radial-gradient(circle at 78% 15%, rgb(221 238 228 / 0.36), transparent 24%),
-        linear-gradient(145deg, #99b5a8 0%, #557d70 48%, #244a45 100%);
+        radial-gradient(circle at 78% 15%, rgb(244 214 176 / .30), transparent 24%),
+        linear-gradient(145deg, #5BC0DE 0%, #3A506B 46%, #1C3541 100%);
 }
 
 .property-project-card {
-    border: 1px solid #e2e8e5;
+    border: 1px solid #E8D5BD;
     box-shadow: 0 8px 26px rgb(15 23 42 / 0.035);
     transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .property-project-card:hover {
     transform: translateY(-4px);
-    border-color: #9ac9bc;
+    border-color: #D97706;
     box-shadow: 0 20px 46px rgb(15 23 42 / 0.09);
 }
 
@@ -500,9 +500,19 @@
 }
 
 
-/* Pardis Meter's blue, property-focused presentation system. */
+/* Pardis Meter's warm, high-contrast visual identity. */
 .pardis-home-hero {
-    background: radial-gradient(circle at 8% 18%, rgb(191 219 254 / .35), transparent 28%), linear-gradient(120deg, #f8faff 0%, #f0f5ff 54%, #f7f9ff 100%);
+    background:
+        radial-gradient(ellipse at 86% 16%, rgb(91 192 222 / .16), transparent 30%),
+        radial-gradient(ellipse at 12% 82%, rgb(217 119 6 / .22), transparent 34%),
+        linear-gradient(125deg, #0B132B 0%, #1C3541 56%, #0B132B 100%);
+}
+.pardis-home-hero__grid {
+    background-image:
+        linear-gradient(rgb(244 214 176 / .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(244 214 176 / .045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
 .pardis-home-hero__orb {
     position: absolute;
@@ -526,7 +536,7 @@
 }
 .pardis-home-visual { border: 1px solid rgb(255 255 255 / .9); }
 .pardis-building-illustration {
-    background: radial-gradient(circle at 76% 18%, rgb(255 255 255 / .72), transparent 19%), linear-gradient(145deg, #dce9ff 0%, #b8d0f7 50%, #8daee3 100%);
+    background: radial-gradient(circle at 76% 18%, rgb(244 214 176 / .42), transparent 19%), linear-gradient(145deg, #3A506B 0%, #1C3541 52%, #0B132B 100%);
 }
 .site-header { box-shadow: 0 4px 22px rgb(15 23 42 / .035); }
 .site-nav-link { position: relative; }
@@ -549,10 +559,10 @@
     outline-offset: 3px;
 }
 .property-project-card { border-radius: 1rem; overflow: hidden; }
-.property-project-card__media { background: #dce8f8; }
+.property-project-card__media { background: #F4D6B0; }
 .property-image-placeholder--hero,
 .property-image-placeholder--card {
-    background: radial-gradient(circle at 76% 18%, rgb(255 255 255 / .28), transparent 24%), linear-gradient(145deg, #b8cff1 0%, #6d91c9 48%, #34588f 100%);
+    background: radial-gradient(circle at 76% 18%, rgb(244 214 176 / .32), transparent 24%), linear-gradient(145deg, #3A506B 0%, #1C3541 48%, #0B132B 100%);
 }
 .property-image-placeholder::before { border-color: rgb(255 255 255 / .34); }
 @media (max-width: 639px) {

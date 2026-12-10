@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\GalleryImage;
 use App\Models\PropertyUnit;
 use App\Models\RealEstateProject;
+use App\Support\Analytics\Stats;
 use App\Support\Seo;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,6 +14,9 @@ class HomeController extends Controller
     public function index()
     {
         $locale = app()->getLocale();
+        $liveVisitors = \Illuminate\Support\Facades\Schema::hasTable('visits')
+            ? Stats::liveVisitors(5)
+            : 0;
         // Prefer images explicitly assigned to the homepage slider. For
         // existing uploads made while "Gallery" was the default collection,
         // fall back to active main-gallery images when no slider was selected.
@@ -163,6 +167,6 @@ class HomeController extends Controller
             ->type('website')
             ->alternatesForRoute('home');
 
-        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'homepageSlides'));
+        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'homepageSlides', 'liveVisitors'));
     }
 }

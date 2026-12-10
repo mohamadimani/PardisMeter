@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
+
+# Serialize production deployments. Do not cancel an active FTP sync;
+# newer commits replace older pending deploys in this concurrency group.
+concurrency:
+  group: pardismeter-production-deploy
+  cancel-in-progress: false
 
 jobs:
   web-deploy:
@@ -23,15 +30,28 @@ jobs:
       - name: 📦 Install PHP dependencies
         run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
+      - name: 🟩 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: 🎨 Build frontend assets
+        run: |
+          npm ci
+          npm run build
+
       - name: 📂 Sync files
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           # مقادیر از GitHub Secrets خوانده می‌شوند: Settings › Secrets and variables › Actions
-          server: '89.39.208.254'
-          username: 'cicd@pardismeter.ir'
-          password: 'm09191930406'
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
           # پوشه‌ی مقصد نسبت به ریشه‌ی حساب FTP؛ حساب FTP را روی ریشه‌ی سایت بسازید
           server-dir: ./
+          # Safe preview: list the exact delta before the corrective deploy.
+          dry-run: false
           # .gitignore پوشه‌های storage آپلود می‌شوند تا خود پوشه‌ها روی سرور ساخته شوند؛
           # .htaccess ریشه دسترسی وب به همه‌ی فایل‌های نقطه‌دار را می‌بندد
           exclude: |

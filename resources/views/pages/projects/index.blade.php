@@ -33,7 +33,7 @@
         </div>
     </section>
 
-    <section class="bg-[#f5f7f5] py-12 sm:py-16">
+    <section class="bg-[#FBF2E7] py-12 sm:py-16">
         <div class="container-site">
             <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
                 <p class="text-sm font-semibold text-slate-600">
