@@ -77,11 +77,11 @@ class RealEstateProjectResource extends Resource
                 ->description('این بخش فقط برای نمایش قیمت و ماشین‌حساب است. پرداخت آنلاین در این مرحله فعال نیست.')
                 ->schema([
                     Forms\Components\Select::make('investment_status')->label('وضعیت سرمایه‌پذیری')->options([
-                        'closed' => 'بسته (ماشین‌حساب نمایش داده نمی‌شود)',
-                        'coming_soon' => 'به‌زودی',
-                        'open' => 'در حال سرمایه‌پذیری (ماشین‌حساب نمایش داده می‌شود)',
+                        'closed' => 'تکمیل ظرفیت سرمایه‌گذاری (پذیرش سرمایه جدید غیرفعال)',
+                        'coming_soon' => 'به‌زودی آغاز می‌شود',
+                        'open' => 'در حال جذب سرمایه (ماشین‌حساب نمایش داده می‌شود)',
                     ])->default('closed')->required()->native(false)
-                        ->helperText('برای نمایش ماشین‌حساب، «در حال سرمایه‌پذیری» را انتخاب کنید و قیمت مبنا را وارد کنید.'),
+                        ->helperText('برای فعال شدن ماشین‌حساب، «در حال جذب سرمایه» را انتخاب کنید و قیمت مبنا را وارد کنید.'),
                     Forms\Components\TextInput::make('investable_area')->label('متراژ قابل‌عرضه')->numeric()->minValue(0)->suffix('مترمربع'),
                     Forms\Components\TextInput::make('base_price_per_meter')->label('قیمت مبنا (هر مترمربع)')->numeric()->integer()->minValue(0)->suffix('تومان')
                         ->helperText('قیمت واحد طبقه اول؛ قیمت سایر طبقات با ضریب پایین محاسبه می‌شود.'),
@@ -145,7 +145,7 @@ class RealEstateProjectResource extends Resource
                     'completed' => 'تکمیل‌شده', 'paused' => 'متوقف',
                 ][$state] ?? $state),
                 Tables\Columns\TextColumn::make('investment_status')->label('سرمایه‌پذیری')->badge()->formatStateUsing(fn ($state) => [
-                    'closed' => 'بسته', 'coming_soon' => 'به‌زودی', 'open' => 'باز',
+                    'closed' => 'تکمیل ظرفیت', 'coming_soon' => 'به‌زودی', 'open' => 'در حال جذب سرمایه',
                 ][$state] ?? $state)->toggleable(),
                 Tables\Columns\TextColumn::make('units_count')->label('تعداد واحد')->counts('units')->sortable(),
                 Tables\Columns\IconColumn::make('is_published')->label('منتشرشده')->boolean(),
