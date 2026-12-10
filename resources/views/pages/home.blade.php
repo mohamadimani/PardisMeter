@@ -312,8 +312,8 @@
             </div>
             <div class="why-live-stats sm:col-span-2 lg:col-span-2">
                 <div class="why-live-stat">
-                    <strong data-count-up="{{ (int) ($projectStats['projects'] ?? 0) }}">{{ number_format($projectStats['projects'] ?? 0) }}</strong>
-                    <span>{{ $label('پروژه منتشرشده', 'Published projects', 'مشاريع منشورة') }}</span>
+                    <strong data-count-up="{{ (int) ($projectStats['active_projects'] ?? 0) }}">{{ number_format($projectStats['active_projects'] ?? 0) }}</strong>
+                    <span>{{ $label('پروژه فعال', 'Active projects', 'مشاريع نشطة') }}</span>
                 </div>
                 <div class="why-live-stat">
                     <strong data-count-up="{{ (int) ($projectStats['units'] ?? 0) }}">{{ number_format($projectStats['units'] ?? 0) }}</strong>
