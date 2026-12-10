@@ -325,6 +325,44 @@
         </div>
     </section>
 
+    {{-- Latest articles --}}
+    @if ($latestArticles->isNotEmpty())
+        <section class="bg-[#FFFAF3] py-16 sm:py-20">
+            <div class="container-site">
+                <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                    <div>
+                        <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('تازه‌ترین نوشته‌ها', 'LATEST ARTICLES', 'أحدث المقالات') }}</p>
+                        <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('مقالات', 'Articles', 'المقالات') }}</h2>
+                    </div>
+                    <a href="{{ route('articles.index', ['locale' => $locale]) }}" class="inline-flex h-10 min-h-0 w-fit shrink-0 self-start items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white px-4 py-0 text-xs font-bold leading-none text-brand-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 hover:shadow-md sm:self-end">
+                        {{ $label('مشاهده همه مقالات', 'View all articles', 'عرض جميع المقالات') }}
+                        <x-heroicon-o-arrow-left class="{{ $arrow }}" />
+                    </a>
+                </div>
+                <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($latestArticles as $article)
+                        @include('partials.article-card', ['article' => $article])
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+    {{-- Closing call to action --}}
+    <section class="relative isolate overflow-hidden bg-[#0B132B] py-14 text-white sm:py-16">
+        <div class="pointer-events-none absolute -top-24 right-0 -z-10 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
+        <div class="container-site flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-2xl">
+                <p class="text-xs font-black tracking-[.16em] text-brand-200">{{ $label('در کنار شما هستیم', 'WE ARE HERE TO HELP', 'نحن هنا لمساعدتك') }}</p>
+                <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-white sm:text-4xl">{{ $label('درباره یک پروژه سؤال دارید؟', 'Have a question about a project?', 'هل لديك سؤال حول أحد المشاريع؟') }}</h2>
+                <p class="mt-3 text-sm leading-8 text-slate-300">{{ $label('برای دریافت اطلاعات تکمیلی یا هماهنگی گفت‌وگو، با پردیس متر در ارتباط باشید.', 'Contact Pardis Meter to request further information or arrange a conversation.', 'تواصل مع پردیس متر لطلب معلومات إضافية أو تنسيق محادثة.') }}</p>
+            </div>
+            <a href="{{ route('contact', ['locale' => $locale]) }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-500 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-brand-950/40 transition hover:-translate-y-0.5 hover:bg-brand-400">
+                {{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}
+                <x-heroicon-o-arrow-left class="{{ $arrow }}" />
+            </a>
+        </div>
+    </section>
+
     {{-- FAQ --}}
     <section class="bg-[#FFFAF3] py-16 sm:py-20">
         <div class="container-site grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
@@ -352,42 +390,4 @@
         </div>
     </section>
 
-    {{-- Closing call to action --}}
-    <section class="relative isolate overflow-hidden bg-[#0B132B] py-14 text-white sm:py-16">
-        <div class="pointer-events-none absolute -top-24 right-0 -z-10 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
-        <div class="container-site flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
-            <div class="max-w-2xl">
-                <p class="text-xs font-black tracking-[.16em] text-brand-200">{{ $label('در کنار شما هستیم', 'WE ARE HERE TO HELP', 'نحن هنا لمساعدتك') }}</p>
-                <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-white sm:text-4xl">{{ $label('درباره یک پروژه سؤال دارید؟', 'Have a question about a project?', 'هل لديك سؤال حول أحد المشاريع؟') }}</h2>
-                <p class="mt-3 text-sm leading-8 text-slate-300">{{ $label('برای دریافت اطلاعات تکمیلی یا هماهنگی گفت‌وگو، با پردیس متر در ارتباط باشید.', 'Contact Pardis Meter to request further information or arrange a conversation.', 'تواصل مع پردیس متر لطلب معلومات إضافية أو تنسيق محادثة.') }}</p>
-            </div>
-            <a href="{{ route('contact', ['locale' => $locale]) }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-500 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-brand-950/40 transition hover:-translate-y-0.5 hover:bg-brand-400">
-                {{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}
-                <x-heroicon-o-arrow-left class="{{ $arrow }}" />
-            </a>
-        </div>
-    </section>
-
-    {{-- Latest articles --}}
-    @if ($latestArticles->isNotEmpty())
-        <section class="bg-[#FFFAF3] py-16 sm:py-20">
-            <div class="container-site">
-                <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-                    <div>
-                        <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('تازه‌ترین نوشته‌ها', 'LATEST ARTICLES', 'أحدث المقالات') }}</p>
-                        <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('مقالات', 'Articles', 'المقالات') }}</h2>
-                    </div>
-                    <a href="{{ route('articles.index', ['locale' => $locale]) }}" class="inline-flex h-10 min-h-0 w-fit shrink-0 self-start items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white px-4 py-0 text-xs font-bold leading-none text-brand-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 hover:shadow-md sm:self-end">
-                        {{ $label('مشاهده همه مقالات', 'View all articles', 'عرض جميع المقالات') }}
-                        <x-heroicon-o-arrow-left class="{{ $arrow }}" />
-                    </a>
-                </div>
-                <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($latestArticles as $article)
-                        @include('partials.article-card', ['article' => $article])
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
 @endsection
