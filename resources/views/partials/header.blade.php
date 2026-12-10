@@ -15,7 +15,7 @@
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
 @endphp
 
-<header x-data="{ open: false }" class="site-header sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
+<header x-data="{ open: false }" class="site-header sticky top-0 z-40 border-b border-[#E8D5BD] bg-[#FFF8EF]/95 backdrop-blur-xl">
     <div class="container-site flex min-h-[76px] items-center justify-between gap-5 py-3">
         <a href="{{ route('home', ['locale' => $locale]) }}" class="flex shrink-0 items-center gap-3" aria-label="{{ $siteName }}">
             <img src="{{ $logoUrl }}" alt="" class="h-11 w-11 object-contain">
