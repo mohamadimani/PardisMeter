@@ -1,0 +1,17 @@
+# Ignore everything by default (temp files, caches, non-media uploads)…
+*
+!.gitignore
+
+# …but let git descend into upload sub-folders (gallery, articles, settings, …)
+!*/
+
+# …and keep the uploaded media so it travels with the repository
+# (slider images, article/page/service images, site logo & favicon, etc.)
+!*.jpg
+!*.jpeg
+!*.png
+!*.webp
+!*.gif
+!*.svg
+!*.avif
+!*.ico

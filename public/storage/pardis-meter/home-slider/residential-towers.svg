@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Residential towers illustration</title><desc id="desc">Original blue-toned illustration of modern residential towers and landscaped grounds</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c9e5ff"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
+ <linearGradient id="tower" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#b8d2f4"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#70a8df"/><stop offset="1" stop-color="#24558d"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#d4e9df"/><stop offset="1" stop-color="#7fb49d"/></linearGradient>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<circle cx="970" cy="155" r="78" fill="#fff" opacity=".7"/>
+<g fill="#fff" opacity=".55"><ellipse cx="210" cy="170" rx="115" ry="28"/><ellipse cx="280" cy="155" rx="72" ry="35"/><ellipse cx="760" cy="245" rx="120" ry="24"/></g>
+<path d="M0 660Q260 600 500 650T1200 620V900H0Z" fill="url(#ground)"/>
+<path d="M0 735Q290 675 540 740T1200 710V900H0Z" fill="#6ea58f" opacity=".45"/>
+<g>
+ <path d="M145 720V275l205-70v515Z" fill="url(#tower)" stroke="#9dbbdf" stroke-width="7"/>
+ <path d="M350 720V160l245-82v642Z" fill="#f5f9ff" stroke="#a9c6e8" stroke-width="7"/>
+ <path d="M595 720V330l185-60v450Z" fill="#e4effc" stroke="#a9c6e8" stroke-width="7"/>
+ <path d="M780 720V390l140-43v373Z" fill="#f8fbff" stroke="#a9c6e8" stroke-width="7"/>
+ <g fill="url(#glass)" opacity=".95">
+  <path d="M177 315l145-48v55l-145 49zm0 105l145-48v55l-145 49zm0 105l145-48v55l-145 49zm0 105l145-48v55l-145 49z"/>
+  <path d="M387 210l170-57v58l-170 57zm0 105l170-57v58l-170 57zm0 105l170-57v58l-170 57zm0 105l170-57v58l-170 57zm0 105l170-57v58l-170 57z"/>
+  <path d="M625 365l125-40v54l-125 40zm0 100l125-40v54l-125 40zm0 100l125-40v54l-125 40z"/>
+  <path d="M805 426l90-28v50l-90 28zm0 95l90-28v50l-90 28zm0 95l90-28v50l-90 28z"/>
+ </g>
+ <g stroke="#fff" stroke-width="5" opacity=".8"><path d="M350 160v560M595 78v642M780 270v450"/></g>
+</g>
+<g fill="#2f735f"><circle cx="90" cy="755" r="56"/><circle cx="1030" cy="735" r="75"/><circle cx="1110" cy="765" r="52"/></g>
+<g fill="#6f9e83"><rect x="78" y="750" width="20" height="90"/><rect x="1020" y="730" width="24" height="115"/><rect x="1102" y="770" width="18" height="78"/></g>
+<path d="M0 835Q310 780 600 830T1200 820V900H0Z" fill="#477e6a" opacity=".4"/>
+</svg>
