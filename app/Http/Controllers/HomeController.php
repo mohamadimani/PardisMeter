@@ -145,6 +145,7 @@ class HomeController extends Controller
         // Live catalogue counts only; no hard-coded marketing figures.
         $projectStats = [
             'projects' => (clone $publishedProjects)->count(),
+            'active_projects' => (clone $publishedProjects)->where('investment_status', 'open')->count(),
             'units' => PropertyUnit::query()
                 ->where('is_listed', true)
                 ->whereHas('realEstateProject', fn ($query) => $query->published())
