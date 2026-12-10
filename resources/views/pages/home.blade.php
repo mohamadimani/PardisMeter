@@ -8,6 +8,7 @@
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
     $arrow = 'h-4 w-4 ' . ($rtl ? '' : 'rotate-180');
     $hasStats = ($projectStats['projects'] ?? 0) > 0;
+    $showcaseProject = $featuredProjects->first(fn ($project) => filled($project->cover_image));
     $latestArticles = \App\Models\Article::query()
         ->published()
         ->translatedIn()
@@ -283,45 +284,49 @@
     </section>
 
     {{-- Why Pardis Meter --}}
-    <section class="bg-[#FFFAF3] py-16 sm:py-20">
-        <div class="container-site grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16">
-            <div>
-                <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('چرا پردیس متر؟', 'WHY PARDIS METER', 'لماذا پردیس متر؟') }}</p>
-                <h2 class="mt-3 font-display text-3xl font-black leading-[1.6] text-slate-950 sm:text-4xl">{{ $label('اطلاعات پروژه، منظم و در دسترس.', 'Project information, organized and accessible.', 'معلومات المشروع، منظمة ومتاحة.') }}</h2>
-                <p class="mt-4 text-sm leading-8 text-slate-600">{{ $label('هدف این ویترین آن است که پیش از هر گفت‌وگو، تصویر روشن‌تری از پروژه، ساختمان و واحدهای معرفی‌شده داشته باشید.', 'This catalogue is designed to give you a clearer picture of each project, building and listed unit before you get in touch.', 'يهدف هذا الدليل إلى منحك صورة أوضح عن كل مشروع ومبنى ووحدة معروضة قبل التواصل معنا.') }}</p>
-                <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-brand-700">{{ $label('شروع بررسی پروژه‌ها', 'Start exploring', 'ابدأ الاستكشاف') }}<x-heroicon-o-arrow-left class="{{ $arrow }}" /></a>
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2">
-                @foreach ([
-                    [$label('مشخصات فنی', 'Key specifications', 'المواصفات الأساسية'), $label('نوع کاربری، موقعیت، متراژ و وضعیت ساخت هر پروژه را یک‌جا ببینید.', 'See the property type, location, area and construction status in one place.', 'اطّلع على نوع العقار والموقع والمساحة وحالة البناء في مكان واحد.'), 'clipboard'],
-                    [$label('تصاویر و گالری', 'Images and galleries', 'الصور والمعارض'), $label('تصاویر اصلی و گالری هر پروژه را در صفحه اختصاصی آن مرور کنید.', 'Browse cover images and project galleries on each dedicated page.', 'تصفح الصور الرئيسية ومعارض كل مشروع في صفحته الخاصة.'), 'photo'],
-                    [$label('اطلاعات واحدها', 'Unit information', 'معلومات الوحدات'), $label('متراژ، طبقه، تعداد اتاق و امکانات واحدهای معرفی‌شده را بررسی کنید.', 'Review area, floor, bedrooms and features of listed units.', 'راجع المساحة والطابق والغرف ومزايا الوحدات المعروضة.'), 'home'],
-                    [$label('پیگیری وضعیت ساخت', 'Construction status', 'حالة البناء'), $label('وضعیت ساخت و میزان پیشرفت ثبت‌شده پروژه را مشاهده کنید.', 'View the recorded construction status and progress of a project.', 'اطّلع على حالة البناء ونسبة التقدم المسجلة للمشروع.'), 'chart'],
-                ] as $feature)
-                    <article class="rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_8px_28px_rgba(15,23,42,.045)] transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_18px_40px_rgba(29,78,216,.09)]">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                            @if ($feature[2] === 'clipboard') <x-heroicon-o-clipboard-document-list class="h-6 w-6" />
-                            @elseif ($feature[2] === 'photo') <x-heroicon-o-photo class="h-6 w-6" />
-                            @elseif ($feature[2] === 'home') <x-heroicon-o-home-modern class="h-6 w-6" />
-                            @else <x-heroicon-o-chart-bar class="h-6 w-6" /> @endif
-                        </span>
-                        <h3 class="mt-5 text-base font-black text-slate-900">{{ $feature[0] }}</h3>
-                        <p class="mt-2 text-sm leading-7 text-slate-600">{{ $feature[1] }}</p>
-                    </article>
-                @endforeach
-            </div>
-            <div class="why-live-stats sm:col-span-2 lg:col-span-2">
-                <div class="why-live-stat">
-                    <strong data-count-up="{{ (int) ($projectStats['active_projects'] ?? 0) }}">{{ number_format($projectStats['active_projects'] ?? 0) }}</strong>
-                    <span>{{ $label('پروژه فعال', 'Active projects', 'مشاريع نشطة') }}</span>
+    <section class="bg-[#F7F9FC] py-12 sm:py-16">
+        <div class="container-site">
+            <div class="why-home-panel">
+                <div class="why-home-copy">
+                    <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('چرا پردیس متر؟', 'WHY PARDIS METER', 'لماذا پردیس متر؟') }}</p>
+                    <h2 class="mt-3 font-display text-2xl font-black leading-[1.7] text-slate-950 sm:text-3xl">{{ $label('انتخاب آگاهانه، با تصویر روشن از هر پروژه', 'Make informed choices with a clear view of every project', 'اختر بوعي مع صورة واضحة عن كل مشروع') }}</h2>
+                    <p class="mt-3 text-sm leading-8 text-slate-600">{{ $label('پیش از هر تصمیم، اطلاعات پروژه، مشخصات ساختمان و وضعیت واحدهای معرفی‌شده را یک‌جا ببینید؛ شفاف، قابل بررسی و در دسترس.', 'Explore project details, building information and listed units in one clear, accessible place before making a decision.', 'استكشف تفاصيل المشروع ومعلومات المبنى والوحدات المعروضة في مكان واحد واضح ومتاح قبل اتخاذ القرار.') }}</p>
+                    <ul class="why-home-benefits">
+                        <li><span>✓</span>{{ $label('اطلاعات و تصاویر اختصاصی هر پروژه', 'Dedicated information and images for every project', 'معلومات وصور مخصصة لكل مشروع') }}</li>
+                        <li><span>✓</span>{{ $label('بررسی متراژ، قیمت و وضعیت ساخت', 'Review area, pricing and construction status', 'مراجعة المساحة والأسعار وحالة البناء') }}</li>
+                        <li><span>✓</span>{{ $label('ثبت درخواست و پیگیری در پنل شخصی', 'Submit requests and follow them in your personal panel', 'تسجيل الطلبات ومتابعتها في لوحتك الشخصية') }}</li>
+                    </ul>
+                    <div class="why-home-stats">
+                        <div class="why-home-stat">
+                            <strong data-count-up="{{ (int) ($projectStats['active_projects'] ?? 0) }}">{{ number_format($projectStats['active_projects'] ?? 0) }}</strong>
+                            <span>{{ $label('پروژه فعال', 'Active projects', 'مشاريع نشطة') }}</span>
+                        </div>
+                        <div class="why-home-stat">
+                            <strong data-count-up="{{ (int) ($projectStats['projects'] ?? 0) }}">{{ number_format($projectStats['projects'] ?? 0) }}</strong>
+                            <span>{{ $label('پروژه منتشرشده', 'Published projects', 'مشاريع منشورة') }}</span>
+                        </div>
+                        <div class="why-home-stat">
+                            <strong data-count-up="{{ (int) ($liveVisitors ?? 0) }}">{{ number_format($liveVisitors ?? 0) }}</strong>
+                            <span>{{ $label('بازدید ۵ دقیقه اخیر', 'Visitors in the last 5 minutes', 'زوار آخر ٥ دقائق') }}</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="why-live-stat">
-                    <strong data-count-up="{{ (int) ($projectStats['units'] ?? 0) }}">{{ number_format($projectStats['units'] ?? 0) }}</strong>
-                    <span>{{ $label('واحد معرفی‌شده', 'Listed units', 'وحدات معروضة') }}</span>
-                </div>
-                <div class="why-live-stat">
-                    <strong data-count-up="{{ (int) ($liveVisitors ?? 0) }}">{{ number_format($liveVisitors ?? 0) }}</strong>
-                    <span>{{ $label('بازدیدکننده در ۵ دقیقه اخیر', 'Visitors in the last 5 minutes', 'زائرون خلال آخر ٥ دقائق') }}</span>
+                <div class="why-home-visual">
+                    @if ($showcaseProject)
+                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($showcaseProject->cover_image) }}"
+                             alt="{{ $showcaseProject->getTranslation('title', $locale) }}" loading="lazy">
+                    @else
+                        <div class="why-home-visual__fallback"><x-heroicon-o-building-office-2 class="h-20 w-20 text-white/80" /></div>
+                    @endif
+                    <div class="why-home-visual__shade"></div>
+                    <div class="why-home-visual__caption">
+                        <span>{{ $label('نگاهی به پروژه‌های پردیس متر', 'A closer look at Pardis Meter projects', 'نظرة أقرب على مشاريع پردیس متر') }}</span>
+                        @if ($showcaseProject)
+                            <strong>{{ $showcaseProject->getTranslation('title', $locale) }}</strong>
+                        @else
+                            <strong>{{ $label('فرصت‌های ملکی را بهتر بشناسید', 'Discover property opportunities', 'اكتشف الفرص العقارية') }}</strong>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
@@ -351,40 +356,116 @@
         </div>
     </section>
 
-    {{-- Latest articles --}}
-    @if ($latestArticles->isNotEmpty())
-        <section class="bg-[#FFFAF3] py-16 sm:py-20">
-            <div class="container-site">
-                <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-                    <div>
-                        <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('تازه‌ترین نوشته‌ها', 'LATEST ARTICLES', 'أحدث المقالات') }}</p>
-                        <h2 class="mt-3 font-display text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">{{ $label('مقالات', 'Articles', 'المقالات') }}</h2>
-                    </div>
-                    <a href="{{ route('articles.index', ['locale' => $locale]) }}" class="inline-flex h-10 min-h-0 w-fit shrink-0 self-start items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white px-4 py-0 text-xs font-bold leading-none text-brand-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 hover:shadow-md sm:self-end">
-                        {{ $label('مشاهده همه مقالات', 'View all articles', 'عرض جميع المقالات') }}
-                        <x-heroicon-o-arrow-left class="{{ $arrow }}" />
-                    </a>
-                </div>
-                <div class="home-rail-shell mt-9" data-home-rail>
-                    <div class="home-rail-controls">
-                        <span class="text-xs font-bold text-slate-500">{{ $label('۵ نوشته تازه', '5 latest articles', '٥ مقالات حديثة') }}</span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" data-rail-prev aria-label="{{ $label('نوشته قبلی', 'Previous articles', 'المقالات السابقة') }}" class="home-rail-arrow">‹</button>
-                            <button type="button" data-rail-next aria-label="{{ $label('نوشته بعدی', 'Next articles', 'المقالات التالية') }}" class="home-rail-arrow">›</button>
+    {{-- Latest articles and customer testimonials --}}
+    <section class="bg-[#F3F6FA] py-12 sm:py-16">
+        <div class="container-site">
+            <div class="home-community-layout">
+                <div class="home-community-articles">
+                    <div class="home-community-heading">
+                        <div>
+                            <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('تازه‌ترین نوشته‌ها', 'LATEST ARTICLES', 'أحدث المقالات') }}</p>
+                            <h2 class="mt-2 text-xl font-black text-slate-950 sm:text-2xl">{{ $label('آخرین اخبار و مقالات', 'News and articles', 'آخر الأخبار والمقالات') }}</h2>
                         </div>
+                        <a href="{{ route('articles.index', ['locale' => $locale]) }}" class="home-community-link">{{ $label('همه مقالات', 'All articles', 'كل المقالات') }} <x-heroicon-o-arrow-left class="{{ $arrow }}" /></a>
                     </div>
-                    <div class="home-rail-track home-article-rail" data-rail-track tabindex="0" aria-label="{{ $label('تازه‌ترین نوشته‌ها', 'Latest articles', 'أحدث المقالات') }}">
-                        @foreach ($latestArticles as $article)
-                            <div class="home-rail-item">
-                                @include('partials.article-card', ['article' => $article])
+                    @if ($latestArticles->isNotEmpty())
+                        <div class="home-rail-shell" data-home-rail>
+                            <div class="home-rail-controls">
+                                <span class="text-xs font-bold text-slate-500">{{ $label('۵ نوشته تازه؛ ۳ نمایش هم‌زمان', '5 latest; 3 visible at a time', '٥ مقالات؛ ٣ ظاهرة معاً') }}</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-rail-prev aria-label="{{ $label('نوشته‌های قبلی', 'Previous articles', 'المقالات السابقة') }}" class="home-rail-arrow">‹</button>
+                                    <button type="button" data-rail-next aria-label="{{ $label('نوشته‌های بعدی', 'Next articles', 'المقالات التالية') }}" class="home-rail-arrow">›</button>
+                                </div>
                             </div>
-                        @endforeach
+                            <div class="home-rail-track home-article-rail" data-rail-track tabindex="0" aria-label="{{ $label('تازه‌ترین نوشته‌ها', 'Latest articles', 'أحدث المقالات') }}">
+                                @foreach ($latestArticles as $article)
+                                    @php
+                                        $articleImage = $article->featured_image ? \Illuminate\Support\Facades\Storage::disk('public')->url($article->featured_image) : null;
+                                        $articleTitle = $article->getTranslation('title', $locale);
+                                    @endphp
+                                    <div class="home-rail-item">
+                                        <article class="home-article-mini">
+                                            <a href="{{ $article->getUrl($locale) }}" class="home-article-mini__image">
+                                                @if ($articleImage)
+                                                    <img src="{{ $articleImage }}" alt="{{ $article->getTranslation('featured_image_alt', $locale, false) ?: $articleTitle }}" loading="lazy">
+                                                @else
+                                                    <span><x-heroicon-o-newspaper class="h-9 w-9" /></span>
+                                                @endif
+                                            </a>
+                                            <div class="home-article-mini__body">
+                                                <time>{{ \App\Support\LocalizedDate::format($article->published_at) }}</time>
+                                                <h3><a href="{{ $article->getUrl($locale) }}">{{ $articleTitle }}</a></h3>
+                                                <a href="{{ $article->getUrl($locale) }}" class="home-article-mini__more">{{ $label('ادامه مطلب', 'Read more', 'اقرأ المزيد') }} <x-heroicon-o-arrow-left class="{{ $arrow }}" /></a>
+                                            </div>
+                                        </article>
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="home-rail-progress" aria-hidden="true"><span data-rail-progress></span></div>
+                        </div>
+                    @else
+                        <div class="home-community-empty">{{ $label('مقاله‌ای برای نمایش منتشر نشده است.', 'No articles have been published yet.', 'لا توجد مقالات منشورة للعرض بعد.') }}</div>
+                    @endif
+                </div>
+                <div class="home-community-testimonials">
+                    <div class="home-community-heading">
+                        <div>
+                            <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('تجربه همراهان ما', 'CLIENT STORIES', 'تجارب عملائنا') }}</p>
+                            <h2 class="mt-2 text-xl font-black text-slate-950 sm:text-2xl">{{ $label('نظرات مشتریان', 'Customer testimonials', 'آراء العملاء') }}</h2>
+                        </div>
+                        @if ($testimonials->count() > 1)
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-testimonial-prev class="home-rail-arrow" aria-label="{{ $label('نظر قبلی', 'Previous testimonial', 'الرأي السابق') }}">‹</button>
+                                <button type="button" data-testimonial-next class="home-rail-arrow" aria-label="{{ $label('نظر بعدی', 'Next testimonial', 'الرأي التالي') }}">›</button>
+                            </div>
+                        @endif
                     </div>
-                    <div class="home-rail-progress" aria-hidden="true"><span data-rail-progress></span></div>
+                    <div class="home-testimonial-panel" data-testimonial-slider>
+                        @forelse ($testimonials as $index => $testimonial)
+                            @php
+                                $testimonialQuote = $testimonial->getTranslation('quote', $locale, false)
+                                    ?: $testimonial->getTranslation('quote', config('locales.default', 'fa'), false);
+                                $testimonialRole = $testimonial->getTranslation('role', $locale, false);
+                                $rating = min(5, max(1, (int) $testimonial->rating));
+                            @endphp
+                            <article class="home-testimonial-slide {{ $index === 0 ? 'is-active' : '' }}" data-testimonial-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                                <div class="home-testimonial-quote-mark">“</div>
+                                <p class="home-testimonial-quote">{{ $testimonialQuote }}</p>
+                                <div class="home-testimonial-bottom">
+                                    <div class="home-testimonial-person">
+                                        <span class="home-testimonial-avatar">{{ mb_substr(trim($testimonial->name), 0, 1, 'UTF-8') }}</span>
+                                        <span>
+                                            <strong>{{ $testimonial->name }}</strong>
+                                            <small>{{ $testimonialRole ?: $label('همراه پردیس متر', 'Pardis Meter client', 'عميل پردیس متر') }}</small>
+                                        </span>
+                                    </div>
+                                    <div class="home-testimonial-stars" aria-label="{{ $rating }} / 5">
+                                        @for ($star = 1; $star <= 5; $star++)
+                                            <span class="{{ $star <= $rating ? 'is-filled' : '' }}">★</span>
+                                        @endfor
+                                    </div>
+                                </div>
+                            </article>
+                        @empty
+                            <div class="home-testimonial-empty">
+                                <span class="home-testimonial-avatar"><x-heroicon-o-chat-bubble-left-right class="h-6 w-6" /></span>
+                                <strong>{{ $label('هنوز نظری برای نمایش ثبت نشده است', 'No testimonials have been published yet', 'لم تُنشر آراء بعد') }}</strong>
+                                <p>{{ $label('به‌محض ثبت و فعال‌سازی دیدگاه‌های مشتریان، آن‌ها در همین بخش نمایش داده می‌شوند.', 'Approved customer feedback will appear here as soon as it is added.', 'ستظهر آراء العملاء المعتمدة هنا فور إضافتها.') }}</p>
+                            </div>
+                        @endforelse
+                    </div>
+                    @if ($testimonials->count() > 1)
+                        <div class="home-testimonial-dots" data-testimonial-dots>
+                            @foreach ($testimonials as $index => $testimonial)
+                                <button type="button" data-testimonial-dot="{{ $index }}" aria-label="{{ $label('نمایش نظر', 'Show testimonial', 'عرض الرأي') }} {{ $index + 1 }}" aria-current="{{ $index === 0 ? 'true' : 'false' }}"></button>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </div>
-        </section>
-    @endif
+        </div>
+    </section>
+
     {{-- Closing call to action --}}
     <section class="relative isolate overflow-hidden bg-[#0B132B] py-14 text-white sm:py-16">
         <div class="pointer-events-none absolute -top-24 right-0 -z-10 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>

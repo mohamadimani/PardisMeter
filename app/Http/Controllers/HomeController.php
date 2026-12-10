@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\GalleryImage;
 use App\Models\PropertyUnit;
 use App\Models\RealEstateProject;
+use App\Models\Testimonial;
 use App\Support\Analytics\Stats;
 use App\Support\Seo;
 use Illuminate\Support\Facades\Storage;
@@ -154,6 +155,16 @@ class HomeController extends Controller
             'completed' => (clone $publishedProjects)->where('status', 'completed')->count(),
         ];
 
+        $testimonials = \Illuminate\Support\Facades\Schema::hasTable('testimonials')
+            ? Testimonial::query()
+                ->where('is_active', true)
+                ->whereNotNull('quote')
+                ->orderBy('sort_order')
+                ->orderByDesc('created_at')
+                ->take(6)
+                ->get()
+            : collect();
+
         $seo = Seo::make()
             ->title(match ($locale) {
                 'ar' => 'پردیس متر | استكشف المشاريع العقارية',
@@ -168,6 +179,6 @@ class HomeController extends Controller
             ->type('website')
             ->alternatesForRoute('home');
 
-        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'homepageSlides', 'liveVisitors'));
+        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'homepageSlides', 'liveVisitors', 'testimonials'));
     }
 }
