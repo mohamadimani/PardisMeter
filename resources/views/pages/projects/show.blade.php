@@ -64,7 +64,7 @@
 @endphp
 
 @section('content')
-    <section class="bg-[#f7f9fc] pb-14 pt-8 sm:pb-20 sm:pt-10">
+    <section class="bg-[#FBF2E7] pb-14 pt-8 sm:pb-20 sm:pt-10">
         <div class="container-site">
             <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-800 hover:text-brand-600">
                 <x-heroicon-o-arrow-right class="h-4 w-4 {{ $rtl ? '' : 'rotate-180' }}" />
