@@ -5,42 +5,84 @@
     $isFa = $locale === 'fa';
     $isAr = $locale === 'ar';
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
+    $statusFilters = [
+        'all' => $label('همه پروژه‌ها', 'All projects', 'كل المشاريع'),
+        'open' => $label('در حال جذب سرمایه', 'Accepting investments', 'جارٍ استقبال الاستثمارات'),
+        'coming_soon' => $label('به‌زودی آغاز می‌شود', 'Coming soon', 'يبدأ قريباً'),
+        'closed' => $label('تکمیل ظرفیت سرمایه‌گذاری', 'Fully subscribed', 'اكتمل التمويل الاستثماري'),
+    ];
+    $sortOptions = [
+        'newest' => $label('جدیدترین', 'Newest', 'الأحدث'),
+        'price_low' => $label('کمترین قیمت', 'Lowest price', 'السعر الأقل'),
+        'price_high' => $label('بیشترین قیمت', 'Highest price', 'السعر الأعلى'),
+        'profit_high' => $label('بیشترین سود', 'Highest return', 'أعلى عائد'),
+    ];
 @endphp
 
 @section('content')
-    <section class="relative overflow-hidden bg-slate-950 text-white">
-        <div class="property-home-hero__grid pointer-events-none absolute inset-0 opacity-25" aria-hidden="true"></div>
-        <div class="container-site relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div class="max-w-3xl">
-                <a href="{{ route('home', ['locale' => $locale]) }}" class="text-sm font-bold text-brand-200 hover:text-white">
-                    {{ $label('صفحه اصلی', 'Home', 'الرئيسية') }}
-                </a>
-                <p class="mt-8 text-xs font-extrabold tracking-[.18em] text-brand-300">{{ $label('کاتالوگ املاک پردیس متر', 'PARDIS METER PROPERTY CATALOGUE', 'دليل عقارات پردیس متر') }}</p>
-                <h1 class="mt-4 text-3xl font-black leading-relaxed text-white sm:text-5xl">
-                    {{ $label('پروژه‌ها و ساختمان‌های ملکی', 'Property projects and buildings', 'المشاريع والمباني العقارية') }}
-                </h1>
-                <p class="mt-5 max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">
-                    {{ $label(
-                        'در این بخش، مشخصات پروژه‌های معرفی‌شده، تصاویر ساختمان‌ها و اطلاعات واحدهای منتخب را بررسی کنید.',
-                        'Explore published property projects, building images, and information about selected units.',
-                        'استكشف المشاريع العقارية المنشورة وصور المباني ومعلومات الوحدات المختارة.'
-                    ) }}
-                </p>
+    <section class="relative overflow-hidden bg-brand-950 text-white">
+        <div class="property-home-hero__grid pointer-events-none absolute inset-0 opacity-20" aria-hidden="true"></div>
+        <div class="container-site relative py-7 sm:py-9">
+            <a href="{{ route('home', ['locale' => $locale]) }}" class="text-xs font-bold text-brand-200 transition hover:text-white">
+                {{ $label('صفحه اصلی', 'Home', 'الرئيسية') }}
+            </a>
+            <div class="mt-3 flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-800/70 text-brand-100">
+                    <x-heroicon-o-building-office-2 class="h-5 w-5" />
+                </span>
+                <div>
+                    <p class="text-[10px] font-extrabold tracking-[.16em] text-brand-300">{{ $label('کاتالوگ املاک پردیس متر', 'PARDIS METER PROPERTY CATALOGUE', 'دليل عقارات پردیس متر') }}</p>
+                    <h1 class="mt-1 text-xl font-black leading-snug text-white sm:text-2xl">
+                        {{ $label('پروژه‌ها و ساختمان‌های ملکی', 'Property projects and buildings', 'المشاريع والمباني العقارية') }}
+                    </h1>
+                </div>
             </div>
-            <div class="hidden h-36 w-36 items-center justify-center border border-white/15 bg-white/5 text-brand-200 lg:flex">
-                <x-heroicon-o-building-office-2 class="h-16 w-16" />
-            </div>
+            <p class="mt-3 max-w-3xl text-xs leading-6 text-brand-100/80 sm:text-sm">
+                {{ $label(
+                    'مشخصات پروژه‌ها، تصاویر ساختمان‌ها و اطلاعات واحدهای منتخب را بررسی کنید.',
+                    'Explore project details, building images, and selected units.',
+                    'استكشف تفاصيل المشاريع وصور المباني والوحدات المختارة.'
+                ) }}
+            </p>
         </div>
     </section>
 
-    <section class="bg-[#FBF2E7] py-12 sm:py-16">
+    <section class="bg-[#FBF2E7] py-7 sm:py-10">
         <div class="container-site">
-            <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <p class="text-sm font-semibold text-slate-600">
                     {{ number_format($projects->count()) }}
-                    {{ $label('پروژه منتشرشده', 'published projects', 'مشاريع منشورة') }}
+                    {{ $label('پروژه', 'projects', 'مشاريع') }}
                 </p>
                 <p class="text-xs text-slate-500">{{ $label('برای مشاهده جزئیات، هر پروژه را انتخاب کنید.', 'Select a project to view its details.', 'اختر مشروعاً لعرض تفاصيله.') }}</p>
+            </div>
+
+            <div class="mb-7 rounded-2xl border border-brand-200/70 bg-white p-3 shadow-sm sm:p-4">
+                <div class="flex flex-wrap gap-2" aria-label="{{ $label('فیلتر وضعیت پروژه', 'Project status filters', 'مرشحات حالة المشروع') }}">
+                    @foreach ($statusFilters as $key => $filterLabel)
+                        <a href="{{ route('projects.index', array_filter(['locale' => $locale, 'status' => $key === 'all' ? null : $key, 'sort' => $sort === 'newest' ? null : $sort])) }}"
+                           @class([
+                               'inline-flex items-center rounded-full border px-3.5 py-2 text-xs font-bold transition sm:text-sm',
+                               'border-brand-700 bg-brand-700 text-white shadow-sm' => $status === $key,
+                               'border-brand-200 bg-brand-50 text-brand-900 hover:border-brand-400 hover:bg-brand-100' => $status !== $key,
+                           ])>
+                            {{ $filterLabel }}
+                        </a>
+                    @endforeach
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                    <label for="project-sort" class="text-xs font-bold text-slate-600">{{ $label('مرتب‌سازی بر اساس', 'Sort by', 'ترتيب حسب') }}</label>
+                    <form method="GET" action="{{ route('projects.index', ['locale' => $locale]) }}" class="flex items-center gap-2">
+                        @if ($status !== 'all')
+                            <input type="hidden" name="status" value="{{ $status }}">
+                        @endif
+                        <select id="project-sort" name="sort" onchange="this.form.submit()" class="min-w-40 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-bold text-brand-950 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
+                            @foreach ($sortOptions as $key => $optionLabel)
+                                <option value="{{ $key }}" @selected($sort === $key)>{{ $optionLabel }}</option>
+                            @endforeach
+                        </select>
+                    </form>
+                </div>
             </div>
 
             @if ($projects->isEmpty())
@@ -49,13 +91,13 @@
                         <x-heroicon-o-building-office-2 class="h-8 w-8" />
                     </div>
                     <h2 class="mt-6 text-xl font-black text-slate-900">
-                        {{ $label('هنوز پروژه‌ای برای معرفی منتشر نشده است', 'No projects have been published yet', 'لم يتم نشر أي مشروع بعد') }}
+                        {{ $label('پروژه‌ای با این فیلتر پیدا نشد', 'No projects match this filter', 'لا توجد مشاريع تطابق هذا المرشح') }}
                     </h2>
                     <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-600">
-                        {{ $label('پروژه‌ها پس از تکمیل مشخصات و تأیید اطلاعات در این صفحه قرار می‌گیرند.', 'Projects will appear here after their details are complete and approved.', 'ستظهر المشاريع هنا بعد استكمال بياناتها واعتمادها.') }}
+                        {{ $label('فیلتر دیگری را انتخاب کنید یا همه پروژه‌ها را ببینید.', 'Try another filter or view all projects.', 'جرّب مرشحاً آخر أو اعرض كل المشاريع.') }}
                     </p>
-                    <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-7 inline-flex bg-brand-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-800">
-                        {{ $label('ارتباط با پردیس متر', 'Contact Pardis Meter', 'تواصل مع پردیس متر') }}
+                    <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="mt-6 inline-flex rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-800">
+                        {{ $label('نمایش همه پروژه‌ها', 'Show all projects', 'عرض كل المشاريع') }}
                     </a>
                 </div>
             @else
