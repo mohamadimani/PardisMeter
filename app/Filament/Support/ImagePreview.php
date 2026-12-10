@@ -67,9 +67,9 @@ class ImagePreview
     {
         $state = $get($field);
 
-        if ($state === null || $state === '' || $state === []) {
-            $state = $record?->getAttribute($field);
-        }
+        // FileUpload is hydrated with the saved path on edit. Treat an empty
+        // state as an intentional clear, rather than resurrecting the old image
+        // from the model after the administrator removes it.
 
         $values = is_array($state) ? $state : [$state];
         $images = [];
