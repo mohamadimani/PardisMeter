@@ -10,13 +10,30 @@ class RealEstateController extends Controller
 {
     public function index(string $locale)
     {
-        $projects = RealEstateProject::query()
+        $status = request()->query('status', 'all');
+        $sort = request()->query('sort', 'newest');
+
+        $projectsQuery = RealEstateProject::query()
             ->published()
             ->translatedIn($locale)
-            ->withCount(['units as listed_units_count' => fn ($query) => $query->where('is_listed', true)])
-            ->orderBy('sort_order')
-            ->latest('updated_at')
-            ->get();
+            ->withCount(['units as listed_units_count' => fn ($query) => $query->where('is_listed', true)]);
+
+        if (in_array($status, ['open', 'coming_soon', 'closed'], true)) {
+            $projectsQuery->where('investment_status', $status);
+        } else {
+            $status = 'all';
+        }
+
+        match ($sort) {
+            'price_low' => $projectsQuery->orderByRaw('CASE WHEN base_price_per_meter IS NULL OR base_price_per_meter = 0 THEN 1 ELSE 0 END')->orderBy('base_price_per_meter'),
+            'price_high' => $projectsQuery->orderByRaw('CASE WHEN base_price_per_meter IS NULL OR base_price_per_meter = 0 THEN 1 ELSE 0 END')->orderByDesc('base_price_per_meter'),
+            'profit_high' => $projectsQuery
+                ->orderByRaw('CASE WHEN base_price_per_meter > 0 AND similar_area_price_per_meter IS NOT NULL THEN 0 ELSE 1 END')
+                ->orderByRaw('CASE WHEN base_price_per_meter > 0 AND similar_area_price_per_meter IS NOT NULL THEN ((similar_area_price_per_meter - base_price_per_meter) * 1.0 / base_price_per_meter) ELSE -1 END DESC'),
+            default => $projectsQuery->latest('created_at'),
+        };
+
+        $projects = $projectsQuery->get();
 
         $seo = Seo::make()
             ->title($locale === 'fa' ? 'پروژه‌های ملکی | پردیس متر' : ($locale === 'ar' ? 'المشاريع العقارية | پردیس متر' : 'Property Projects | Pardis Meter'))
@@ -27,7 +44,7 @@ class RealEstateController extends Controller
                     : 'Explore Pardis Meter property projects, building details, and listed units.'))
             ->alternatesForRoute('projects.index');
 
-        return view('pages.projects.index', compact('projects', 'seo'));
+        return view('pages.projects.index', compact('projects', 'seo', 'status', 'sort'));
     }
 
     public function show(string $locale, string $slug)
