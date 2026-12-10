@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\RealEstateProjectResource\Pages;
+use App\Filament\Support\ImagePreview;
 use App\Filament\Support\Upload;
 use App\Models\RealEstateProject;
 use Filament\Forms;
@@ -106,11 +107,15 @@ class RealEstateProjectResource extends Resource
                         ->disk('public')->visibility('public')
                         ->directory('real-estate/projects')
                         ->getUploadedFileNameForStorageUsing(Upload::normalizedName())
-                        ->imageEditor(),
+                        ->imageEditor()
+                        ->live(),
+                    ImagePreview::make('cover_image', 'پیش‌نمایش تصویر اصلی'),
                     Forms\Components\FileUpload::make('gallery')->label('گالری تصاویر پروژه')->image()
                         ->multiple()->reorderable()->disk('public')->visibility('public')->directory('real-estate/projects/gallery')
                         ->getUploadedFileNameForStorageUsing(Upload::normalizedName())
+                        ->live()
                         ->columnSpanFull(),
+                    ImagePreview::make('gallery', 'پیش‌نمایش تصاویر گالری'),
                 ])->columns(2),
 
             Forms\Components\Section::make('انتشار و سئو')
