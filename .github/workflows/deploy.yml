@@ -41,6 +41,26 @@ jobs:
           npm ci
           npm run build
 
+      # دامنه روی public_html است، نه public_html/public.
+      # فقط فایل‌های استاتیک را به ریشه انتشار کپی می‌کنیم؛
+      # index.php، .htaccess، .well-known و storage دست‌نخورده می‌مانند.
+      - name: 📤 Prepare public assets for cPanel document root
+        run: |
+          set -euo pipefail
+
+          for directory in build css fonts images js; do
+            if [ -d "public/${directory}" ]; then
+              mkdir -p "${directory}"
+              cp -a "public/${directory}/." "${directory}/"
+            fi
+          done
+
+          for file in favicon.ico icon-192.png offline.html sw.js; do
+            if [ -f "public/${file}" ]; then
+              cp -f "public/${file}" "./${file}"
+            fi
+          done
+
       - name: 📂 Sync files
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
