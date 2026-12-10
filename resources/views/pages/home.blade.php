@@ -19,25 +19,25 @@
 
 @section('content')
     {{-- Hero --}}
-    <section class="relative isolate overflow-hidden bg-brand-950 text-white">
+    <section class="relative isolate overflow-hidden bg-[#f4f7fb] text-slate-900">
         <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-            <div class="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-brand-600/30 blur-3xl"></div>
-            <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-brand-400/20 blur-3xl"></div>
-            <div class="absolute inset-0 bg-gradient-to-br from-brand-900 via-brand-950 to-slate-950 opacity-90"></div><div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-300/40 to-transparent"></div>
+            <div class="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-brand-200/60 blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-sky-200/70 blur-3xl"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-white via-brand-50/90 to-slate-100/90"></div><div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-300/70 to-transparent"></div>
         </div>
 
         <div class="container-site grid items-center gap-12 pt-12 {{ $hasStats ? 'pb-28' : 'pb-16' }} lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pt-20">
             <div>
-                <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur">
-                    <span class="h-2 w-2 rounded-full bg-brand-300"></span>
+                <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/85 px-4 py-2 text-xs font-bold text-brand-800 shadow-sm backdrop-blur">
+                    <span class="h-2 w-2 rounded-full bg-brand-500"></span>
                     {{ $label('پردیس متر | ویترین پروژه‌های ملکی', 'Pardis Meter | Property Project Showcase', 'پردیس متر | واجهة المشاريع العقارية') }}
                 </span>
 
-                <h1 class="mt-6 font-display text-3xl font-black leading-[1.7] text-white sm:text-4xl lg:text-5xl">
+                <h1 class="mt-6 font-display text-3xl font-black leading-[1.7] text-slate-950 sm:text-4xl lg:text-5xl">
                     {{ $label('سرمایه‌گذاری متری در ملک؛ از یک متر شروع کنید', 'Metre-by-metre property investment. Start from one square metre.', 'استثمار عقاري بالمتر. ابدأ من متر مربع واحد') }}
                 </h1>
 
-                <p class="mt-5 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
+                <p class="mt-5 max-w-xl text-sm leading-8 text-slate-600 sm:text-base">
                     {{ $label('پروژه را انتخاب کنید، متراژ یا مبلغ را محاسبه و درخواست ثبت کنید و در پنل شخصی‌تان پیگیری کنید. پرداخت پس از تکمیل بررسی‌های حقوقی و مالی فعال می‌شود.', 'Building specifications, units, images and construction status for each project, laid out clearly before you get in touch.', 'مواصفات المباني والوحدات والصور وحالة البناء لكل مشروع، في صفحة واضحة ومنظمة قبل أي تواصل.') }}
                 </p>
 
@@ -48,19 +48,19 @@
                         <x-heroicon-o-arrow-left class="{{ $arrow }}" />
                     </a>
                     <a href="{{ route('investor.panel', ['locale' => $locale]) }}"
-                       class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-extrabold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/15">
+                       class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-7 py-3.5 text-sm font-extrabold text-slate-700 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-brand-300 hover:bg-white hover:text-brand-800">
                         {{ $label('ورود به پنل سرمایه‌گذار', 'Investor panel', 'لوحة المستثمر') }}
                     </a>
                 </div>
 
-                <ul class="mt-9 flex flex-col gap-3 text-xs font-bold text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-sm">
+                <ul class="mt-9 flex flex-col gap-3 text-xs font-bold text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-sm">
                     @foreach ([
                         $label('محاسبه آنی متراژ و مبلغ', 'Instant area and amount calculation', 'حساب فوري للمساحة والمبلغ'),
                         $label('پنل شخصی و کد پیگیری', 'Personal panel and reference code', 'لوحة شخصية ورمز متابعة'),
                         $label('گفت‌وگو با تیم پردیس متر', 'Talk to the Pardis Meter team', 'تحدث مع فريق پردیس متر'),
                     ] as $trust)
                         <li class="flex items-center gap-2">
-                            <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-brand-300" />
+                            <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-brand-600" />
                             <span>{{ $trust }}</span>
                         </li>
                     @endforeach
@@ -68,7 +68,7 @@
             </div>
 
             <div class="relative">
-                <div class="overflow-hidden rounded-3xl bg-slate-900 shadow-2xl shadow-black/40 ring-1 ring-white/15">
+                <div class="overflow-hidden rounded-3xl border border-white/80 bg-slate-900 shadow-2xl shadow-slate-900/15 ring-1 ring-slate-200">
                     <div class="homepage-image-slider group relative h-[320px] overflow-hidden bg-slate-900 sm:h-[400px] lg:h-[460px]"
                          data-home-slider
                          role="region"
@@ -124,7 +124,7 @@
                 </div>
 
                 @if ($hasStats)
-                    <div class="absolute -bottom-6 start-5 hidden items-center gap-3 rounded-2xl border border-white/20 bg-white px-4 py-3 text-slate-900 shadow-xl sm:flex">
+                    <div class="absolute -bottom-6 start-5 hidden items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-xl sm:flex">
                         <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                             <x-heroicon-o-building-office-2 class="h-5 w-5" />
                         </span>
