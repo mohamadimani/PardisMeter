@@ -6,6 +6,12 @@ on:
       - master
   workflow_dispatch:
 
+# Serialize production deployments. Do not cancel an active FTP sync;
+# newer commits replace older pending deploys in this concurrency group.
+concurrency:
+  group: pardismeter-production-deploy
+  cancel-in-progress: false
+
 jobs:
   web-deploy:
     name: 🎉 Deploy
