@@ -126,9 +126,9 @@ class RealEstateProject extends Model
         $locale ??= app()->getLocale();
 
         $labels = [
-            'coming_soon' => ['fa' => 'به‌زودی', 'en' => 'Coming soon', 'ar' => 'قريباً'],
-            'open' => ['fa' => 'در حال سرمایه‌پذیری', 'en' => 'Open for investment', 'ar' => 'مفتوح للاستثمار'],
-            'closed' => ['fa' => 'سرمایه‌پذیری بسته است', 'en' => 'Investment closed', 'ar' => 'الاستثمار مغلق'],
+            'coming_soon' => ['fa' => 'به‌زودی آغاز می‌شود', 'en' => 'Coming soon', 'ar' => 'يبدأ قريباً'],
+            'open' => ['fa' => 'در حال جذب سرمایه', 'en' => 'Accepting investments', 'ar' => 'جارٍ استقبال الاستثمارات'],
+            'closed' => ['fa' => 'تکمیل ظرفیت سرمایه‌گذاری', 'en' => 'Investment fully subscribed', 'ar' => 'اكتمل التمويل الاستثماري'],
         ];
 
         return $labels[$this->investment_status][$locale] ?? $labels['closed'][$locale] ?? $labels['closed']['fa'];
