@@ -11,7 +11,7 @@
     $investBadgeClass = [
         'open' => 'bg-emerald-600 text-white',
         'coming_soon' => 'bg-amber-500 text-white',
-        'closed' => 'bg-slate-500/90 text-white',
+        'closed' => 'bg-brand-800 text-brand-100',
     ][$project->investment_status] ?? 'bg-slate-500/90 text-white';
 @endphp
 
@@ -30,13 +30,15 @@
             @endif
 
             <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/45 to-transparent"></div>
-            <span class="absolute start-4 top-4 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm {{ $investBadgeClass }}">
+            <span class="absolute right-4 top-4 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm {{ $investBadgeClass }}">
                 {{ $project->investmentStatusLabel($locale) }}
             </span>
             @if ($project->is_featured)
-                <span class="absolute end-4 top-4 bg-brand-700 px-3 py-1.5 text-xs font-bold text-white">
-                    {{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}
-                </span>
+                <div class="pointer-events-none absolute left-0 top-0 h-32 w-32 overflow-hidden" aria-label="{{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}">
+                    <span class="absolute left-[-2.65rem] top-6 flex w-40 -rotate-45 items-center justify-center bg-rose-600 px-2 py-2 text-[11px] font-black tracking-wide text-white shadow-lg ring-1 ring-white/25">
+                        {{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}
+                    </span>
+                </div>
             @endif
         </div>
     </a>
