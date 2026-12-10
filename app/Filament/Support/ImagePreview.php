@@ -1,13 +1,13 @@
 <?php
 
-namespace App\\Filament\\Support;
+namespace App\Filament\Support;
 
-use Filament\\Forms\\Components\\Placeholder;
-use Filament\\Forms\\Get;
-use Illuminate\\Database\\Eloquent\\Model;
-use Illuminate\\Support\\Facades\\Storage;
-use Illuminate\\Support\\HtmlString;
-use Livewire\\Features\\SupportFileUploads\\TemporaryUploadedFile;
+use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Get;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /**
  * Shows current and newly selected images beside a FileUpload field.
@@ -82,7 +82,7 @@ class ImagePreview
                         'url' => $url,
                         'name' => $value->getClientOriginalName(),
                     ];
-                } catch (\\Throwable) {
+                } catch (\Throwable) {
                     // A temporary preview may be unavailable on some disks.
                 }
 
