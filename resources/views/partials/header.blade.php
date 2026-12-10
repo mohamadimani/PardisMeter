@@ -9,7 +9,7 @@
     $isAr = $locale === 'ar';
     $siteName = SiteSettings::get('site_name', 'پردیس متر');
     $logoPath = SiteSettings::get('logo');
-    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : asset('images/pardis-meter-mark.svg');
+    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : null;
     $headerMenu = Menu::query()->where('key', 'header')->first();
     $headerItems = $headerMenu?->rootItems()->get() ?? collect();
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
@@ -18,7 +18,9 @@
 <header x-data="{ open: false }" class="site-header sticky top-0 z-40 border-b border-[#E8D5BD] bg-[#FFF8EF]/95 backdrop-blur-xl">
     <div class="container-site flex min-h-[76px] items-center justify-between gap-5 py-3">
         <a href="{{ route('home', ['locale' => $locale]) }}" class="flex shrink-0 items-center gap-3" aria-label="{{ $siteName }}">
-            <img src="{{ $logoUrl }}" alt="" class="h-11 w-11 object-contain">
+            @if (filled($logoUrl))
+                <img src="{{ $logoUrl }}" alt="" class="h-11 w-11 object-contain">
+            @endif
             <span class="flex flex-col">
                 <strong class="text-lg font-black leading-6 tracking-tight text-slate-950">{{ $siteName }}</strong>
                 <span class="mt-0.5 text-[10px] font-semibold tracking-wide text-slate-400">{{ $label('معرفی پروژه‌های ملکی', 'PROPERTY PROJECTS', 'المشاريع العقارية') }}</span>
