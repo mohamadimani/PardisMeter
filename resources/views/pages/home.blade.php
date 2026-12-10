@@ -13,7 +13,7 @@
         ->translatedIn()
         ->with('category')
         ->latest('published_at')
-        ->take(6)
+        ->take(5)
         ->get();
 @endphp
 
@@ -170,7 +170,7 @@
                                 @else <x-heroicon-o-check-circle class="h-5 w-5" /> @endif
                             </span>
                             <span class="min-w-0">
-                                <strong class="block text-2xl font-black leading-7 text-slate-950">{{ number_format($stat[0]) }}</strong>
+                                <strong class="block text-2xl font-black leading-7 text-slate-950" data-count-up="{{ (int) $stat[0] }}">{{ number_format($stat[0]) }}</strong>
                                 <span class="mt-0.5 block text-[11px] font-bold leading-5 text-slate-500 sm:text-xs">{{ $stat[1] }}</span>
                             </span>
                         </div>
@@ -252,10 +252,22 @@
                 </a>
             </div>
             @if ($featuredProjects->isNotEmpty())
-                <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($featuredProjects as $project)
-                        @include('partials.property-project-card', ['project' => $project, 'locale' => $locale])
-                    @endforeach
+                <div class="home-rail-shell mt-9" data-home-rail>
+                    <div class="home-rail-controls">
+                        <span class="text-xs font-bold text-slate-500">{{ $label('۶ پروژه منتخب', '6 selected projects', '٦ مشاريع مختارة') }}</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-rail-prev aria-label="{{ $label('پروژه قبلی', 'Previous projects', 'المشاريع السابقة') }}" class="home-rail-arrow">‹</button>
+                            <button type="button" data-rail-next aria-label="{{ $label('پروژه بعدی', 'Next projects', 'المشاريع التالية') }}" class="home-rail-arrow">›</button>
+                        </div>
+                    </div>
+                    <div class="home-rail-track home-project-rail" data-rail-track tabindex="0" aria-label="{{ $label('پروژه‌های منتخب', 'Selected projects', 'المشاريع المختارة') }}">
+                        @foreach ($featuredProjects as $project)
+                            <div class="home-rail-item">
+                                @include('partials.property-project-card', ['project' => $project, 'locale' => $locale])
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="home-rail-progress" aria-hidden="true"><span data-rail-progress></span></div>
                 </div>
             @else
                 <div class="mt-9 grid gap-5 rounded-2xl border border-dashed border-slate-300 bg-white p-8 sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
@@ -298,6 +310,20 @@
                     </article>
                 @endforeach
             </div>
+            <div class="why-live-stats sm:col-span-2 lg:col-span-2">
+                <div class="why-live-stat">
+                    <strong data-count-up="{{ (int) ($projectStats['projects'] ?? 0) }}">{{ number_format($projectStats['projects'] ?? 0) }}</strong>
+                    <span>{{ $label('پروژه منتشرشده', 'Published projects', 'مشاريع منشورة') }}</span>
+                </div>
+                <div class="why-live-stat">
+                    <strong data-count-up="{{ (int) ($projectStats['units'] ?? 0) }}">{{ number_format($projectStats['units'] ?? 0) }}</strong>
+                    <span>{{ $label('واحد معرفی‌شده', 'Listed units', 'وحدات معروضة') }}</span>
+                </div>
+                <div class="why-live-stat">
+                    <strong data-count-up="{{ (int) ($liveVisitors ?? 0) }}">{{ number_format($liveVisitors ?? 0) }}</strong>
+                    <span>{{ $label('بازدیدکننده در ۵ دقیقه اخیر', 'Visitors in the last 5 minutes', 'زائرون خلال آخر ٥ دقائق') }}</span>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -339,10 +365,22 @@
                         <x-heroicon-o-arrow-left class="{{ $arrow }}" />
                     </a>
                 </div>
-                <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($latestArticles as $article)
-                        @include('partials.article-card', ['article' => $article])
-                    @endforeach
+                <div class="home-rail-shell mt-9" data-home-rail>
+                    <div class="home-rail-controls">
+                        <span class="text-xs font-bold text-slate-500">{{ $label('۵ نوشته تازه', '5 latest articles', '٥ مقالات حديثة') }}</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-rail-prev aria-label="{{ $label('نوشته قبلی', 'Previous articles', 'المقالات السابقة') }}" class="home-rail-arrow">‹</button>
+                            <button type="button" data-rail-next aria-label="{{ $label('نوشته بعدی', 'Next articles', 'المقالات التالية') }}" class="home-rail-arrow">›</button>
+                        </div>
+                    </div>
+                    <div class="home-rail-track home-article-rail" data-rail-track tabindex="0" aria-label="{{ $label('تازه‌ترین نوشته‌ها', 'Latest articles', 'أحدث المقالات') }}">
+                        @foreach ($latestArticles as $article)
+                            <div class="home-rail-item">
+                                @include('partials.article-card', ['article' => $article])
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="home-rail-progress" aria-hidden="true"><span data-rail-progress></span></div>
                 </div>
             </div>
         </section>
