@@ -36,7 +36,7 @@
                 @endforeach
             </div>
             <a href="{{ route('investor.panel', ['locale' => $locale]) }}" class="inline-flex items-center gap-2 rounded-lg border border-brand-200 px-4 py-3 text-sm font-extrabold text-brand-700 transition hover:bg-brand-50">
-                {{ $label('پنل سرمایه‌گذار', 'Investor panel', 'لوحة المستثمر') }}
+                {{ $label('ورود / ثبت‌نام', 'Login / Register', 'تسجيل الدخول / إنشاء حساب') }}
             </a>
             <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm shadow-brand-600/20 transition hover:bg-brand-700">
                 {{ $label('مشاهده پروژه‌ها', 'Explore projects', 'استكشف المشاريع') }}
@@ -55,7 +55,7 @@
                 <a href="{{ $item->resolveUrl($locale) }}" target="{{ $item->target }}" class="border-b border-slate-100 px-2 py-3.5 text-sm font-bold text-slate-700 transition hover:text-brand-700">{{ $item->displayLabel($locale) }}</a>
             @endforeach
             <div class="flex items-center justify-between gap-3 px-2 pt-4">
-                <a href="{{ route('investor.panel', ['locale' => $locale]) }}" class="rounded-md border border-brand-200 px-3 py-2 text-xs font-extrabold text-brand-700">{{ $label('پنل سرمایه‌گذار', 'Investor panel', 'لوحة المستثمر') }}</a>
+                <a href="{{ route('investor.panel', ['locale' => $locale]) }}" class="rounded-md border border-brand-200 px-3 py-2 text-xs font-extrabold text-brand-700">{{ $label('ورود / ثبت‌نام', 'Login / Register', 'تسجيل الدخول / إنشاء حساب') }}</a>
                 <div class="flex items-center gap-2">
                     @foreach (Locales::others($locale) as $code => $info)
                         <a href="{{ route('home', ['locale' => $code]) }}" class="rounded-md border border-slate-200 px-3 py-2 text-xs font-extrabold text-slate-500">{{ strtoupper($code) }}</a>
