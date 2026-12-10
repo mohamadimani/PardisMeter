@@ -124,7 +124,7 @@ const initCounters = () => {
 };
 
 const initScrollReveals = () => {
-    if (reducedMotion || !('IntersectionObserver' in window)) return;
+    if (reducedMotion || !('IntersectionObserver' in window) || !document.querySelector('[data-home-slider]')) return;
     const sections = Array.from(document.querySelectorAll('main > section'));
     sections.forEach((section) => section.setAttribute('data-home-reveal', ''));
     document.documentElement.classList.add('home-motion-ready');
