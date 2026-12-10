@@ -51,7 +51,7 @@ jobs:
           # پوشه‌ی مقصد نسبت به ریشه‌ی حساب FTP؛ حساب FTP را روی ریشه‌ی سایت بسازید
           server-dir: ./
           # Safe preview: list the exact delta before the corrective deploy.
-          dry-run: true
+          dry-run: false
           # .gitignore پوشه‌های storage آپلود می‌شوند تا خود پوشه‌ها روی سرور ساخته شوند؛
           # .htaccess ریشه دسترسی وب به همه‌ی فایل‌های نقطه‌دار را می‌بندد
           exclude: |
