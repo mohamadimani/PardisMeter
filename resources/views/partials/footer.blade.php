@@ -16,7 +16,6 @@
     $phone = SiteSettings::get('contact_phone');
     $email = SiteSettings::get('contact_email');
     $address = SiteSettings::get('contact_address');
-    $copyright = SiteSettings::get('copyright_text') ?: ('© ' . date('Y') . ' ' . $siteName);
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
 @endphp
 
@@ -66,7 +65,7 @@
     </div>
     <div class="border-t border-white/10 py-5">
         <div class="container-site flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-            <span>{{ $copyright }}</span>
+            <span>طراحی شده با عشق ❤️ در <a href="https://bamboweb.ir/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#F4D6B0] transition hover:text-white">بامبو وب</a></span>
             <span>{{ $label('معرفی پروژه‌های ملکی', 'Property project catalogue', 'دليل المشاريع العقارية') }}</span>
         </div>
     </div>
