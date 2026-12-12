@@ -25,17 +25,16 @@
                 </div>
             @endif
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-slate-950/10"></div>
-            <span class="home-project-card__type">{{ $project->propertyTypeLabel($locale) }}</span>
-            <span class="absolute bottom-3 right-3 rounded-full px-3 py-1 text-[10px] font-bold shadow-sm {{ $investBadgeClass }}">{{ $project->investmentStatusLabel($locale) }}</span>
+            <span class="home-project-card__status {{ $investBadgeClass }}">{{ $project->investmentStatusLabel($locale) }}</span>
             @if ($project->is_featured)
-                <span class="absolute left-3 top-3 rounded-full bg-rose-600 px-3 py-1 text-[10px] font-black text-white shadow-lg">{{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}</span>
+                <span class="home-project-card__ribbon" aria-label="{{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}"><span>{{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}</span></span>
             @endif
         </div>
     </a>
     <div class="home-project-card__body">
-        <h3 class="home-project-card__title"><a href="{{ $project->getUrl($locale) }}">{{ $title }}</a></h3>
+        <h3 class="home-project-card__title"><a href="{{ $project->getUrl($locale) }}">{{ $title }}</a> <span class="home-project-card__kind">({{ $project->propertyTypeLabel($locale) }})</span></h3>
         @if ($location)
-            <p class="home-project-card__location"><x-heroicon-o-map-pin class="h-4 w-4" />{{ $location }}</p>
+            <p class="home-project-card__location"><x-heroicon-o-map-pin class="h-4 w-4" />{{ $location }}@if (($project->listed_units_count ?? 0) > 0) <span class="opacity-60">·</span> {{ \App\Support\Digits::localize($project->listed_units_count) }} {{ $label('واحد', 'units', 'وحدة') }}@endif</p>
         @endif
         <div class="home-project-card__progress">
             <div class="home-project-card__progress-label">
@@ -44,26 +43,23 @@
             </div>
             <div class="home-project-card__progress-track"><span style="width: {{ $progress }}%"></span></div>
         </div>
-        <div class="home-project-card__details">
-            @if ($project->isInvestmentOpen())
-                <div>
-                    <span>{{ $label('قیمت هر مترمربع', 'Price per m²', 'سعر المتر المربع') }}</span>
-                    <strong>{{ \App\Support\Digits::localize(number_format($project->base_price_per_meter)) }} {{ $label('تومان', 'Toman', 'تومان') }}</strong>
-                </div>
-            @elseif ($project->built_area)
-                <div>
+        <div class="home-project-card__foot">
+            <div class="home-project-card__price">
+                @if ($project->isInvestmentOpen())
+                    <span>{{ $label('قیمت هر مترمربع از', 'Price per m² from', 'سعر المتر المربع من') }}</span>
+                    <strong>{{ \App\Support\Digits::localize(number_format($project->base_price_per_meter)) }} <small>{{ $label('تومان', 'Toman', 'تومان') }}</small></strong>
+                @elseif ($project->built_area)
                     <span>{{ $label('زیربنای کل', 'Total built area', 'المساحة المبنية') }}</span>
-                    <strong>{{ \App\Support\Digits::localize(number_format((float) $project->built_area)) }} {{ $label('مترمربع', 'm²', 'م²') }}</strong>
-                </div>
-            @endif
-            <div>
-                <span>{{ $label('واحدهای معرفی‌شده', 'Listed units', 'الوحدات المعروضة') }}</span>
-                <strong>{{ \App\Support\Digits::localize(number_format($project->listed_units_count ?? 0)) }}</strong>
+                    <strong>{{ \App\Support\Digits::localize(number_format((float) $project->built_area)) }} <small>{{ $label('مترمربع', 'm²', 'م²') }}</small></strong>
+                @else
+                    <span>{{ $label('واحدهای معرفی‌شده', 'Listed units', 'الوحدات المعروضة') }}</span>
+                    <strong>{{ \App\Support\Digits::localize(number_format($project->listed_units_count ?? 0)) }}</strong>
+                @endif
             </div>
+            <a href="{{ $project->getUrl($locale) }}" class="home-project-card__button">
+                {{ $label('مشاهده جزئیات', 'View details', 'عرض التفاصيل') }}
+                <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
+            </a>
         </div>
-        <a href="{{ $project->getUrl($locale) }}" class="home-project-card__button">
-            {{ $label('مشاهده جزئیات پروژه', 'View project details', 'عرض تفاصيل المشروع') }}
-            <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
-        </a>
     </div>
 </article>
