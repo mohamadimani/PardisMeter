@@ -57,6 +57,22 @@ class HomepageSliderTest extends TestCase
             ->assertDontSee('main-inactive.jpg');
     }
 
+    public function test_homepage_prefers_the_image_uploaded_for_the_why_pardis_meter_section(): void
+    {
+        Storage::fake('public');
+
+        $path = 'site-content/why-pardis-meter/custom-image.jpg';
+        Storage::disk('public')->put($path, 'test image');
+
+        \App\Support\SiteSettings::set('why_pardis_meter_image', $path, 'content');
+
+        $response = $this->get('/fa');
+
+        $response->assertOk()
+            ->assertSee(Storage::disk('public')->url($path), false)
+            ->assertSee('چرا پردیس متر؟');
+    }
+
     private function makeSlide(string $path, int $order, bool $active, string $collection): GalleryImage
     {
         $image = new GalleryImage();
