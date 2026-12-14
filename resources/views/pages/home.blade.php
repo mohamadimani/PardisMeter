@@ -47,8 +47,7 @@
                          class="absolute inset-0 h-full w-full object-cover"
                          onerror="this.onerror=null;this.src='{{ asset('images/homepage-slider-fallback.svg') }}';"
                          @if ($isFirstSlide) fetchpriority="high" @else loading="lazy" @endif>
-                    <div class="absolute inset-0 bg-gradient-to-l from-[#07142f]/90 via-[#07142f]/60 to-[#07142f]/5"></div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#07142f]/70 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-l from-[#07142f]/70 via-[#07142f]/40 to-[#07142f]/3"></div>
 
                     <figcaption class="absolute inset-0 z-10 flex items-center pb-16">
                         <div class="container-site">
