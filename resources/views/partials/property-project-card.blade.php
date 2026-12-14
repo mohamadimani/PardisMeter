@@ -24,7 +24,7 @@
                     <div class="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/40 bg-white/15 text-white backdrop-blur-sm"><x-heroicon-o-building-office-2 class="h-10 w-10" /></div>
                 </div>
             @endif
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-slate-950/10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07142f]/70 via-[#07142f]/40 to-[#07142f]/3"></div>
             <span class="home-project-card__status {{ $investBadgeClass }}">{{ $project->investmentStatusLabel($locale) }}</span>
             @if ($project->is_featured)
                 <span class="home-project-card__ribbon" aria-label="{{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}"><span>{{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}</span></span>
