@@ -197,9 +197,13 @@
 
     {{-- Why Pardis Meter: figures on the start side, copy in the middle, photo fading in behind the copy --}}
     @php
-        $whyPhoto = file_exists(public_path('images/why-pardis-meter.jpg'))
-            ? asset('images/why-pardis-meter.jpg')
-            : ($showcaseProject ? \Illuminate\Support\Facades\Storage::disk('public')->url($showcaseProject->cover_image) : null);
+        $whyUploadedImage = \App\Support\SiteSettings::get('why_pardis_meter_image');
+        $whyStorage = \Illuminate\Support\Facades\Storage::disk('public');
+        $whyPhoto = filled($whyUploadedImage) && $whyStorage->exists($whyUploadedImage)
+            ? $whyStorage->url($whyUploadedImage)
+            : (file_exists(public_path('images/why-pardis-meter.jpg'))
+                ? asset('images/why-pardis-meter.jpg')
+                : ($showcaseProject ? $whyStorage->url($showcaseProject->cover_image) : null));
     @endphp
     <section class="bg-white py-3 sm:py-4">
         <div class="container-site">
