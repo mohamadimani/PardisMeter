@@ -29,6 +29,7 @@ class AdminPermissions
 
         'gallery' => ['گالری تصاویر', 'محتوا', [Resources\GalleryImageResource::class]],
         'menus' => ['منوها', 'محتوا', [Resources\MenuResource::class]],
+        'why_pardis_meter' => ['چرا پردیس متر؟', 'محتوا', [Pages\WhyPardisMeter::class]],
 
 
         'analytics' => ['گزارش بازدید', 'گزارش‌ها', [Pages\Analytics::class, Resources\VisitResource::class]],
@@ -51,7 +52,7 @@ class AdminPermissions
     /** Ready-made sets for the user form, so common roles are one click. */
     public const PRESETS = [
         'writer' => ['نویسنده‌ی محتوا', ['articles', 'categories', 'tags', 'gallery']],
-        'content' => ['مدیر محتوا', ['articles', 'categories', 'tags', 'pages', 'gallery', 'menus']],
+        'content' => ['مدیر محتوا', ['articles', 'categories', 'tags', 'pages', 'gallery', 'menus', 'why_pardis_meter']],
         'sales' => ['پشتیبان ارتباط با مخاطبان', ['contact_messages']],
     ];
 
