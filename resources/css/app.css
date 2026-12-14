@@ -709,7 +709,7 @@
 .why-home-visual > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms ease; }
 .why-home-panel:hover .why-home-visual > img { transform: scale(1.035); }
 .why-home-visual__fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 70% 22%, rgb(245 196 81 / .5), transparent 25%), linear-gradient(140deg, #3a506b, #0b2548); }
-.why-home-visual__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(5 20 42 / .82), transparent 72%); }
+.why-home-visual__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgb(7 20 47 / .70), rgb(7 20 47 / .40), rgb(7 20 47 / .03)); }
 .why-home-visual__caption { position: absolute; inset-inline: 1.3rem; bottom: 1.3rem; display: flex; flex-direction: column; gap: .25rem; color: white; }
 .why-home-visual__caption span { color: #f8d77f; font-size: .72rem; font-weight: 800; }
 .why-home-visual__caption strong { font-size: 1.15rem; font-weight: 950; }
