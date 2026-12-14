@@ -10,7 +10,7 @@
     $isAr = $locale === 'ar';
     $siteName = SiteSettings::get('site_name', 'پردیس متر');
     $logoPath = SiteSettings::get('logo');
-    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : asset('images/pardis-meter-mark.svg');
+    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : null; // no logo uploaded in the admin => show only the site name
     $headerMenu = Menu::query()->where('key', 'header')->first();
     $headerItems = $headerMenu?->rootItems()->get() ?? collect();
     $headerPhone = SiteSettings::get('contact_phone');
@@ -22,7 +22,7 @@
 <header x-data="{ open: false }" class="pm-header">
     <div class="container-site pm-header__inner">
         <a href="{{ route('home', ['locale' => $locale]) }}" class="pm-header__brand flex shrink-0 items-center gap-3" aria-label="{{ $siteName }}">
-            <img src="{{ $logoUrl }}" alt="" class="h-11 w-11 object-contain">
+            @if ($logoUrl)<img src="{{ $logoUrl }}" alt="" class="h-11 w-11 object-contain">@endif
             <span class="flex flex-col leading-none">
                 <strong class="text-lg font-black tracking-tight">{{ $siteName }}</strong>
                 <small class="mt-1.5 hidden text-[10px] font-bold sm:block">{{ $label('فروش و سرمایه‌گذاری ملکی', 'Property sales & investment', 'بيع العقارات والاستثمار') }}</small>

@@ -155,7 +155,7 @@
     </section>
 
     {{-- Featured projects --}}
-    <section id="projects" class="bg-white py-10 sm:py-14">
+    <section id="projects" class="bg-white pb-6 pt-10 sm:pb-8 sm:pt-14">
         <div class="container-site">
             <div class="relative text-center">
                 <h2 class="pm-section-title">{{ $label('پروژه‌های ویژه', 'Featured projects', 'مشاريع مميزة') }} {{ $siteName }}</h2>
@@ -202,7 +202,7 @@
             ? asset('images/why-pardis-meter.jpg')
             : ($showcaseProject ? \Illuminate\Support\Facades\Storage::disk('public')->url($showcaseProject->cover_image) : null);
     @endphp
-    <section class="bg-white py-10 sm:py-14">
+    <section class="bg-white py-3 sm:py-4">
         <div class="container-site">
             <div class="pm-why">
                 <div class="pm-why__photo" aria-hidden="true">
@@ -245,51 +245,37 @@
     </section>
 
     {{-- Latest articles and customer testimonials --}}
-    <section class="bg-white py-12 sm:py-16">
+    <section class="bg-white pb-10 pt-8 sm:pb-12 sm:pt-10">
         <div class="container-site">
             <div class="home-community-layout">
                 <div class="home-community-articles">
                     <div class="home-community-heading">
                         <div>
-                            <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('تازه‌ترین نوشته‌ها', 'LATEST ARTICLES', 'أحدث المقالات') }}</p>
-                            <h2 class="mt-2 text-xl font-black text-slate-950 sm:text-2xl">{{ $label('آخرین اخبار و مقالات', 'News and articles', 'آخر الأخبار والمقالات') }}</h2>
+                            <h2 class="text-lg font-black text-slate-950 sm:text-xl">{{ $label('آخرین اخبار و مقالات', 'News and articles', 'آخر الأخبار والمقالات') }}</h2>
                         </div>
                         <a href="{{ route('articles.index', ['locale' => $locale]) }}" class="home-community-link">{{ $label('همه مقالات', 'All articles', 'كل المقالات') }} <x-heroicon-o-arrow-left class="{{ $arrow }}" /></a>
                     </div>
                     @if ($latestArticles->isNotEmpty())
-                        <div class="home-rail-shell" data-home-rail>
-                            <div class="home-rail-controls">
-                                <span class="text-xs font-bold text-slate-500">{{ $label('۵ نوشته تازه؛ ۳ نمایش هم‌زمان', '5 latest; 3 visible at a time', '٥ مقالات؛ ٣ ظاهرة معاً') }}</span>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" data-rail-prev aria-label="{{ $label('نوشته‌های قبلی', 'Previous articles', 'المقالات السابقة') }}" class="home-rail-arrow">‹</button>
-                                    <button type="button" data-rail-next aria-label="{{ $label('نوشته‌های بعدی', 'Next articles', 'المقالات التالية') }}" class="home-rail-arrow">›</button>
-                                </div>
-                            </div>
-                            <div class="home-rail-track home-article-rail" data-rail-track tabindex="0" aria-label="{{ $label('تازه‌ترین نوشته‌ها', 'Latest articles', 'أحدث المقالات') }}">
-                                @foreach ($latestArticles as $article)
-                                    @php
-                                        $articleImage = $article->featured_image ? \Illuminate\Support\Facades\Storage::disk('public')->url($article->featured_image) : null;
-                                        $articleTitle = $article->getTranslation('title', $locale);
-                                    @endphp
-                                    <div class="home-rail-item">
-                                        <article class="home-article-mini">
-                                            <a href="{{ $article->getUrl($locale) }}" class="home-article-mini__image">
-                                                @if ($articleImage)
-                                                    <img src="{{ $articleImage }}" alt="{{ $article->getTranslation('featured_image_alt', $locale, false) ?: $articleTitle }}" loading="lazy">
-                                                @else
-                                                    <span><x-heroicon-o-newspaper class="h-9 w-9" /></span>
-                                                @endif
-                                            </a>
-                                            <div class="home-article-mini__body">
-                                                <time>{{ \App\Support\LocalizedDate::format($article->published_at) }}</time>
-                                                <h3><a href="{{ $article->getUrl($locale) }}">{{ $articleTitle }}</a></h3>
-                                                <a href="{{ $article->getUrl($locale) }}" class="home-article-mini__more">{{ $label('ادامه مطلب', 'Read more', 'اقرأ المزيد') }} <x-heroicon-o-arrow-left class="{{ $arrow }}" /></a>
-                                            </div>
-                                        </article>
+                        <div class="home-article-grid">
+                            @foreach ($latestArticles->take(3) as $article)
+                                @php
+                                    $articleImage = $article->featured_image ? \Illuminate\Support\Facades\Storage::disk('public')->url($article->featured_image) : null;
+                                    $articleTitle = $article->getTranslation('title', $locale);
+                                @endphp
+                                <article class="home-article-mini">
+                                    <a href="{{ $article->getUrl($locale) }}" class="home-article-mini__image" tabindex="-1" aria-hidden="true">
+                                        @if ($articleImage)
+                                            <img src="{{ $articleImage }}" alt="" loading="lazy">
+                                        @else
+                                            <span><x-heroicon-o-newspaper class="h-8 w-8" /></span>
+                                        @endif
+                                    </a>
+                                    <div class="home-article-mini__body">
+                                        <h3><a href="{{ $article->getUrl($locale) }}">{{ $articleTitle }}</a></h3>
+                                        <time>{{ \App\Support\LocalizedDate::format($article->published_at) }}</time>
                                     </div>
-                                @endforeach
-                            </div>
-                            <div class="home-rail-progress" aria-hidden="true"><span data-rail-progress></span></div>
+                                </article>
+                            @endforeach
                         </div>
                     @else
                         <div class="home-community-empty">{{ $label('مقاله‌ای برای نمایش منتشر نشده است.', 'No articles have been published yet.', 'لا توجد مقالات منشورة للعرض بعد.') }}</div>
@@ -298,8 +284,7 @@
                 <div class="home-community-testimonials">
                     <div class="home-community-heading">
                         <div>
-                            <p class="text-xs font-black tracking-[.16em] text-brand-700">{{ $label('تجربه همراهان ما', 'CLIENT STORIES', 'تجارب عملائنا') }}</p>
-                            <h2 class="mt-2 text-xl font-black text-slate-950 sm:text-2xl">{{ $label('نظرات مشتریان', 'Customer testimonials', 'آراء العملاء') }}</h2>
+                            <h2 class="text-lg font-black text-slate-950 sm:text-xl">{{ $label('نظرات مشتریان', 'Customer testimonials', 'آراء العملاء') }}</h2>
                         </div>
                         @if ($testimonials->count() > 1)
                             <div class="flex items-center gap-2">

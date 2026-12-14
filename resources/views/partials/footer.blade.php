@@ -9,7 +9,7 @@
     $isAr = $locale === 'ar';
     $siteName = SiteSettings::get('site_name', 'پردیس متر');
     $logoPath = SiteSettings::get('logo');
-    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : asset('images/pardis-meter-mark.svg');
+    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : null; // no logo uploaded in the admin => show only the site name
     $footerMenu = Menu::query()->where('key', 'footer')->first();
     $footerItems = $footerMenu?->rootItems()->get() ?? collect();
     $socialLinks = SocialLink::query()->active()->orderBy('sort_order')->get();
@@ -25,7 +25,7 @@
         <div>
             <h2 class="mb-5">{{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}</h2>
             <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center gap-3">
-                <img src="{{ $logoUrl }}" alt="" class="h-12 w-12 object-contain">
+                @if ($logoUrl)<img src="{{ $logoUrl }}" alt="" class="h-12 w-12 object-contain">@endif
                 <span class="text-xl font-black text-white">{{ $siteName }}</span>
             </a>
             <div class="mt-5 space-y-3.5 text-sm">
