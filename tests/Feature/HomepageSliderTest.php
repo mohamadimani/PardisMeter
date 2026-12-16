@@ -24,8 +24,7 @@ class HomepageSliderTest extends TestCase
 
         $response->assertOk()
             ->assertSee('h-[310px] sm:h-[350px] lg:h-[410px]', false)
-            ->assertSee('object-contain', false)
-            ->assertSee('blur-lg', false)
+            ->assertSee('object-cover object-center', false)
             ->assertSee('data-home-slider')
             ->assertSee('data-home-slider-prev')
             ->assertSee('data-home-slider-next')
