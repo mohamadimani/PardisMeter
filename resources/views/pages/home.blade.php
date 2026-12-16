@@ -133,7 +133,7 @@
     @endif
 
     {{-- Feature strip: only things the site actually does --}}
-    <section class="bg-white py-6 sm:py-8">
+    <section class="bg-white pb-0 pt-6 sm:pb-0 sm:pt-8">
         <div class="container-site">
             <div class="pm-features grid grid-cols-2 gap-y-6 px-3 py-6 text-center sm:px-6 md:grid-cols-3 lg:grid-cols-5">
                 @foreach ([
@@ -159,7 +159,7 @@
     </section>
 
     {{-- Featured projects --}}
-    <section id="projects" class="bg-white pb-6 pt-10 sm:pb-8 sm:pt-14">
+    <section id="projects" class="bg-white pb-6 pt-3 sm:pb-8 sm:pt-3.5">
         <div class="container-site">
             <div class="relative text-center">
                 <h2 class="pm-section-title">{{ $label('پروژه‌های ویژه', 'Featured projects', 'مشاريع مميزة') }} {{ $siteName }}</h2>
@@ -170,7 +170,7 @@
                 </a>
             </div>
             @if ($featuredProjects->isNotEmpty())
-                <div class="home-rail-shell mt-9" data-home-rail>
+                <div class="home-rail-shell mt-4" data-home-rail>
                     <div class="home-rail-controls">
                         <span class="text-xs font-bold text-slate-500">{{ $label('۶ پروژه منتخب', '6 selected projects', '٦ مشاريع مختارة') }}</span>
                         <div class="flex items-center gap-2">
@@ -188,7 +188,7 @@
                     <div class="home-rail-progress" aria-hidden="true"><span data-rail-progress></span></div>
                 </div>
             @else
-                <div class="mt-9 grid gap-5 rounded-2xl border border-dashed border-slate-300 bg-white p-8 sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
+                <div class="mt-4 grid gap-5 rounded-2xl border border-dashed border-slate-300 bg-white p-8 sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
                     <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-700"><x-heroicon-o-building-office-2 class="h-8 w-8" /></div>
                     <div>
                         <h3 class="text-lg font-black text-slate-900">{{ $label('پروژه‌ها در حال آماده‌سازی هستند', 'Projects are being prepared', 'المشاريع قيد الإعداد') }}</h3>
