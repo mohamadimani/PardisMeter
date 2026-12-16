@@ -347,6 +347,8 @@
         </div>
     </section>
 
+    {{-- بخش «در کنار شما هستیم» موقتاً طبق درخواست غیرفعال شده؛ برای بازگرداندن، شرط false را به true تغییر بده. --}}
+    @if (false)
     {{-- Closing call to action --}}
     <section class="relative isolate overflow-hidden bg-gradient-to-l from-[#0a1d45] to-[#07142f] py-12 text-white sm:py-14">
         <div class="pointer-events-none absolute -top-24 right-0 -z-10 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
@@ -363,6 +365,9 @@
         </div>
     </section>
 
+    @endif
+    {{-- بخش «پرسش‌های متداول» موقتاً طبق درخواست غیرفعال شده؛ برای بازگرداندن، شرط false را به true تغییر بده. --}}
+    @if (false)
     {{-- FAQ --}}
     <section class="bg-[#f3f7fd] py-14 sm:py-18">
         <div class="container-site grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
@@ -389,5 +394,6 @@
             </div>
         </div>
     </section>
+    @endif
 
 @endsection
