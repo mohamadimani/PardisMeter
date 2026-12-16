@@ -74,10 +74,10 @@ class HomeController extends Controller
                 ]);
         }
 
-        // Always render a proper multi-slide carousel, even before any
-        // photos are uploaded or assigned in the admin panel.
-        $fallbackSlides = collect([
-            [
+        // Preserve the exact number of available images. Only use one branded
+        // placeholder when no slider, gallery, or project-cover image exists.
+        if ($homepageSlides->isEmpty()) {
+            $homepageSlides->push([
                 'url' => asset('images/homepage-slider-fallback.svg'),
                 'alt' => match ($locale) {
                     'ar' => 'مشاريع پردیس متر العقارية',
@@ -94,51 +94,7 @@ class HomeController extends Controller
                     'en' => 'Clearer information. Better choices.',
                     default => 'اطلاعات روشن‌تر، انتخاب آگاهانه‌تر',
                 },
-            ],
-            [
-                'url' => asset('images/homepage-slider-fallback-02.svg'),
-                'alt' => match ($locale) {
-                    'ar' => 'مجمعات سكنية حديثة',
-                    'en' => 'Modern residential communities',
-                    default => 'مجتمع‌های مسکونی مدرن',
-                },
-                'title' => match ($locale) {
-                    'ar' => 'مساحات تناسب أسلوب حياتك',
-                    'en' => 'Spaces made for living',
-                    default => 'فضاهایی برای بهتر زندگی کردن',
-                },
-                'caption' => match ($locale) {
-                    'ar' => 'تعرّف على المباني والوحدات وتفاصيل كل مشروع',
-                    'en' => 'Explore buildings, units and project details',
-                    default => 'ساختمان‌ها، واحدها و جزئیات هر پروژه را بررسی کنید',
-                },
-            ],
-            [
-                'url' => asset('images/homepage-slider-fallback-03.svg'),
-                'alt' => match ($locale) {
-                    'ar' => 'تصميم معماري معاصر',
-                    'en' => 'Contemporary architecture',
-                    default => 'معماری معاصر',
-                },
-                'title' => match ($locale) {
-                    'ar' => 'كل مشروع، بصورة أوضح',
-                    'en' => 'Every project, clearly presented',
-                    default => 'هر پروژه، شفاف و دقیق',
-                },
-                'caption' => match ($locale) {
-                    'ar' => 'قارن المعلومات واتخذ قرارك بثقة أكبر',
-                    'en' => 'Compare project information with confidence',
-                    default => 'اطلاعات پروژه‌ها را مقایسه کنید و آگاهانه‌تر تصمیم بگیرید',
-                },
-            ],
-        ]);
-
-        foreach ($fallbackSlides as $fallbackSlide) {
-            if ($homepageSlides->count() >= 3) {
-                break;
-            }
-
-            $homepageSlides->push($fallbackSlide);
+            ]);
         }
 
         $homepageSlides = $homepageSlides->values();

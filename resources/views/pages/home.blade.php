@@ -20,12 +20,15 @@
 @endphp
 
 @section('content')
+    @php
+        $hasMultipleHomepageSlides = $homepageSlides->count() > 1;
+    @endphp
     {{-- Hero: full-width slider, text over the image (design mockup) --}}
     <section class="pm-hero relative isolate bg-[#07142f]">
         <div class="homepage-image-slider group relative h-[310px] overflow-hidden bg-[#07142f] sm:h-[350px] lg:h-[410px]"
-             data-home-slider
+             @if ($hasMultipleHomepageSlides) data-home-slider @endif
              role="region"
-             aria-roledescription="carousel"
+             @if ($hasMultipleHomepageSlides) aria-roledescription="carousel" @endif
              aria-label="{{ $label('اسلایدر پروژه‌های پردیس متر', 'Pardis Meter project slider', 'عارض مشاريع پردیس متر') }}"
              tabindex="0">
             @foreach ($homepageSlides as $index => $slide)
@@ -39,7 +42,7 @@
                         : (filled($slide['caption']) ? $slide['caption'] : '');
                     $headTag = $isFirstSlide ? 'h1' : 'p';
                 @endphp
-                <figure class="absolute inset-0 transition-opacity duration-700 ease-in-out {{ $isFirstSlide ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
+                <figure class="absolute inset-0 {{ $hasMultipleHomepageSlides ? 'transition-opacity duration-700 ease-in-out' : '' }} {{ $isFirstSlide ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
                         data-home-slide="{{ $index }}"
                         aria-hidden="{{ $isFirstSlide ? 'false' : 'true' }}">
                     <img src="{{ $slide['url'] }}"
@@ -84,17 +87,19 @@
                 </div>
             </div>
 
-            <button type="button" data-home-slider-prev aria-label="{{ $label('اسلاید قبلی', 'Previous slide', 'الشريحة السابقة') }}" class="pm-hero-arrow start-3 hidden sm:flex sm:start-5">{{ $rtl ? '›' : '‹' }}</button>
-            <button type="button" data-home-slider-next aria-label="{{ $label('اسلاید بعدی', 'Next slide', 'الشريحة التالية') }}" class="pm-hero-arrow end-3 hidden sm:flex sm:end-5">{{ $rtl ? '‹' : '›' }}</button>
+            @if ($hasMultipleHomepageSlides)
+                <button type="button" data-home-slider-prev aria-label="{{ $label('اسلاید قبلی', 'Previous slide', 'الشريحة السابقة') }}" class="pm-hero-arrow start-3 hidden sm:flex sm:start-5">{{ $rtl ? '›' : '‹' }}</button>
+                <button type="button" data-home-slider-next aria-label="{{ $label('اسلاید بعدی', 'Next slide', 'الشريحة التالية') }}" class="pm-hero-arrow end-3 hidden sm:flex sm:end-5">{{ $rtl ? '‹' : '›' }}</button>
 
-            <div class="absolute inset-x-0 bottom-14 z-20 flex justify-center gap-2" data-home-slider-dots>
-                @foreach ($homepageSlides as $index => $slide)
-                    <button type="button" data-home-slider-dot="{{ $index }}"
-                            aria-label="{{ $label('نمایش اسلاید', 'Show slide', 'عرض الشريحة') }} {{ $index + 1 }}"
-                            aria-current="{{ $index === 0 ? 'true' : 'false' }}"
-                            class="h-2.5 rounded-full transition-all {{ $index === 0 ? 'w-7 bg-[#f5b83d]' : 'w-2.5 bg-white/60' }}"></button>
-                @endforeach
-            </div>
+                <div class="absolute inset-x-0 bottom-14 z-20 flex justify-center gap-2" data-home-slider-dots>
+                    @foreach ($homepageSlides as $index => $slide)
+                        <button type="button" data-home-slider-dot="{{ $index }}"
+                                aria-label="{{ $label('نمایش اسلاید', 'Show slide', 'عرض الشريحة') }} {{ $index + 1 }}"
+                                aria-current="{{ $index === 0 ? 'true' : 'false' }}"
+                                class="h-2.5 rounded-full transition-all {{ $index === 0 ? 'w-7 bg-[#f5b83d]' : 'w-2.5 bg-white/60' }}"></button>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
 

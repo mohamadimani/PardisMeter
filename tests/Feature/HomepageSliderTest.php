@@ -30,6 +30,8 @@ class HomepageSliderTest extends TestCase
             ->assertSee('data-home-slider-next')
             ->assertSee('first.jpg')
             ->assertSee('second.jpg')
+            ->assertDontSee('homepage-slider-fallback-02.svg')
+            ->assertDontSee('homepage-slider-fallback-03.svg')
             ->assertDontSee('inactive.jpg')
             ->assertDontSee('not-a-slide.jpg');
 
@@ -73,6 +75,53 @@ class HomepageSliderTest extends TestCase
         $response->assertOk()
             ->assertSee(Storage::disk('public')->url($path), false)
             ->assertSee('چرا پردیس متر؟');
+    }
+
+    public function test_homepage_displays_one_uploaded_image_as_a_static_hero_without_carousel_controls(): void
+    {
+        Storage::fake('public');
+
+        $this->makeSlide('gallery/only-slide.jpg', 1, true, 'slider');
+
+        $html = $this->get('/fa')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, 'data-home-slide='));
+        $this->assertStringNotContainsString('data-home-slider=', $html);
+        $this->assertStringNotContainsString('data-home-slider-prev', $html);
+        $this->assertStringNotContainsString('data-home-slider-next', $html);
+        $this->assertStringNotContainsString('data-home-slider-dot', $html);
+        $this->assertStringContainsString('only-slide.jpg', $html);
+    }
+
+    public function test_homepage_displays_exactly_four_uploaded_slider_images_without_adding_fallback_slides(): void
+    {
+        Storage::fake('public');
+
+        $this->makeSlide('gallery/slide-one.jpg', 1, true, 'slider');
+        $this->makeSlide('gallery/slide-two.jpg', 2, true, 'slider');
+        $this->makeSlide('gallery/slide-three.jpg', 3, true, 'slider');
+        $this->makeSlide('gallery/slide-four.jpg', 4, true, 'slider');
+
+        $html = $this->get('/fa')->assertOk()->getContent();
+
+        $this->assertSame(4, substr_count($html, 'data-home-slide='));
+        $this->assertSame(4, substr_count($html, 'data-home-slider-dot='));
+        $this->assertStringContainsString('data-home-slider-prev', $html);
+        $this->assertStringContainsString('data-home-slider-next', $html);
+        $this->assertStringNotContainsString('homepage-slider-fallback-02.svg', $html);
+        $this->assertStringNotContainsString('homepage-slider-fallback-03.svg', $html);
+    }
+
+    public function test_homepage_uses_only_one_static_fallback_when_no_images_are_available(): void
+    {
+        Storage::fake('public');
+
+        $html = $this->get('/fa')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, 'data-home-slide='));
+        $this->assertStringNotContainsString('data-home-slider=', $html);
+        $this->assertStringNotContainsString('data-home-slider-prev', $html);
+        $this->assertStringNotContainsString('data-home-slider-next', $html);
     }
 
     private function makeSlide(string $path, int $order, bool $active, string $collection): GalleryImage
