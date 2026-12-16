@@ -42,9 +42,16 @@
                 <figure class="absolute inset-0 transition-opacity duration-700 ease-in-out {{ $isFirstSlide ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
                         data-home-slide="{{ $index }}"
                         aria-hidden="{{ $isFirstSlide ? 'false' : 'true' }}">
+                    <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+                        <img src="{{ $slide['url'] }}"
+                             alt=""
+                             class="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-lg"
+                             onerror="this.onerror=null;this.src='{{ asset('images/homepage-slider-fallback.svg') }}';"
+                             @if ($isFirstSlide) fetchpriority="high" @else loading="lazy" @endif>
+                    </div>
                     <img src="{{ $slide['url'] }}"
                          alt="{{ $slide['alt'] ?: $label('پروژه‌های ملکی پردیس متر', 'Pardis Meter property projects', 'مشاريع پردیس متر العقارية') }}"
-                         class="absolute inset-0 h-full w-full object-cover"
+                         class="absolute inset-y-0 {{ $rtl ? 'left-0' : 'right-0' }} h-full w-auto max-w-full object-contain"
                          onerror="this.onerror=null;this.src='{{ asset('images/homepage-slider-fallback.svg') }}';"
                          @if ($isFirstSlide) fetchpriority="high" @else loading="lazy" @endif>
                     <div class="absolute inset-0 bg-gradient-to-l from-[#07142f]/70 via-[#07142f]/40 to-[#07142f]/3"></div>
