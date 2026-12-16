@@ -43,6 +43,19 @@ class PropertyCatalogueTest extends TestCase
             ->assertDontSee('102');
     }
 
+    public function test_project_type_is_displayed_in_a_yellow_image_badge_on_homepage_and_catalogue(): void
+    {
+        $this->makeProject('residential-badge-project', 'ساختمان نشان مسکونی', true);
+
+        foreach (['/fa', '/fa/projects'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+
+            $this->assertStringContainsString('bg-[#f5b83d]', $html);
+            $this->assertStringContainsString('مسکونی', $html);
+            $this->assertStringNotContainsString('home-project-card__kind', $html);
+        }
+    }
+
     private function makeProject(string $slug, string $title, bool $published): RealEstateProject
     {
         $project = new RealEstateProject();
