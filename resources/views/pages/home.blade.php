@@ -161,42 +161,52 @@
     {{-- Featured projects --}}
     <section id="projects" class="bg-white pb-6 pt-3 sm:pb-8 sm:pt-3.5">
         <div class="container-site">
-            <div class="relative text-center">
-                <h2 class="pm-section-title">{{ $label('پروژه‌های ویژه', 'Featured projects', 'مشاريع مميزة') }} {{ $siteName }}</h2>
-                <p class="pm-section-sub mt-1">{{ $label('مشخصات هر پروژه را بررسی کنید و برای اطلاعات بیشتر وارد صفحه اختصاصی آن شوید.', 'Review each project and open its page for more information.', 'راجع تفاصيل كل مشروع وافتح صفحته لمزيد من المعلومات.') }}</p>
-                <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="pm-pill-link mt-4 sm:absolute sm:end-0 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2">
-                    {{ $label('مشاهده همه پروژه‌ها', 'View all projects', 'عرض جميع المشاريع') }}
-                    <x-heroicon-o-arrow-left class="{{ $arrow }}" />
-                </a>
-            </div>
-            @if ($featuredProjects->isNotEmpty())
-                <div class="home-rail-shell mt-4" data-home-rail>
-                    <div class="home-rail-controls">
-                        <span class="text-xs font-bold text-slate-500">{{ $label('۶ پروژه منتخب', '6 selected projects', '٦ مشاريع مختارة') }}</span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" data-rail-prev aria-label="{{ $label('پروژه قبلی', 'Previous projects', 'المشاريع السابقة') }}" class="home-rail-arrow">‹</button>
-                            <button type="button" data-rail-next aria-label="{{ $label('پروژه بعدی', 'Next projects', 'المشاريع التالية') }}" class="home-rail-arrow">›</button>
+            <div class="home-rail-shell" @if ($featuredProjects->count() > 1) data-home-rail @endif>
+                <div class="grid grid-cols-2 items-center gap-x-3 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-y-0" dir="ltr">
+                    <div class="order-2 flex items-center justify-start sm:order-1">
+                        @if ($featuredProjects->count() > 1)
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-rail-prev aria-label="{{ $label('پروژه قبلی', 'Previous projects', 'المشاريع السابقة') }}" class="home-rail-arrow">‹</button>
+                                <button type="button" data-rail-next aria-label="{{ $label('پروژه بعدی', 'Next projects', 'المشاريع التالية') }}" class="home-rail-arrow">›</button>
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="col-span-2 order-1 text-center sm:col-span-1 sm:order-2" dir="{{ $rtl ? 'rtl' : 'ltr' }}">
+                        <h2 class="pm-section-title">{{ $label('پروژه‌های ویژه', 'Featured projects', 'مشاريع مميزة') }} {{ $siteName }}</h2>
+                        <p class="pm-section-sub mt-1">{{ $label('مشخصات هر پروژه را بررسی کنید و برای اطلاعات بیشتر وارد صفحه اختصاصی آن شوید.', 'Review each project and open its page for more information.', 'راجع تفاصيل كل مشروع وافتح صفحته لمزيد من المعلومات.') }}</p>
+                    </div>
+
+                    <div class="order-3 flex justify-end">
+                        <a href="{{ route('projects.index', ['locale' => $locale]) }}" class="pm-pill-link whitespace-nowrap" dir="{{ $rtl ? 'rtl' : 'ltr' }}">
+                            {{ $label('مشاهده همه پروژه‌ها', 'View all projects', 'عرض جميع المشاريع') }}
+                            <x-heroicon-o-arrow-left class="{{ $arrow }}" />
+                        </a>
+                    </div>
+                </div>
+
+                @if ($featuredProjects->isNotEmpty())
+                    <div class="mt-4">
+                        <div class="home-rail-track home-project-rail" data-rail-track tabindex="0" aria-label="{{ $label('پروژه‌های منتخب', 'Selected projects', 'المشاريع المختارة') }}">
+                            @foreach ($featuredProjects as $project)
+                                <div class="home-rail-item">
+                                    @include('partials.property-project-card', ['project' => $project, 'locale' => $locale])
+                                </div>
+                            @endforeach
+                        </div>
+                        <div class="home-rail-progress" aria-hidden="true"><span data-rail-progress></span></div>
+                    </div>
+                @else
+                    <div class="mt-4 grid gap-5 rounded-2xl border border-dashed border-slate-300 bg-white p-8 sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
+                        <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-700"><x-heroicon-o-building-office-2 class="h-8 w-8" /></div>
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">{{ $label('پروژه‌ها در حال آماده‌سازی هستند', 'Projects are being prepared', 'المشاريع قيد الإعداد') }}</h3>
+                            <p class="mt-2 text-sm leading-8 text-slate-600">{{ $label('به‌محض تکمیل و تأیید اطلاعات، پروژه‌ها در همین بخش نمایش داده می‌شوند. برای دریافت اطلاعات بیشتر با ما در ارتباط باشید.', 'Projects will appear here once their information is complete and approved. Contact us for further information.', 'ستظهر المشاريع هنا بعد استكمال معلوماتها واعتمادها. تواصل معنا لمزيد من المعلومات.') }}</p>
+                            <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-4 inline-flex text-sm font-extrabold text-brand-700 hover:underline">{{ $label('ارتباط با پردیس متر', 'Contact Pardis Meter', 'تواصل مع پردیس متر') }}</a>
                         </div>
                     </div>
-                    <div class="home-rail-track home-project-rail" data-rail-track tabindex="0" aria-label="{{ $label('پروژه‌های منتخب', 'Selected projects', 'المشاريع المختارة') }}">
-                        @foreach ($featuredProjects as $project)
-                            <div class="home-rail-item">
-                                @include('partials.property-project-card', ['project' => $project, 'locale' => $locale])
-                            </div>
-                        @endforeach
-                    </div>
-                    <div class="home-rail-progress" aria-hidden="true"><span data-rail-progress></span></div>
-                </div>
-            @else
-                <div class="mt-4 grid gap-5 rounded-2xl border border-dashed border-slate-300 bg-white p-8 sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
-                    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-700"><x-heroicon-o-building-office-2 class="h-8 w-8" /></div>
-                    <div>
-                        <h3 class="text-lg font-black text-slate-900">{{ $label('پروژه‌ها در حال آماده‌سازی هستند', 'Projects are being prepared', 'المشاريع قيد الإعداد') }}</h3>
-                        <p class="mt-2 text-sm leading-8 text-slate-600">{{ $label('به‌محض تکمیل و تأیید اطلاعات، پروژه‌ها در همین بخش نمایش داده می‌شوند. برای دریافت اطلاعات بیشتر با ما در ارتباط باشید.', 'Projects will appear here once their information is complete and approved. Contact us for further information.', 'ستظهر المشاريع هنا بعد استكمال معلوماتها واعتمادها. تواصل معنا لمزيد من المعلومات.') }}</p>
-                        <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-4 inline-flex text-sm font-extrabold text-brand-700 hover:underline">{{ $label('ارتباط با پردیس متر', 'Contact Pardis Meter', 'تواصل مع پردیس متر') }}</a>
-                    </div>
-                </div>
-            @endif
+                @endif
+            </div>
         </div>
     </section>
 
