@@ -23,6 +23,7 @@ class HomepageSliderTest extends TestCase
         $response = $this->get('/fa');
 
         $response->assertOk()
+            ->assertSee('h-[310px] sm:h-[350px] lg:h-[410px]', false)
             ->assertSee('data-home-slider')
             ->assertSee('data-home-slider-prev')
             ->assertSee('data-home-slider-next')

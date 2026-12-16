@@ -22,7 +22,7 @@
 @section('content')
     {{-- Hero: full-width slider, text over the image (design mockup) --}}
     <section class="pm-hero relative isolate bg-[#07142f]">
-        <div class="homepage-image-slider group relative h-[460px] overflow-hidden bg-[#07142f] sm:h-[500px] lg:h-[560px]"
+        <div class="homepage-image-slider group relative h-[310px] overflow-hidden bg-[#07142f] sm:h-[350px] lg:h-[410px]"
              data-home-slider
              role="region"
              aria-roledescription="carousel"
