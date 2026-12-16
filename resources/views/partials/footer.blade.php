@@ -36,9 +36,11 @@
                     <p class="text-white/60">{{ $label('اطلاعات تماس پس از تکمیل در این بخش درج می‌شود.', 'Contact information will be added here when available.', 'ستضاف معلومات التواصل هنا عند توفرها.') }}</p>
                 @endif
             </div>
+            {{-- معرفی کوتاه فوتر فعلاً طبق درخواست مخفی است؛ در صورت نیاز همین متن را از کامنت خارج کنید.
             <p class="mt-5 max-w-sm text-xs leading-7 text-white/60">
                 {{ SiteSettings::get('footer_about') ?: $label('معرفی و بررسی پروژه‌های ملکی با دسترسی روشن به مشخصات ساختمان‌ها و واحدهای معرفی‌شده.', 'Explore property projects with clear access to building and unit information.', 'استكشف المشاريع العقارية مع وصول واضح إلى معلومات المباني والوحدات المعروضة.') }}
             </p>
+            --}}
         </div>
 
         {{-- Services: real pages of the site --}}
