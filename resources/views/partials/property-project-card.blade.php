@@ -19,10 +19,13 @@
                     <div class="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/40 bg-white/15 text-white backdrop-blur-sm"><x-heroicon-o-building-office-2 class="h-10 w-10" /></div>
                 </div>
             @endif
+            <span class="absolute left-3 top-3 z-10 inline-flex items-center rounded-full bg-[#f5b83d] px-3 py-1.5 text-[11px] font-black leading-none text-[#14213d] shadow-md">
+                {{ $project->propertyTypeLabel($locale) }}
+            </span>
         </div>
     </a>
     <div class="home-project-card__body">
-        <h3 class="home-project-card__title"><a href="{{ $project->getUrl($locale) }}">{{ $title }}</a> <span class="home-project-card__kind">({{ $project->propertyTypeLabel($locale) }})</span></h3>
+        <h3 class="home-project-card__title"><a href="{{ $project->getUrl($locale) }}">{{ $title }}</a></h3>
         @if ($location)
             <p class="home-project-card__location"><x-heroicon-o-map-pin class="h-4 w-4" />{{ $location }}@if (($project->listed_units_count ?? 0) > 0) <span class="opacity-60">·</span> {{ \App\Support\Digits::localize($project->listed_units_count) }} {{ $label('واحد', 'units', 'وحدة') }}@endif</p>
         @endif
