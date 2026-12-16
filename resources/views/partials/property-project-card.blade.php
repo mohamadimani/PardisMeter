@@ -6,11 +6,6 @@
     $cover = $project->cover_image ? \Illuminate\Support\Facades\Storage::disk('public')->url($project->cover_image) : null;
     $location = collect([$project->neighborhood, $project->city])->filter()->implode('، ');
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
-    $investBadgeClass = [
-        'open' => 'bg-emerald-600 text-white',
-        'coming_soon' => 'bg-amber-500 text-white',
-        'closed' => 'bg-brand-800 text-brand-100',
-    ][$project->investment_status] ?? 'bg-slate-500/90 text-white';
     $progress = min(100, max(0, (int) ($project->construction_progress ?? 0)));
 @endphp
 
@@ -23,11 +18,6 @@
                 <div class="property-image-placeholder property-image-placeholder--card flex h-full items-center justify-center">
                     <div class="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/40 bg-white/15 text-white backdrop-blur-sm"><x-heroicon-o-building-office-2 class="h-10 w-10" /></div>
                 </div>
-            @endif
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07142f]/70 via-[#07142f]/40 to-[#07142f]/3"></div>
-            <span class="home-project-card__status {{ $investBadgeClass }}">{{ $project->investmentStatusLabel($locale) }}</span>
-            @if ($project->is_featured)
-                <span class="home-project-card__ribbon" aria-label="{{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}"><span>{{ $label('پیشنهاد ویژه', 'Featured', 'مميز') }}</span></span>
             @endif
         </div>
     </a>
