@@ -1,17 +1,10 @@
 @php
-    use App\Models\Menu;
-    use App\Models\SocialLink;
-    use App\Support\SiteSettings;
-    use Illuminate\Support\Facades\Storage;
+    use App\\Models\\SocialLink;
+    use App\\Support\\SiteSettings;
 
     $locale = app()->getLocale();
     $isFa = $locale === 'fa';
     $isAr = $locale === 'ar';
-    $siteName = SiteSettings::get('site_name', 'پردیس متر');
-    $logoPath = SiteSettings::get('logo');
-    $logoUrl = filled($logoPath) ? Storage::disk('public')->url($logoPath) : null; // no logo uploaded in the admin => show only the site name
-    $footerMenu = Menu::query()->where('key', 'footer')->first();
-    $footerItems = $footerMenu?->rootItems()->get() ?? collect();
     $socialLinks = SocialLink::query()->active()->orderBy('sort_order')->get();
     $phone = SiteSettings::get('contact_phone');
     $email = SiteSettings::get('contact_email');
@@ -20,59 +13,40 @@
 @endphp
 
 <footer class="pm-footer">
-    <div class="container-site grid grid-cols-1 gap-3 py-3 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-4">
-        {{-- Brand + contact details (only what is filled in the admin settings) --}}
-        <div>
-            <h2 class="mb-1">{{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}</h2>
-            <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center gap-2">
-                @if ($logoUrl)<img src="{{ $logoUrl }}" alt="" class="h-12 w-12 object-contain">@endif
-                <span class="text-xl font-black text-white">{{ $siteName }}</span>
-            </a>
-            <div class="mt-1 space-y-1 text-sm">
-                @if (filled($address)) <p class="flex items-start gap-3"><x-heroicon-o-map-pin class="mt-1 h-4 w-4 shrink-0 text-[#f5b83d]" /><span>{{ $address }}</span></p> @endif
-                @if (filled($phone)) <p class="flex items-center gap-3"><x-heroicon-o-phone class="h-4 w-4 shrink-0 text-[#f5b83d]" /><a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" dir="ltr">{{ $phone }}</a></p> @endif
-                @if (filled($email)) <p class="flex items-center gap-3"><x-heroicon-o-envelope class="h-4 w-4 shrink-0 text-[#f5b83d]" /><a href="mailto:{{ $email }}" dir="ltr">{{ $email }}</a></p> @endif
+    <div class="container-site grid grid-cols-1 gap-3 py-3 md:grid-cols-2 lg:grid-cols-2 lg:gap-12">
+        {{-- Contact details only: address, phone and email --}}
+        <div class="min-w-0">
+            <h2 class="mb-2">{{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}</h2>
+            <div class="mt-1 flex flex-wrap items-start gap-x-8 gap-y-2 text-sm">
+                @if (filled($address))
+                    <p class="flex min-w-0 items-start gap-2">
+                        <x-heroicon-o-map-pin class="mt-1 h-4 w-4 shrink-0 text-[#f5b83d]" />
+                        <span>{{ $address }}</span>
+                    </p>
+                @endif
+                @if (filled($phone))
+                    <p class="flex items-center gap-2">
+                        <x-heroicon-o-phone class="h-4 w-4 shrink-0 text-[#f5b83d]" />
+                        <a href="tel:{{ preg_replace('/[^\\d+]/', '', $phone) }}" dir="ltr">{{ $phone }}</a>
+                    </p>
+                @endif
+                @if (filled($email))
+                    <p class="flex items-center gap-2">
+                        <x-heroicon-o-envelope class="h-4 w-4 shrink-0 text-[#f5b83d]" />
+                        <a href="mailto:{{ $email }}" dir="ltr">{{ $email }}</a>
+                    </p>
+                @endif
                 @if (blank($address) && blank($phone) && blank($email))
-                    <p class="text-white/60">{{ $label('اطلاعات تماس پس از تکمیل در این بخش درج می‌شود.', 'Contact information will be added here when available.', 'ستضاف معلومات التواصل هنا عند توفرها.') }}</p>
+                    <p class="text-sm text-white/60">{{ $label('اطلاعات تماس پس از تکمیل در این بخش درج می‌شود.', 'Contact information will be added here when available.', 'ستضاف معلومات التواصل هنا عند توفرها.') }}</p>
                 @endif
             </div>
-            {{-- معرفی کوتاه فوتر فعلاً طبق درخواست مخفی است؛ در صورت نیاز همین متن را از کامنت خارج کنید.
-            <p class="mt-5 max-w-sm text-xs leading-7 text-white/60">
-                {{ SiteSettings::get('footer_about') ?: $label('معرفی و بررسی پروژه‌های ملکی با دسترسی روشن به مشخصات ساختمان‌ها و واحدهای معرفی‌شده.', 'Explore property projects with clear access to building and unit information.', 'استكشف المشاريع العقارية مع وصول واضح إلى معلومات المباني والوحدات المعروضة.') }}
-            </p>
-            --}}
         </div>
 
-        {{-- Services: real pages of the site --}}
-        <div>
-            <h2 class="mb-1">{{ $label('خدمات ما', 'Our services', 'خدماتنا') }}</h2>
-            <ul class="pm-footer__list space-y-1 text-sm">
-                <li><a href="{{ route('projects.index', ['locale' => $locale]) }}">{{ $label('پروژه‌های ملکی', 'Property projects', 'المشاريع العقارية') }}</a></li>
-                <li><a href="{{ route('investor.panel', ['locale' => $locale]) }}">{{ $label('پنل سرمایه‌گذار', 'Investor panel', 'لوحة المستثمر') }}</a></li>
-                <li><a href="{{ route('articles.index', ['locale' => $locale]) }}">{{ $label('اخبار و مقالات', 'News and articles', 'الأخبار والمقالات') }}</a></li>
-                <li><a href="{{ route('contact', ['locale' => $locale]) }}">{{ $label('مشاوره و ارتباط با تیم', 'Talk to the team', 'تحدث مع الفريق') }}</a></li>
-            </ul>
-        </div>
-
-        {{-- Quick links: the "footer" menu managed in the admin panel --}}
-        <div>
-            <h2 class="mb-1">{{ $label('لینک‌های سریع', 'Quick links', 'روابط سريعة') }}</h2>
-            <ul class="pm-footer__list space-y-1 text-sm">
-                @forelse ($footerItems as $item)
-                    <li><a href="{{ $item->resolveUrl($locale) }}" target="{{ $item->target }}">{{ $item->displayLabel($locale) }}</a></li>
-                @empty
-                    <li><a href="{{ route('home', ['locale' => $locale]) }}">{{ $label('صفحه اصلی', 'Home', 'الرئيسية') }}</a></li>
-                    <li><a href="{{ route('projects.index', ['locale' => $locale]) }}">{{ $label('پروژه‌ها', 'Projects', 'المشاريع') }}</a></li>
-                    <li><a href="{{ route('contact', ['locale' => $locale]) }}">{{ $label('تماس با ما', 'Contact us', 'اتصل بنا') }}</a></li>
-                @endforelse
-            </ul>
-        </div>
-
-        {{-- Social --}}
-        <div>
-            <h2 class="mb-1">{{ $label('ما را دنبال کنید', 'Follow us', 'تابعنا') }}</h2>
+        {{-- Social links --}}
+        <div class="min-w-0">
+            <h2 class="mb-2">{{ $label('ما را دنبال کنید', 'Follow us', 'تابعنا') }}</h2>
             @if ($socialLinks->isNotEmpty())
-                <div class="pm-footer__social flex flex-wrap gap-1.5">
+                <div class="pm-footer__social flex flex-wrap gap-2">
                     @foreach ($socialLinks as $social)
                         <a href="{{ $social->url }}" target="_blank" rel="noopener noreferrer">{{ $social->displayLabel() }}</a>
                     @endforeach
@@ -80,10 +54,6 @@
             @else
                 <p class="text-sm text-white/60">{{ $label('شبکه‌های اجتماعی پس از تکمیل در پنل مدیریت اینجا نمایش داده می‌شوند.', 'Social links appear here once added in the admin panel.', 'ستظهر الشبكات الاجتماعية هنا بعد إضافتها من لوحة الإدارة.') }}</p>
             @endif
-            <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#f5b83d] px-3 py-1.5 text-sm font-black !text-[#14213d] transition hover:bg-[#ffc94d]">
-                {{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}
-                <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
-            </a>
         </div>
     </div>
 
