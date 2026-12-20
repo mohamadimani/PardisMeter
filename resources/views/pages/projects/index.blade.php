@@ -55,7 +55,7 @@
 
 @section('content')
     {{-- Page header --}}
-    <section class="pm-page-hero">
+    <section class="pm-page-hero pm-projects-page-hero">
         <div class="container-site relative">
             <nav class="pm-crumbs" aria-label="{{ $label('مسیر صفحه', 'Breadcrumb', 'مسار الصفحة') }}">
                 <a href="{{ route('home', ['locale' => $locale]) }}">{{ $label('صفحه اصلی', 'Home', 'الرئيسية') }}</a>
@@ -194,7 +194,7 @@
             @endif
 
             {{-- Help band --}}
-            <div class="pm-help">
+            <div class="pm-help pm-projects-help">
                 <div>
                     <h2>{{ $label('برای انتخاب پروژه سؤال دارید؟', 'Questions about choosing a project?', 'هل لديك أسئلة حول اختيار مشروع؟') }}</h2>
                     <p>{{ $label('برای دریافت اطلاعات بیشتر درباره‌ی پروژه‌ها با تیم ما در ارتباط باشید.', 'Get in touch with our team for more information about the projects.', 'تواصل مع فريقنا للحصول على مزيد من المعلومات عن المشاريع.') }}</p>
