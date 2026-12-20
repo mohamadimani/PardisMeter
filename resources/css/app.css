@@ -843,8 +843,8 @@
 .pm-footer__social { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .pm-footer__social a {
     display: inline-flex;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2rem;
+    height: 2rem;
     align-items: center;
     justify-content: center;
     border: 1px solid rgb(255 255 255 / .26);
@@ -857,8 +857,8 @@
 .pm-footer__social a svg,
 .pm-footer__social a img {
     display: block;
-    width: 1.4rem;
-    height: 1.4rem;
+    width: 1.7rem;
+    height: 1.7rem;
     object-fit: contain;
 }
 .pm-footer__social a:hover {
