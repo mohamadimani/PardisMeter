@@ -44,7 +44,8 @@ class GalleryImageResource extends Resource
                         \App\Filament\Support\ImagePreview::make('path'),
 
                         Forms\Components\FileUpload::make('path')
-                            ->label('فایل تصویر')
+                            ->label('فایل تصویر (۱۹۲۰ × ۸۰۰ پیکسل)')
+                            ->helperText('ابعاد پیشنهادی برای تصویر افقی: ۱۹۲۰ × ۸۰۰ پیکسل. برای جلوگیری از برش سوژه در نمایشگرهای مختلف، سوژه اصلی را نزدیک مرکز تصویر قرار دهید.')
                             ->image()
                             ->required()
                             ->disk('public')
