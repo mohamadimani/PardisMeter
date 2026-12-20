@@ -29,6 +29,8 @@ class HomepageSliderTest extends TestCase
             ->assertSee('data-home-slider-prev')
             ->assertSee('data-home-slider-next')
             ->assertDontSee('pm-laurel')
+            ->assertDontSee('pm-stats')
+            ->assertSee('pm-why__stats')
             ->assertSee('first.jpg')
             ->assertSee('second.jpg')
             ->assertDontSee('homepage-slider-fallback-02.svg')

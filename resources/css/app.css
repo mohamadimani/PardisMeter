@@ -811,7 +811,6 @@
 .pm-hero-arrow:hover { background: #f5b83d; color: #08183a; }
 
 /* Live stats card + feature strip */
-.pm-stats { border: 1px solid #e3eaf5; border-radius: 1rem; background: #fff; box-shadow: 0 18px 44px rgb(8 24 58 / .13); }
 .pm-features { border: 1px solid #dbe6f7; border-radius: 1rem; background: linear-gradient(180deg, #f1f6ff, #e8f0fd); }
 .pm-features__icon { display: inline-flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: .9rem; background: #fff; color: #1646b8; box-shadow: 0 6px 16px rgb(22 70 184 / .12); }
 

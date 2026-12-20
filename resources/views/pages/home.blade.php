@@ -8,7 +8,6 @@
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
     $arrow = 'h-4 w-4 ' . ($rtl ? '' : 'rotate-180');
     $siteName = \App\Support\SiteSettings::get('site_name', 'پردیس متر');
-    $hasStats = ($projectStats['projects'] ?? 0) > 0;
     $showcaseProject = $featuredProjects->first(fn ($project) => filled($project->cover_image));
     $latestArticles = \App\Models\Article::query()
         ->published()
@@ -92,35 +91,6 @@
             @endif
         </div>
     </section>
-
-    {{-- Live catalogue figures (real data from the database) --}}
-    @if ($hasStats)
-        <section class="relative z-10 -mt-9 pb-2 [background:linear-gradient(to_bottom,transparent_2.25rem,#fff_2.25rem)]">
-            <div class="container-site px-3 sm:px-0">
-                <div class="pm-stats grid grid-cols-2 divide-[#e3eaf5] p-1.5 md:grid-cols-4 md:divide-x md:divide-x-reverse">
-                    @foreach ([
-                        [$projectStats['projects'] ?? 0, $label('پروژه منتشرشده', 'Published projects', 'مشاريع منشورة'), 'building'],
-                        [$projectStats['active_projects'] ?? 0, $label('پروژه فعال', 'Active projects', 'مشاريع نشطة'), 'bolt'],
-                        [$projectStats['units'] ?? 0, $label('واحد معرفی‌شده', 'Listed units', 'وحدات معروضة'), 'home'],
-                        [$projectStats['completed'] ?? 0, $label('پروژه تکمیل‌شده', 'Completed projects', 'مشاريع مكتملة'), 'check'],
-                    ] as $stat)
-                        <div class="flex items-center gap-3 px-4 py-4 sm:px-6">
-                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eaf1fd] text-[#1646b8]">
-                                @if ($stat[2] === 'building') <x-heroicon-o-building-office-2 class="h-5 w-5" />
-                                @elseif ($stat[2] === 'bolt') <x-heroicon-o-bolt class="h-5 w-5" />
-                                @elseif ($stat[2] === 'home') <x-heroicon-o-home-modern class="h-5 w-5" />
-                                @else <x-heroicon-o-check-circle class="h-5 w-5" /> @endif
-                            </span>
-                            <span class="min-w-0">
-                                <strong class="block text-2xl font-black leading-7 text-[#0b1f4b]" data-count-up="{{ (int) $stat[0] }}">{{ number_format($stat[0]) }}</strong>
-                                <span class="mt-0.5 block text-[11px] font-bold leading-5 text-slate-500 sm:text-xs">{{ $stat[1] }}</span>
-                            </span>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
 
     {{-- Feature strip: only things the site actually does --}}
     <section class="bg-white pb-0 pt-6 sm:pb-0 sm:pt-8">
