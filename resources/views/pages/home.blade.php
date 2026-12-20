@@ -222,6 +222,162 @@
         </div>
     </section>
 
+    {{-- Homepage investment calculator --}}
+    <section class="bg-[#f4f7fc] py-8 sm:py-10" aria-labelledby="home-investment-calculator-title">
+        <div class="container-site">
+            @if ($calculatorProjects->isNotEmpty())
+                <script>
+                    window.homeInvestmentCalculator = function (projects, messages) {
+                        const latin = (value) => String(value ?? '')
+                            .replace(/[۰-۹]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
+                            .replace(/[٠-٩]/g, (digit) => '٠١٢٣٤٥٦٧٨٩'.indexOf(digit))
+                            .replace(/[٬،,]/g, '')
+                            .replace(/٫/g, '.');
+
+                        return {
+                            projects,
+                            messages,
+                            projectId: String(projects[0]?.id ?? ''),
+                            mode: 'amount',
+                            amountInput: '',
+                            areaInput: '',
+                            get project() {
+                                return this.projects.find((item) => String(item.id) === String(this.projectId)) || null;
+                            },
+                            get pricePerMeter() {
+                                return this.project ? Number(this.project.pricePerMeter) || 0 : 0;
+                            },
+                            get amount() {
+                                if (this.mode === 'amount') {
+                                    const value = Number.parseInt(latin(this.amountInput).replace(/[^0-9]/g, ''), 10);
+                                    return Number.isFinite(value) ? value : 0;
+                                }
+                                return Math.round(this.area * this.pricePerMeter);
+                            },
+                            get area() {
+                                if (this.mode === 'area') {
+                                    const value = Number.parseFloat(latin(this.areaInput).replace(/[^0-9.]/g, ''));
+                                    return Number.isFinite(value) ? value : 0;
+                                }
+                                return this.pricePerMeter > 0
+                                    ? Math.round((this.amount / this.pricePerMeter) * 100) / 100
+                                    : 0;
+                            },
+                            get error() {
+                                if (!this.project || !this.pricePerMeter || this.amount <= 0) return '';
+                                if (this.project.minimumAmount > 0 && this.amount < this.project.minimumAmount) {
+                                    return this.messages.minimum.replace(':amount', this.fmt(this.project.minimumAmount));
+                                }
+                                if (this.project.remainingArea !== null && this.area > this.project.remainingArea + 0.0001) {
+                                    return this.messages.capacity.replace(':area', this.fmt(this.project.remainingArea, 2));
+                                }
+                                return '';
+                            },
+                            get valid() {
+                                return this.amount > 0 && this.area > 0 && !this.error;
+                            },
+                            changeMode(mode) {
+                                if (mode === this.mode) return;
+                                if (mode === 'area') this.areaInput = this.area > 0 ? String(this.area) : '';
+                                else this.amountInput = this.amount > 0 ? String(this.amount) : '';
+                                this.mode = mode;
+                            },
+                            changeProject() {
+                                this.amountInput = '';
+                                this.areaInput = '';
+                            },
+                            fmt(value, decimals = 0) {
+                                return Number(value || 0).toLocaleString('en-US', { maximumFractionDigits: decimals });
+                            },
+                        };
+                    };
+                </script>
+
+                <div class="pm-home-calculator" data-home-investment-calculator x-data="homeInvestmentCalculator(@js($calculatorProjects), @js([
+                    'minimum' => $label('حداقل مبلغ این پروژه :amount تومان است.', 'The minimum amount for this project is :amount Toman.', 'الحد الأدنى لهذا المشروع هو :amount تومان.'),
+                    'capacity' => $label('متراژ درخواستی بیشتر از ظرفیت باقی‌مانده (:area مترمربع) است.', 'The requested area exceeds the remaining capacity (:area m²).', 'المساحة المطلوبة تتجاوز السعة المتبقية (:area م²).'),
+                ]))">
+                    <div class="pm-home-calculator__intro">
+                        <span class="pm-home-calculator__eyebrow">{{ $label('محاسبه آنلاین', 'ONLINE CALCULATOR', 'حاسبة فورية') }}</span>
+                        <h2 id="home-investment-calculator-title">{{ $label('ماشین‌حساب خرید متری', 'Property area calculator', 'حاسبة شراء المساحة العقارية') }}</h2>
+                        <p>{{ $label('مبلغی را که در نظر دارید وارد کنید تا متراژ قابل خرید را ببینید؛ یا متراژ دلخواه را وارد کنید تا مبلغ تقریبی محاسبه شود.', 'Enter your budget to estimate the area you can purchase, or enter an area to estimate the amount.', 'أدخل ميزانيتك لتقدير المساحة التي يمكنك شراؤها، أو أدخل المساحة لحساب المبلغ التقريبي.') }}</p>
+                        <div class="pm-home-calculator__note">
+                            <x-heroicon-o-information-circle class="h-5 w-5 shrink-0" />
+                            <span>{{ $label('برآورد بر اساس قیمت پایه ثبت‌شده پروژه است؛ قیمت واحدها و طبقات ممکن است متفاوت باشد. این ابزار پرداخت یا سفارش ثبت نمی‌کند.', 'An estimate based on the project’s registered base price. Unit and floor prices may differ. This tool does not submit an order or payment.', 'تقدير وفق السعر الأساسي المسجل للمشروع؛ وقد تختلف أسعار الوحدات والطوابق. هذه الأداة لا تسجل طلباً ولا تنفذ دفعاً.') }}</span>
+                        </div>
+                    </div>
+
+                    <div class="pm-home-calculator__panel">
+                        @if ($calculatorProjects->count() > 1)
+                            <label class="pm-home-calculator__label" for="home-calculator-project">{{ $label('انتخاب پروژه', 'Select a project', 'اختر المشروع') }}</label>
+                            <select id="home-calculator-project" x-model="projectId" @change="changeProject()" class="pm-home-calculator__select">
+                                @foreach ($calculatorProjects as $calculatorProject)
+                                    <option value="{{ $calculatorProject['id'] }}">{{ $calculatorProject['title'] }}</option>
+                                @endforeach
+                            </select>
+                        @else
+                            <p class="pm-home-calculator__label">{{ $label('پروژه قابل محاسبه', 'Project', 'المشروع') }}</p>
+                            <p class="pm-home-calculator__project" x-text="project ? project.title : ''">{{ $calculatorProjects->first()['title'] }}</p>
+                        @endif
+
+                        <div class="pm-home-calculator__price">
+                            <span>{{ $label('قیمت مبنا برای هر مترمربع', 'Base price per m²', 'السعر الأساسي للمتر المربع') }}</span>
+                            <strong><bdi x-text="fmt(pricePerMeter)"></bdi> {{ $label('تومان', 'Toman', 'تومان') }}</strong>
+                        </div>
+
+                        <div class="pm-home-calculator__switch" role="group" aria-label="{{ $label('روش محاسبه', 'Calculation method', 'طريقة الحساب') }}">
+                            <button type="button" @click="changeMode('amount')" :class="mode === 'amount' ? 'is-active' : ''">{{ $label('محاسبه با مبلغ', 'Calculate by amount', 'احسب حسب المبلغ') }}</button>
+                            <button type="button" @click="changeMode('area')" :class="mode === 'area' ? 'is-active' : ''">{{ $label('محاسبه با متراژ', 'Calculate by area', 'احسب حسب المساحة') }}</button>
+                        </div>
+
+                        <div class="pm-home-calculator__field" x-show="mode === 'amount'">
+                            <label for="home-calculator-amount">{{ $label('مبلغ موردنظر شما', 'Your budget', 'المبلغ الذي تحدده') }} ({{ $label('تومان', 'Toman', 'تومان') }})</label>
+                            <input id="home-calculator-amount" type="text" inputmode="numeric" x-model="amountInput" autocomplete="off" placeholder="مثلاً ۵۰۰۰۰۰۰۰" dir="auto">
+                        </div>
+                        <div class="pm-home-calculator__field" x-show="mode === 'area'" x-cloak>
+                            <label for="home-calculator-area">{{ $label('متراژ موردنظر شما', 'Area you want', 'المساحة المطلوبة') }} ({{ $label('مترمربع', 'm²', 'م²') }})</label>
+                            <input id="home-calculator-area" type="text" inputmode="decimal" x-model="areaInput" autocomplete="off" placeholder="مثلاً ۱۰" dir="auto">
+                        </div>
+
+                        <p class="pm-home-calculator__error" x-show="error" x-text="error" x-cloak></p>
+
+                        <div class="pm-home-calculator__results">
+                            <div>
+                                <span>{{ $label('متراژ قابل خرید', 'Estimated area', 'المساحة المقدرة') }}</span>
+                                <strong><bdi x-text="fmt(area, 2)"></bdi> {{ $label('مترمربع', 'm²', 'م²') }}</strong>
+                            </div>
+                            <div>
+                                <span>{{ $label('مبلغ تقریبی', 'Estimated amount', 'المبلغ التقديري') }}</span>
+                                <strong><bdi x-text="fmt(amount)"></bdi> {{ $label('تومان', 'Toman', 'تومان') }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="pm-home-calculator__meta">
+                            <span x-show="project && project.minimumAmount > 0">
+                                {{ $label('حداقل مبلغ:', 'Minimum:', 'الحد الأدنى:') }}
+                                <bdi x-text="project ? fmt(project.minimumAmount) : '—'"></bdi> {{ $label('تومان', 'Toman', 'تومان') }}
+                            </span>
+                            <span x-show="project && project.remainingArea !== null">
+                                {{ $label('ظرفیت باقی‌مانده:', 'Remaining area:', 'المساحة المتبقية:') }}
+                                <bdi x-text="project ? fmt(project.remainingArea, 2) : '—'"></bdi> {{ $label('مترمربع', 'm²', 'م²') }}
+                            </span>
+                        </div>
+
+                        <a class="pm-home-calculator__link" :href="project ? project.url : '#'" :class="project ? '' : 'pointer-events-none opacity-50'">
+                            {{ $label('مشاهده جزئیات پروژه', 'View project details', 'عرض تفاصيل المشروع') }}
+                            <x-heroicon-o-arrow-left class="h-4 w-4 {{ $arrow }}" />
+                        </a>
+                    </div>
+                </div>
+            @else
+                <div class="pm-home-calculator__empty">
+                    <h2 id="home-investment-calculator-title">{{ $label('ماشین‌حساب خرید متری', 'Property area calculator', 'حاسبة شراء المساحة العقارية') }}</h2>
+                    <p>{{ $label('در حال حاضر پروژه‌ای با پذیرش فعال و قیمت ثبت‌شده برای محاسبه وجود ندارد.', 'There are currently no open projects with a registered price to calculate.', 'لا توجد حالياً مشاريع مفتوحة ذات سعر مسجل لإجراء الحساب.') }}</p>
+                </div>
+            @endif
+        </div>
+    </section>
+
     {{-- Latest articles and customer testimonials --}}
     <section class="bg-white pb-10 pt-8 sm:pb-12 sm:pt-10">
         <div class="container-site">

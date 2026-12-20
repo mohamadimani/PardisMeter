@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\GalleryImage;
+use App\Models\Investment;
 use App\Models\PropertyUnit;
 use App\Models\RealEstateProject;
 use App\Models\Testimonial;
@@ -111,6 +112,44 @@ class HomeController extends Controller
             'completed' => (clone $publishedProjects)->where('status', 'completed')->count(),
         ];
 
+        // Homepage calculator: only published projects accepting investment with a registered base price.
+        $calculatorSourceProjects = (clone $publishedProjects)
+            ->translatedIn($locale)
+            ->where('investment_status', 'open')
+            ->where('base_price_per_meter', '>', 0)
+            ->orderBy('sort_order')
+            ->latest('updated_at')
+            ->get(['id', 'title', 'slug', 'base_price_per_meter', 'min_investment_amount', 'investable_area']);
+
+        $paidAreasByProject = collect();
+        if ($calculatorSourceProjects->isNotEmpty()) {
+            $paidAreasByProject = Investment::query()
+                ->whereIn('real_estate_project_id', $calculatorSourceProjects->pluck('id'))
+                ->where('status', Investment::STATUS_PAID)
+                ->selectRaw('real_estate_project_id, SUM(area) as paid_area')
+                ->groupBy('real_estate_project_id')
+                ->pluck('paid_area', 'real_estate_project_id');
+        }
+
+        $calculatorProjects = $calculatorSourceProjects
+            ->map(function (RealEstateProject $project) use ($locale, $paidAreasByProject) {
+                $limit = (float) $project->investable_area;
+                $remainingArea = $limit > 0
+                    ? round(max(0, $limit - (float) $paidAreasByProject->get($project->id, 0)), 2)
+                    : null;
+
+                return [
+                    'id' => $project->id,
+                    'title' => $project->getTranslation('title', $locale),
+                    'pricePerMeter' => (int) $project->pricePerMeterForFloor(null),
+                    'minimumAmount' => (int) ($project->min_investment_amount ?? 0),
+                    'remainingArea' => $remainingArea,
+                    'url' => $project->getUrl($locale),
+                ];
+            })
+            ->filter(fn (array $project) => $project['remainingArea'] === null || $project['remainingArea'] > 0)
+            ->values();
+
         $testimonials = \Illuminate\Support\Facades\Schema::hasTable('testimonials')
             ? Testimonial::query()
                 ->where('is_active', true)
@@ -135,6 +174,6 @@ class HomeController extends Controller
             ->type('website')
             ->alternatesForRoute('home');
 
-        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'homepageSlides', 'liveVisitors', 'testimonials'));
+        return view('pages.home', compact('seo', 'featuredProjects', 'projectStats', 'homepageSlides', 'liveVisitors', 'testimonials', 'calculatorProjects'));
     }
 }
