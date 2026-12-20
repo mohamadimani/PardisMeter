@@ -27,7 +27,7 @@
                 @if (filled($phone))
                     <p class="flex items-center gap-2">
                         <x-heroicon-o-phone class="h-4 w-4 shrink-0 text-[#f5b83d]" />
-                        <a href="tel:{{ preg_replace('/[^\\d+]/', '', $phone) }}" dir="ltr">{{ $phone }}</a>
+                        <a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" dir="ltr">{{ $phone }}</a>
                     </p>
                 @endif
                 @if (filled($email))
