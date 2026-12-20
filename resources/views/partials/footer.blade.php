@@ -20,15 +20,15 @@
 @endphp
 
 <footer class="pm-footer">
-    <div class="container-site grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-12">
+    <div class="container-site grid grid-cols-1 gap-5 py-7 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-7">
         {{-- Brand + contact details (only what is filled in the admin settings) --}}
         <div>
-            <h2 class="mb-5">{{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}</h2>
-            <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center gap-3">
+            <h2 class="mb-2">{{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}</h2>
+            <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center gap-2">
                 @if ($logoUrl)<img src="{{ $logoUrl }}" alt="" class="h-12 w-12 object-contain">@endif
                 <span class="text-xl font-black text-white">{{ $siteName }}</span>
             </a>
-            <div class="mt-5 space-y-3.5 text-sm">
+            <div class="mt-2 space-y-2 text-sm">
                 @if (filled($address)) <p class="flex items-start gap-3"><x-heroicon-o-map-pin class="mt-1 h-4 w-4 shrink-0 text-[#f5b83d]" /><span>{{ $address }}</span></p> @endif
                 @if (filled($phone)) <p class="flex items-center gap-3"><x-heroicon-o-phone class="h-4 w-4 shrink-0 text-[#f5b83d]" /><a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" dir="ltr">{{ $phone }}</a></p> @endif
                 @if (filled($email)) <p class="flex items-center gap-3"><x-heroicon-o-envelope class="h-4 w-4 shrink-0 text-[#f5b83d]" /><a href="mailto:{{ $email }}" dir="ltr">{{ $email }}</a></p> @endif
@@ -45,8 +45,8 @@
 
         {{-- Services: real pages of the site --}}
         <div>
-            <h2 class="mb-5">{{ $label('خدمات ما', 'Our services', 'خدماتنا') }}</h2>
-            <ul class="pm-footer__list space-y-3 text-sm">
+            <h2 class="mb-2">{{ $label('خدمات ما', 'Our services', 'خدماتنا') }}</h2>
+            <ul class="pm-footer__list space-y-1.5 text-sm">
                 <li><a href="{{ route('projects.index', ['locale' => $locale]) }}">{{ $label('پروژه‌های ملکی', 'Property projects', 'المشاريع العقارية') }}</a></li>
                 <li><a href="{{ route('investor.panel', ['locale' => $locale]) }}">{{ $label('پنل سرمایه‌گذار', 'Investor panel', 'لوحة المستثمر') }}</a></li>
                 <li><a href="{{ route('articles.index', ['locale' => $locale]) }}">{{ $label('اخبار و مقالات', 'News and articles', 'الأخبار والمقالات') }}</a></li>
@@ -56,8 +56,8 @@
 
         {{-- Quick links: the "footer" menu managed in the admin panel --}}
         <div>
-            <h2 class="mb-5">{{ $label('لینک‌های سریع', 'Quick links', 'روابط سريعة') }}</h2>
-            <ul class="pm-footer__list space-y-3 text-sm">
+            <h2 class="mb-2">{{ $label('لینک‌های سریع', 'Quick links', 'روابط سريعة') }}</h2>
+            <ul class="pm-footer__list space-y-1.5 text-sm">
                 @forelse ($footerItems as $item)
                     <li><a href="{{ $item->resolveUrl($locale) }}" target="{{ $item->target }}">{{ $item->displayLabel($locale) }}</a></li>
                 @empty
@@ -70,7 +70,7 @@
 
         {{-- Social --}}
         <div>
-            <h2 class="mb-5">{{ $label('ما را دنبال کنید', 'Follow us', 'تابعنا') }}</h2>
+            <h2 class="mb-2">{{ $label('ما را دنبال کنید', 'Follow us', 'تابعنا') }}</h2>
             @if ($socialLinks->isNotEmpty())
                 <div class="pm-footer__social flex flex-wrap gap-2">
                     @foreach ($socialLinks as $social)
@@ -80,15 +80,15 @@
             @else
                 <p class="text-sm text-white/60">{{ $label('شبکه‌های اجتماعی پس از تکمیل در پنل مدیریت اینجا نمایش داده می‌شوند.', 'Social links appear here once added in the admin panel.', 'ستظهر الشبكات الاجتماعية هنا بعد إضافتها من لوحة الإدارة.') }}</p>
             @endif
-            <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#f5b83d] px-5 py-2.5 text-sm font-black !text-[#14213d] transition hover:bg-[#ffc94d]">
+            <a href="{{ route('contact', ['locale' => $locale]) }}" class="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#f5b83d] px-4 py-2 text-sm font-black !text-[#14213d] transition hover:bg-[#ffc94d]">
                 {{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}
                 <x-heroicon-o-arrow-left class="h-4 w-4 {{ $isFa || $isAr ? '' : 'rotate-180' }}" />
             </a>
         </div>
     </div>
 
-    <div class="border-t border-white/10 py-5">
-        <div class="container-site flex flex-wrap items-center justify-between gap-3 text-xs text-white/55">
+    <div class="border-t border-white/10 py-2.5">
+        <div class="container-site flex flex-wrap items-center justify-between gap-2 text-xs text-white/65">
             <span>طراحی شده با عشق ❤️ در <a href="https://bamboweb.ir/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#f5c451]">بامبو وب</a></span>
             <span>{{ $label('معرفی پروژه‌های ملکی', 'Property project catalogue', 'دليل المشاريع العقارية') }}</span>
         </div>

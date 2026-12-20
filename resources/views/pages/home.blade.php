@@ -77,16 +77,6 @@
                 </div>
             @endif
 
-            {{-- Gold laurel badge (design mockup); wording is descriptive, no performance claims --}}
-            <div class="pm-laurel pointer-events-none absolute end-24 top-1/2 z-10 hidden -translate-y-1/2 lg:flex" aria-hidden="true">
-                @include('partials.laurel-badge')
-                <div class="pm-laurel__text">
-                    <span>{{ $label('شفافیت اطلاعات', 'Clear information', 'وضوح المعلومات') }}</span>
-                    <span>{{ $label('پیگیری در پنل شخصی', 'Track in your panel', 'متابعة في لوحتك') }}</span>
-                    <span>{{ $label('پشتیبانی تیم', 'Team support', 'دعم الفريق') }}</span>
-                </div>
-            </div>
-
             @if ($hasMultipleHomepageSlides)
                 <button type="button" data-home-slider-prev aria-label="{{ $label('اسلاید قبلی', 'Previous slide', 'الشريحة السابقة') }}" class="pm-hero-arrow start-3 hidden sm:flex sm:start-5">{{ $rtl ? '›' : '‹' }}</button>
                 <button type="button" data-home-slider-next aria-label="{{ $label('اسلاید بعدی', 'Next slide', 'الشريحة التالية') }}" class="pm-hero-arrow end-3 hidden sm:flex sm:end-5">{{ $rtl ? '‹' : '›' }}</button>
