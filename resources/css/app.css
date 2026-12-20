@@ -783,7 +783,7 @@
    Pardis Meter — header / hero / footer theme (from the approved homepage design)
    Navy #08183a, gold #f5b83d. Scoped with the pm- prefix so older rules keep working.
    ========================================================================== */
-.pm-header { position: sticky; top: 0; z-index: 40; color: #fff; background: linear-gradient(90deg, #183b5d, #245078); border-bottom: 1px solid rgb(245 184 61 / .2); box-shadow: 0 10px 30px rgb(5 14 36 / .18); }
+.pm-header { position: sticky; top: 0; z-index: 40; color: #fff; background: linear-gradient(90deg, #28577d, #32658d); border-bottom: 1px solid rgb(245 184 61 / .2); box-shadow: 0 10px 30px rgb(5 14 36 / .18); }
 .pm-header__inner { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .pm-header__brand strong { color: #fff; }
 .pm-header__brand small { color: #f5c451; }
@@ -802,7 +802,7 @@
 .pm-header__burger { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border: 1px solid rgb(255 255 255 / .25); border-radius: .7rem; color: #fff; }
 .pm-header__burger:hover { border-color: #f5b83d; color: #f5c451; }
 @media (min-width: 1024px) { .pm-header__burger { display: none; } }
-.pm-mobile-menu { border-top: 1px solid rgb(255 255 255 / .14); background: #183b5d; }
+.pm-mobile-menu { border-top: 1px solid rgb(255 255 255 / .14); background: #28577d; }
 .pm-mobile-menu a { color: rgb(255 255 255 / .9); }
 .pm-mobile-menu a:hover { color: #f5c451; }
 
@@ -836,7 +836,7 @@
 .home-project-card__foot .home-project-card__button:hover { background: #0f3590; box-shadow: 0 8px 18px rgb(22 70 184 / .25); }
 
 /* Footer */
-.pm-footer { position: relative; overflow: hidden; background: linear-gradient(180deg, #234a6d, #193c5f); border-top: 1px solid rgb(245 184 61 / .22); color: rgb(255 255 255 / .86); }
+.pm-footer { position: relative; overflow: hidden; background: linear-gradient(180deg, #2b5b80, #234a6d); border-top: 1px solid rgb(245 184 61 / .22); color: rgb(255 255 255 / .86); }
 .pm-footer h2 { color: #f5c451; font-size: .95rem; font-weight: 900; }
 .pm-footer a { transition: color 180ms ease; }
 .pm-footer a:hover { color: #f5c451; }
@@ -903,7 +903,7 @@ html[dir="ltr"] .pm-why__photo::after { background: linear-gradient(to right, #f
     overflow: hidden;
     border: 1px solid #dce6f3;
     border-radius: 1.35rem;
-    background: linear-gradient(135deg, #0b2452 0%, #163f76 100%);
+    background: linear-gradient(135deg, #2b5b80 0%, #234a6d 100%);
     padding: 1.25rem;
     box-shadow: 0 16px 38px rgb(8 24 58 / .12);
 }
@@ -936,7 +936,7 @@ html[dir="ltr"] .pm-why__photo::after { background: linear-gradient(to right, #f
 .pm-home-calculator__meta bdi { color: #334155; font-weight: 900; }
 .pm-home-calculator__link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .8rem; color: #1646b8; font-size: .72rem; font-weight: 900; }
 .pm-home-calculator__link:hover { color: #0b1f4b; }
-.pm-home-calculator__empty { border: 1px solid rgb(255 255 255 / .18); border-radius: 1.1rem; background: linear-gradient(135deg, #0b2452, #163f76); padding: 1.5rem; text-align: center; }
+.pm-home-calculator__empty { border: 1px solid rgb(255 255 255 / .18); border-radius: 1.1rem; background: linear-gradient(135deg, #2b5b80, #234a6d); padding: 1.5rem; text-align: center; }
 @media (max-width: 767px) {
     .pm-home-calculator { grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: .85rem; }
     .pm-home-calculator__intro { padding: .55rem .35rem; }
