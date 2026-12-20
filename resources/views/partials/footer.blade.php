@@ -46,9 +46,15 @@
         <div class="min-w-0">
             <h2 class="mb-2">{{ $label('ما را دنبال کنید', 'Follow us', 'تابعنا') }}</h2>
             @if ($socialLinks->isNotEmpty())
-                <div class="pm-footer__social flex flex-wrap gap-2">
+                <div class="pm-footer__social">
                     @foreach ($socialLinks as $social)
-                        <a href="{{ $social->url }}" target="_blank" rel="noopener noreferrer">{{ $social->displayLabel() }}</a>
+                        <a href="{{ $social->url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="{{ $social->displayLabel() }}"
+                           title="{{ $social->displayLabel() }}">
+                            @include('partials.social-icon', ['platform' => $social->platform, 'socialLink' => $social])
+                        </a>
                     @endforeach
                 </div>
             @else
