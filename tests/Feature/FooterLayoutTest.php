@@ -1,9 +1,9 @@
 <?php
 
-namespace Tests\\Feature;
+namespace Tests\Feature;
 
-use Illuminate\\Foundation\\Testing\\RefreshDatabase;
-use Tests\\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class FooterLayoutTest extends TestCase
 {
@@ -13,8 +13,7 @@ class FooterLayoutTest extends TestCase
     {
         $html = $this->get('/fa')->assertOk()->getContent();
 
-        $this->assertMatchesRegularExpression('/<footer class="pm-footer">(.*?)<\\/footer>/s', $html);
-        preg_match('/<footer class="pm-footer">(.*?)<\\/footer>/s', $html, $matches);
+        preg_match('/<footer class="pm-footer">(.*?)<\/footer>/s', $html, $matches);
         $footer = $matches[1] ?? '';
 
         $this->assertStringContainsString('ارتباط با ما', $footer);
@@ -25,5 +24,6 @@ class FooterLayoutTest extends TestCase
         $this->assertStringNotContainsString('پروژه‌های ملکی', $footer);
         $this->assertStringNotContainsString('پنل سرمایه‌گذار', $footer);
         $this->assertStringNotContainsString('اخبار و مقالات', $footer);
+        $this->assertStringContainsString('بامبو وب', $footer);
     }
 }

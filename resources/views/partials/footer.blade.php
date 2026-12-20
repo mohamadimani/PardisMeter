@@ -1,6 +1,6 @@
 @php
-    use App\\Models\\SocialLink;
-    use App\\Support\\SiteSettings;
+    use App\Models\SocialLink;
+    use App\Support\SiteSettings;
 
     $locale = app()->getLocale();
     $isFa = $locale === 'fa';
@@ -60,7 +60,6 @@
     <div class="border-t border-white/10 py-1.5">
         <div class="container-site flex flex-wrap items-center justify-between gap-1 text-xs text-white/65">
             <span>طراحی شده با عشق ❤️ در <a href="https://bamboweb.ir/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#f5c451]">بامبو وب</a></span>
-            <span>{{ $label('معرفی پروژه‌های ملکی', 'Property project catalogue', 'دليل المشاريع العقارية') }}</span>
         </div>
     </div>
 
