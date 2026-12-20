@@ -4,36 +4,29 @@
     $isAr = $locale === 'ar';
     $socialLinks = \App\Models\SocialLink::query()->active()->orderBy('sort_order')->get();
     $phone = \App\Support\SiteSettings::get('contact_phone');
-    $email = \App\Support\SiteSettings::get('contact_email');
     $address = \App\Support\SiteSettings::get('contact_address');
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
 @endphp
 
 <footer class="pm-footer">
     <div class="container-site grid grid-cols-1 gap-3 py-3 md:grid-cols-2 lg:grid-cols-2 lg:gap-12">
-        {{-- Contact details only: address, phone and email --}}
+        {{-- Contact details: address and phone only --}}
         <div class="min-w-0">
             <h2 class="mb-2">{{ $label('ارتباط با ما', 'Contact us', 'تواصل معنا') }}</h2>
-            <div class="mt-1 flex flex-wrap items-start gap-x-8 gap-y-2 text-sm">
+            <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm lg:flex-nowrap">
                 @if (filled($address))
-                    <p class="flex min-w-0 items-start gap-2">
-                        <x-heroicon-o-map-pin class="mt-1 h-4 w-4 shrink-0 text-[#f5b83d]" />
-                        <span>{{ $address }}</span>
+                    <p class="flex min-w-0 items-center gap-2">
+                        <x-heroicon-o-map-pin class="h-4 w-4 shrink-0 text-[#f5b83d]" />
+                        <span class="min-w-0">{{ $address }}</span>
                     </p>
                 @endif
                 @if (filled($phone))
-                    <p class="flex items-center gap-2">
+                    <p class="flex shrink-0 items-center gap-2">
                         <x-heroicon-o-phone class="h-4 w-4 shrink-0 text-[#f5b83d]" />
                         <a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" dir="ltr">{{ $phone }}</a>
                     </p>
                 @endif
-                @if (filled($email))
-                    <p class="flex items-center gap-2">
-                        <x-heroicon-o-envelope class="h-4 w-4 shrink-0 text-[#f5b83d]" />
-                        <a href="mailto:{{ $email }}" dir="ltr">{{ $email }}</a>
-                    </p>
-                @endif
-                @if (blank($address) && blank($phone) && blank($email))
+                @if (blank($address) && blank($phone))
                     <p class="text-sm text-white/60">{{ $label('اطلاعات تماس پس از تکمیل در این بخش درج می‌شود.', 'Contact information will be added here when available.', 'ستضاف معلومات التواصل هنا عند توفرها.') }}</p>
                 @endif
             </div>

@@ -19,6 +19,7 @@ class FooterLayoutTest extends TestCase
 
         $this->assertStringContainsString('ارتباط با ما', $footer);
         $this->assertStringContainsString('ما را دنبال کنید', $footer);
+        $this->assertStringNotContainsString('mailto:', $footer);
         $this->assertStringNotContainsString('خدمات ما', $footer);
         $this->assertStringNotContainsString('لینک‌های سریع', $footer);
         $this->assertStringNotContainsString('پردیس متر', $footer);

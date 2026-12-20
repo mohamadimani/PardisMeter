@@ -840,11 +840,11 @@
 .pm-footer a:hover { color: #f5c451; }
 .pm-footer__list li { display: flex; align-items: center; gap: .55rem; }
 .pm-footer__list li::before { content: ""; width: .35rem; height: .35rem; flex: 0 0 .35rem; border-radius: 9999px; background: #f5b83d; }
-.pm-footer__social { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.pm-footer__social { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .pm-footer__social a {
     display: inline-flex;
-    width: 2.9rem;
-    height: 2.9rem;
+    width: 2.6rem;
+    height: 2.6rem;
     align-items: center;
     justify-content: center;
     border: 1px solid rgb(255 255 255 / .26);
@@ -857,8 +857,8 @@
 .pm-footer__social a svg,
 .pm-footer__social a img {
     display: block;
-    width: 1.65rem;
-    height: 1.65rem;
+    width: 1.4rem;
+    height: 1.4rem;
     object-fit: contain;
 }
 .pm-footer__social a:hover {
