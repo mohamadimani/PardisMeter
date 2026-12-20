@@ -1,14 +1,11 @@
 @php
-    use App\Models\SocialLink;
-    use App\Support\SiteSettings;
-
     $locale = app()->getLocale();
     $isFa = $locale === 'fa';
     $isAr = $locale === 'ar';
-    $socialLinks = SocialLink::query()->active()->orderBy('sort_order')->get();
-    $phone = SiteSettings::get('contact_phone');
-    $email = SiteSettings::get('contact_email');
-    $address = SiteSettings::get('contact_address');
+    $socialLinks = \App\Models\SocialLink::query()->active()->orderBy('sort_order')->get();
+    $phone = \App\Support\SiteSettings::get('contact_phone');
+    $email = \App\Support\SiteSettings::get('contact_email');
+    $address = \App\Support\SiteSettings::get('contact_address');
     $label = fn ($fa, $en, $ar) => $isFa ? $fa : ($isAr ? $ar : $en);
 @endphp
 
